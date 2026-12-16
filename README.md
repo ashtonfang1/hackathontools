@@ -74,9 +74,9 @@ All repositories must be public, on both GitHub and GitLab. After you create or 
 
 Hackathon project repositories go to GitLab (`ashtonfang1-group`). Use GitHub when the hackathon rules explicitly say GitHub, when using GitLab would lower the score or lose a prize track, or to host the demo video and its link.
 
-Always make sure the demo video goes on GitHub. Upload the final video file to GitHub (for example, as a GitHub Release asset or a file in the repository), link it in the GitHub README, and verify the link opens without a login. If the project repository is GitLab-only, put the video and its link on GitHub in `ashtonfang1/hackathontools` or a dedicated public GitHub repository.
+Always make sure the demo video goes on GitHub. Upload the final video file to GitHub (for example, as a GitHub Release asset or a file in the repository), link it in the GitHub README, and verify that the link opens without a login. If the project repository is GitLab-only, put the video and its link on GitHub in `ashtonfang1/hackathontools` or a dedicated public GitHub repository.
 
-The full hackathontools source lives on GitLab. Clone it from there. This clone also keeps `origin` on the older public GitHub repo and `gitlab` on GitLab.
+The full hackathontools source lives on GitHub (`ashtonfang1/hackathontools`) and GitLab (`ashtonfang1-group/hackathontools`). The Freebuff project uses the GitHub repo. Clone from either. This clone keeps `origin` on GitHub and `gitlab` on GitLab.
 
 ## Free-tier limits
 
@@ -95,7 +95,7 @@ Freebuff connected apps (GitHub, GitLab, Context7, Exa, Firecrawl, Hugging Face,
 ## Quick Start
 
 ```bash
-git clone https://gitlab.com/ashtonfang1-group/hackathontools.git
+git clone https://github.com/ashtonfang1/hackathontools.git
 cd hackathontools
 
 # 1. Install dependencies, skills, subagents, slash commands, and MCP config
