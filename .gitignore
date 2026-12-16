@@ -1,0 +1,15 @@
+node_modules/
+.sessions/
+.env
+vendor/
+workspace/media/*.mp4
+workspace/media/*.webm
+workspace/media/tts_*.mp3
+.secrets/
+.remotion/
+client_secret*.json
+youtube-token.json
+.mcp.json
+__pycache__/
+*.pyc
+youtube_uploader_mcp.log
