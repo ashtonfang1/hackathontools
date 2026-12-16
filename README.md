@@ -76,7 +76,7 @@ Hackathon project repositories go to GitLab (`ashtonfang1-group`). Use GitHub wh
 
 Always make sure the demo video goes on GitHub. Upload the final video file to GitHub (for example, as a GitHub Release asset or a file in the repository), link it in the GitHub README, and verify that the link opens without a login. If the project repository is GitLab-only, put the video and its link on GitHub in `ashtonfang1/hackathontools` or a dedicated public GitHub repository.
 
-The full hackathontools source lives on GitHub (`ashtonfang1/hackathontools`) and GitLab (`ashtonfang1-group/hackathontools`). The Freebuff project uses the GitHub repo. Clone from either. This clone keeps `origin` on GitHub and `gitlab` on GitLab.
+The full current hackathontools source lives on GitHub (`ashtonfang1/hackathontools`), which is the Freebuff project repo. GitLab (`ashtonfang1-group/hackathontools`) has an older copy. Clone from GitHub. This clone keeps `origin` on GitHub and `gitlab` on GitLab.
 
 ## Free-tier limits
 
@@ -84,13 +84,12 @@ Supabase Free allows 2 active projects, counted across every organization where 
 
 ## Parallel chats and new projects
 
-Freebuff connected apps (GitHub, GitLab, Context7, Exa, Firecrawl, Hugging Face, ElevenLabs) and the `one-project-at-a-time` account skill follow your account, so you do not connect them again in each chat. Each Freebuff project is tied to one GitHub repository, and each chat in that project gets its own folder and branch.
+GitHub is the current source and the Freebuff project repo. Permanent rules live in the `one-project-at-a-time` account skill, and connected apps follow your account. Each chat in a project gets its own folder and branch.
 
 - Keep `ashtonfang1/hackathontools` public and do not delete it. New chats in this project need it.
-- Start parallel chats in this project for separate tasks. Keep each chat on its own task and avoid two chats editing the same files.
-- In a new chat workspace, run `npm run setup` once for the local tools and `node_modules`. Freebuff chats use the connected apps instead of `.mcp.json`; run `npm run setup:mcp` only for other CLI agents.
-- Project secrets such as `STORAGE_STATE_JSON` live in Settings -> Project settings -> Secrets and apply to every chat in that project. They do not follow you to another project.
-- See `docs/PORTABLE_SETUP.md` for the full checklist.
+- Start parallel chats for separate tasks and avoid two chats editing the same files.
+- Project secrets live in Settings -> Project settings -> Secrets and do not follow you to another project.
+- See `docs/PORTABLE_SETUP.md` for what carries over and the new-project checklist.
 
 ## Quick Start
 
