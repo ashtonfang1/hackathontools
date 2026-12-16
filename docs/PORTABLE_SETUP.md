@@ -17,6 +17,8 @@ Short guide to what follows your Freebuff account and what stays with one projec
 
 ## Parallel chats in this project
 
+Push and merge need a working project Git link. If a chat reports that the GitHub repository or installation is unavailable, reconnect `ashtonfang1/hackathontools` in the project settings first.
+
 1. Open the project and choose **New chat**. Each chat gets its own folder and own branch, and all chats use the same connected apps and project secrets. No new sign-ins are needed.
 2. Give each chat a separate task. Do not let two chats edit the same files at the same time.
 3. When a chat finishes, ask it to commit and push its branch, then open and merge a pull request into `main`. Other chats can pull `main` after the merge.
@@ -33,4 +35,4 @@ Short guide to what follows your Freebuff account and what stays with one projec
 
 1. Open `https://github.com/ashtonfang1/hackathontools` in a logged-out browser. It must load.
 2. If the repository exists but new chats still fail, disconnect and reconnect the GitHub repository in the project settings.
-3. If the repository is ever deleted again, recreate it as public under `ashtonfang1` with the name `hackathontools` and push `main` from a workspace that has the toolkit.
+3. If the repository is ever deleted again, recreate it as public under `ashtonfang1` with the name `hackathontools`, restore `main` with the GitHub integration or a temporary GitHub Action, then reconnect the repo in the project settings.
