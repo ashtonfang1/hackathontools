@@ -1,0 +1,85 @@
+import { W, H, CX, CY, clamp, lerp, easeOutCubic, easeInOutCubic, easeInCubic, rgba, metrics, beatPulse } from '../story-util.mjs';
+import {
+  drawCinemaPlate, drawCinemaFront, drawCinemaVignette, drawCinemaTitle, drawCinemaArtist,
+} from './cinema.mjs';
+
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+export function renderIntro(ctx, env, tmp) {
+  const { scene, t, pulse } = env;
+  // Keep playing past scene.duration so the outgoing intro stays alive through the zoom through.
+  const lt = Math.max(0, t);
+  const phases = scene.background.phases || [];
+
+  // Phase A: snow falls through a foggy pine forest.
+  const aOut = easeInOutCubic(seg(lt, 3.6, 4.4));
+  if (aOut < 1 && phases[0]) {
+    const u = clamp(lt / 4.4);
+    drawCinemaPlate(ctx, env, tmp, {
+      clipId: phases[0].clipId, fx: 0.5, fy: 0.5, motion: 'snow',
+      cam: { x: -34 + 68 * u, y: 12 - 24 * u, scale: 1.12 + 0.07 * u, rot: 0.01 * Math.sin(lt * 0.7) },
+      alpha: 1 - aOut,
+    });
+  }
+  // Phase B: glass shatters across a dark floor with floating bokeh.
+  const bIn = easeInOutCubic(seg(lt, 3.6, 4.4));
+  const bOut = easeInOutCubic(seg(lt, 7.2, 8.0));
+  if (bIn > 0 && bOut < 1 && phases[1]) {
+    const u = clamp((lt - 3.6) / 4.4);
+    drawCinemaPlate(ctx, env, tmp, {
+      clipId: phases[1].clipId, fx: 0.5, fy: 0.5, motion: 'bokeh',
+      cam: { x: 44 - 88 * u, y: -18 + 36 * u, scale: 1.17 - 0.05 * u, rot: -0.02 + 0.04 * u },
+      alpha: bIn * (1 - bOut),
+    });
+  }
+  // Phase C: ice field flyover, title dives from a seed to fill the frame.
+  const cIn = easeInOutCubic(seg(lt, 7.2, 8.0));
+  const uC = clamp((lt - 7.2) / 5.36);
+  const camC = { x: -40 + 80 * uC, y: 22 - 44 * uC, scale: 1.1 + 0.06 * uC, rot: 0.012 * Math.sin(lt * 0.6) };
+  if (cIn > 0 && phases[2]) {
+    drawCinemaPlate(ctx, env, tmp, {
+      clipId: phases[2].clipId, fx: 0.5, fy: 0.5, motion: 'snow',
+      cam: camC, alpha: cIn,
+    });
+  }
+
+  drawCinemaVignette(ctx, 0.62);
+
+  // Artist name appears small over the first clip.
+  const artA = easeOutCubic(seg(lt, 1.1, 1.8)) * (1 - easeInOutCubic(seg(lt, 3.1, 3.8)));
+  if (artA > 0.002) drawCinemaArtist(ctx, 'ARTAN', CX, CY + 8, 64, { alpha: artA, tracking: 0.34 });
+
+  // Title dive over the ice field.
+  const title = 'ICE IN MY VEINS';
+  const tm = metrics(ctx, 'Anton', title);
+  const finalSize = (0.86 * W) / (tm.w / 100);
+  const baseSize = 42;
+  const zoom = finalSize / baseSize;
+  const finalH = ((tm.asc + tm.desc) * finalSize) / 100;
+  const diveP = clamp((lt - 8.5) / (11.35 - 8.5));
+  const pe = easeInOutCubic(diveP);
+  const ex = easeInCubic(seg(lt, 11.5, 12.56));
+  const S = (1 + (zoom - 1) * pe) * (1 + 0.85 * ex);
+  const titleA = clamp((lt - 8.35) / 0.12) * cIn;
+  if (titleA > 0.002) {
+    ctx.save();
+    ctx.translate(CX + camC.x * (1 - pe), CY + camC.y * (1 - pe));
+    ctx.rotate(camC.rot * (1 - pe));
+    const ws = lerp(camC.scale, 1, pe) * S;
+    ctx.scale(ws, ws);
+    ctx.translate(-CX, -CY);
+    drawCinemaTitle(ctx, title, CX, CY - 8, baseSize, { alpha: titleA, glow: 0.5 + 0.5 * pe, pulse });
+    ctx.restore();
+  }
+  const art2A = easeOutCubic(seg(lt, 9.2, 10.0)) * (1 - seg(lt, 11.5, 12.0));
+  if (art2A > 0.002) drawCinemaArtist(ctx, 'ARTAN', CX, CY + finalH / 2 + 66, 46, { alpha: art2A, tracking: 0.36 });
+
+  drawCinemaFront(ctx, env, 'snow', 1);
+
+  // Fade in from black.
+  const fadeIn = easeOutCubic(clamp(lt / 0.9));
+  if (fadeIn < 1) {
+    ctx.fillStyle = `rgba(1,4,11,${1 - fadeIn})`;
+    ctx.fillRect(0, 0, W, H);
+  }
+}
