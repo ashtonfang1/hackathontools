@@ -30,7 +30,7 @@
     }
   },
   "rules": {
-    "sceneLength": "Lyric scenes are 1.7 to 4.5 seconds. Intro is a cold open montage with a bottom loading bar that fades when the title arrives; outro is the title end scene.",
+    "sceneLength": "Lyric scenes are 1.7 to 4.5 seconds. Intro is a cold open montage with a raised frosted loading bar that fades when the title arrives; outro is the title end scene.",
     "noAdjacentRepeats": [
       "typographyStyle",
       "layoutVariant",
@@ -978,7 +978,7 @@
         "variant": "intro-cinema",
         "font": "Anton + InstrumentSerifItalic",
         "assetPack": "mixed",
-        "rule": "Cold open montage of calm moving clips. A small bottom loading bar fills to 100 percent and fades out when the title ICE IN MY VEINS comes up, filled with ice vein art, then dives from a seed to fill the frame."
+        "rule": "Cold open montage of calm moving clips. A raised frosted loading bar with frost ferns, a snow rim and ice crystals fills to 100 percent and fades out when the title ICE IN MY VEINS comes up, filled with ice vein art, then dives from a seed to fill the frame."
       },
       "background": {
         "kind": "intro-montage",
@@ -986,7 +986,7 @@
         "plate": null,
         "source": null,
         "label": "Intro montage",
-        "meaning": "Snow forest, glass shatter and icebergs play in sequence, graded dark and soft, behind a small bottom loading bar.",
+        "meaning": "Snow forest, glass shatter and icebergs play in sequence, graded dark and soft, behind a raised frosted loading bar with snow and ice crystal assets.",
         "palette": {
           "ink": "#f4fbff",
           "accent": "#c7e6f2",
@@ -1095,8 +1095,20 @@
         "inEnd": 1.05,
         "progressStart": 0.6,
         "progressEnd": 7.75,
-        "outStart": 7.8,
-        "outEnd": 8.35
+        "outStart": 7.9,
+        "outEnd": 8.35,
+        "layout": {
+          "width": 740,
+          "height": 112,
+          "bottomMargin": 178,
+          "pad": 40,
+          "radius": 30
+        },
+        "assets": {
+          "frost": "assets/dock/frost-ferns.png",
+          "snow": "assets/dock/snow-drift.png",
+          "crystal": "assets/dock/ice-crystal.png"
+        }
       },
       "beatCues": {
         "bpm": 94,
@@ -1131,7 +1143,7 @@
         ],
         "keyHits": []
       },
-      "note": "Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A small frosted loading bar at the bottom shows LOADING and a percent readout that fills from 0 to 100 percent, then fades out when the title ICE IN MY VEINS comes up at 8.35s. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels."
+      "note": "Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A raised frosted loading bar above the bottom edge uses three frost assets: frost ferns creeping in from the edges, a snow drift resting on the top rim and ice crystals on the glass rim and corners. It shows LOADING and a percent readout, fills from 0 to 100 percent with the frost thickening as it loads, then fades out when the title ICE IN MY VEINS comes up at 8.35s. Nothing hangs below the bar. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels."
     },
     {
       "id": "s01",

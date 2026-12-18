@@ -968,5 +968,25 @@
         "b": 0.26
       }
     }
+  ],
+  "dock": [
+    {
+      "id": "dock-frost",
+      "file": "assets/dock/frost-ferns.png",
+      "label": "Dock frost ferns",
+      "meaning": "Feathery frost dendrites that creep in from the top and side edges of the loading bar, with nothing hanging below."
+    },
+    {
+      "id": "dock-snow",
+      "file": "assets/dock/snow-drift.png",
+      "label": "Dock snow drift",
+      "meaning": "Soft snow drift that rests along the top rim of the loading bar."
+    },
+    {
+      "id": "dock-crystal",
+      "file": "assets/dock/ice-crystal.png",
+      "label": "Dock ice crystal",
+      "meaning": "High detail six fold ice crystal that sits on the glass rim and corners of the loading bar."
+    }
   ]
 }

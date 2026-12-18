@@ -318,19 +318,19 @@ function layoutFocusPhrase(style, rowsWords, focusWord, n, pi, start, targetFrac
   };
 }
 
-// Intro: three calm moving clips and an image filled title dive. A small
-// frosted loading bar sits at the bottom and fades out when the title arrives.
+// Intro: three calm moving clips and an image filled title dive. A raised
+// frosted loading bar uses frost assets and fades out when the title arrives.
 // No cards, no portraits, no corner labels.
 const intro = {
   id: 'intro', index: 0, kind: 'intro', section: 'intro', start: 0, end: INTRO_END, duration: r2(INTRO_END),
   lyric: null, lines: [], words: [], phrases: [], focusWord: null, wordCount: 0,
   typography: {
     style: 'UI_OVERLAY', variant: 'intro-cinema', font: 'Anton + InstrumentSerifItalic', assetPack: 'mixed',
-    rule: 'Cold open montage of calm moving clips. A small bottom loading bar fills to 100 percent and fades out when the title ICE IN MY VEINS comes up, filled with ice vein art, then dives from a seed to fill the frame.',
+    rule: 'Cold open montage of calm moving clips. A raised frosted loading bar with frost ferns, a snow rim and ice crystals fills to 100 percent and fades out when the title ICE IN MY VEINS comes up, filled with ice vein art, then dives from a seed to fill the frame.',
   },
   background: {
     kind: 'intro-montage', pack: 'mixed', plate: null, source: null, label: 'Intro montage',
-    meaning: 'Snow forest, glass shatter and icebergs play in sequence, graded dark and soft, behind a small bottom loading bar.',
+    meaning: 'Snow forest, glass shatter and icebergs play in sequence, graded dark and soft, behind a raised frosted loading bar with snow and ice crystal assets.',
     palette: PACKS.glass.palette, grade: PACKS.glass.grade,
     phases: [
       { id: 'a', clipId: 'editorial-snow-forest', file: 'assets/video/editorial/snow-forest.mp4', inA: 0, inB: 0.01, outA: 3.6, outB: 4.4, offsetFrames: 0 },
@@ -345,10 +345,16 @@ const intro = {
   titleIn: 8.35,
   dock: {
     label: 'LOADING', inStart: 0.25, inEnd: 1.05,
-    progressStart: 0.6, progressEnd: 7.75, outStart: 7.8, outEnd: 8.35,
+    progressStart: 0.6, progressEnd: 7.75, outStart: 7.9, outEnd: 8.35,
+    layout: { width: 740, height: 112, bottomMargin: 178, pad: 40, radius: 30 },
+    assets: {
+      frost: 'assets/dock/frost-ferns.png',
+      snow: 'assets/dock/snow-drift.png',
+      crystal: 'assets/dock/ice-crystal.png',
+    },
   },
   beatCues: beatCues(0, INTRO_END, []),
-  note: 'Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A small frosted loading bar at the bottom shows LOADING and a percent readout that fills from 0 to 100 percent, then fades out when the title ICE IN MY VEINS comes up at 8.35s. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels.',
+  note: 'Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A raised frosted loading bar above the bottom edge uses three frost assets: frost ferns creeping in from the edges, a snow drift resting on the top rim and ice crystals on the glass rim and corners. It shows LOADING and a percent readout, fills from 0 to 100 percent with the frost thickening as it loads, then fades out when the title ICE IN MY VEINS comes up at 8.35s. Nothing hangs below the bar. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels.',
 };
 
 const scenes = [intro];
@@ -688,6 +694,26 @@ for (const s of [intro, outro]) {
   if (!(intro.titleIn > 0 && intro.titleIn < INTRO_END)) fail('intro titleIn must sit inside the intro');
   if (!(intro.titleIn + 0.15 < 11.35)) fail('intro title must come up before the title dive window');
   if (!(dock.outEnd <= intro.titleIn)) fail('intro dock must fade out before the title comes up');
+  const layout = dock.layout || {};
+  for (const key of ['width', 'height', 'bottomMargin', 'pad', 'radius']) {
+    if (!Number.isFinite(layout[key])) fail(`intro dock layout ${key} must be a number`);
+  }
+  if (!(layout.width >= 480 && layout.width <= W - 120)) fail('intro dock width must leave at least 60 px on each side');
+  if (!(layout.height >= 80 && layout.height <= 160)) fail('intro dock height must be 80 to 160 px');
+  // Keep the bar clear of the bottom edge so it can never be cut off.
+  if (layout.bottomMargin < 150) fail('intro dock bottomMargin must be at least 150 px');
+  const dockTop = H - layout.bottomMargin - layout.height;
+  if (dockTop < 400) fail('intro dock must stay in the lower part of the frame');
+  if (!(layout.pad >= 24 && layout.pad <= layout.width / 4)) fail('intro dock pad is out of range');
+  if (!(layout.radius >= 12 && layout.radius <= layout.height / 2)) fail('intro dock radius is out of range');
+  const roles = ['frost', 'snow', 'crystal'];
+  const assetsCfg = dock.assets || {};
+  if (Object.keys(assetsCfg).length !== roles.length) fail('intro dock needs exactly 3 frost assets');
+  for (const role of roles) {
+    const rel = assetsCfg[role];
+    if (typeof rel !== 'string' || !rel.startsWith('assets/dock/')) fail(`intro dock asset ${role} must live in assets/dock/`);
+    if (!fs.existsSync(path.join(ROOT, rel))) fail(`missing intro dock asset ${role}: ${rel}`);
+  }
 }
 const firstClip = (sc) => (sc.kind === 'lyric' ? sc.background.clipId : sc.background.phases[0].clipId);
 const lastClip = (sc) => (sc.kind === 'lyric' ? sc.background.clipId : sc.background.phases[sc.background.phases.length - 1].clipId);
@@ -766,7 +792,7 @@ const storyboard = {
     outro: { start: LYRIC_END, end: r2(SONG_END) },
   },
   rules: {
-    sceneLength: 'Lyric scenes are 1.7 to 4.5 seconds. Intro is a cold open montage with a bottom loading bar that fades when the title arrives; outro is the title end scene.',
+    sceneLength: 'Lyric scenes are 1.7 to 4.5 seconds. Intro is a cold open montage with a raised frosted loading bar that fades when the title arrives; outro is the title end scene.',
     noAdjacentRepeats: ['typographyStyle', 'layoutVariant', 'cameraMove', 'primaryAsset', 'backgroundPlate', 'transitionIn', 'motion'],
     uniqueSceneCombination: 'style + variant + plate + camera + transitionIn + motion is unique for every lyric scene.',
     everyLyricSceneHasVisualAsset: true,
@@ -804,7 +830,7 @@ const pad = (v, n) => String(v).padEnd(n);
 const lines = [];
 lines.push(`${storyboard.project} | STORYBOARD v5 | ${lyricScenes.length} lyric scenes + intro + outro | ${allWords.length} words | ${storyboard.rules.totalPhrases} phrases`);
 lines.push(`Timeline ${LYRIC_START.toFixed(2)}s to ${LYRIC_END.toFixed(2)}s | ${BPM} BPM | 60 fps | 1920x1080`);
-lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. The intro adds only a small bottom loading bar that fades when the title comes up. No corner labels, no HUD, no icons.');
+lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. The intro adds only a raised frosted loading bar with frost assets that fades when the title comes up. No corner labels, no HUD, no icons.');
 lines.push('');
 lines.push(`${pad('#', 4)} ${pad('TIME', 13)} ${pad('DUR', 5)} ${pad('TYPE / VARIANT', 34)} ${pad('PACK / PLATE', 30)} ${pad('CAMERA', 17)} ${pad('TRANSITION IN', 19)} ${pad('MOTION', 8)} ${pad('FOCUS WORD', 16)} ZOOM / COVER`);
 lines.push('-'.repeat(196));

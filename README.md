@@ -20,7 +20,7 @@ Every scene shows multi word phrases that build word by word on the lyric hits. 
 
 ## What is in this cut
 
-- **Bottom loading bar in the cold open.** The original cold open is back: snow forest, glass shatter and icebergs, then the image filled `ICE IN MY VEINS` title dive. A small frosted glass bar sits at the bottom of the frame with a short `LOADING` label, animated dots, a percent readout and a fill bar. It fills from 0% to 100% and fades out as the title comes up at 8.35s. No cards, no portraits, no extra text.
+- **Frosted loading bar in the cold open.** The original cold open is back: snow forest, glass shatter and icebergs, then the image filled `ICE IN MY VEINS` title dive. A raised frosted glass loading bar sits well above the bottom edge so it is never cut off. It carries only a short `LOADING` label, animated dots, a percent readout and a fill bar, and it uses three custom frost assets: frost ferns creeping in from the top and side edges, a soft snow drift resting on the top rim, and high detail ice crystals on the glass rim and corners. The frost thickens as the bar fills from 0% to 100%, then the whole bar fades out as the title comes up at 8.35s. Nothing hangs below it like icicles, and there are no cards, portraits or extra text.
 - **Multiple words at a time.** Every lyric scene is built from 1 to 3 multi word phrases (67 phrases in total). Words land one by one on their lyric hits and stay on screen together as a block, so the line reads as a phrase instead of a single flashing word. No single word scenes, no corner labels, no HUD, no icons, no faces, no emoji, no decorative lines.
 - **Every word has its own letter shape.** All 292 words get one of 9 procedural shape finishes cut straight into the word mask: `icicle` (long icicles hang from the bottom edges), `chipped` (angular chips bitten out of the edges), `cracked` (branching fracture lines across the letters), `dripping` (rounded liquid drips and falling drops), `snowcap` (soft snow lumps packed on top), `flame` (curved flame tongues rising from the top), `splinter` (sharp shards breaking off), `glitch` (thin horizontal slices shifted and cut out) and `clean` (smooth letterforms). Key lyric words keep a signature shape: ICE and COLD are icicles, GOING in the first scene is an icicle word, VEINS is cracked, CIRCLES and round drip, TRYING is flame edged, LYING and WRONG are splintered, MONEY is chipped, TELEPHONE and STILL are glitch cut, ALONE and SWEAR wear snow caps. The focus word of every scene claims its signature shape first, then the first unused finish in its theme pool, so the word the camera dives into carries the strongest shape in its pool (the clean `song` card is a deliberate exception). Long words (10 or more letters) never get glitch or splinter cuts so they stay readable.
 - **Custom images inside the letters.** Each phrase fills its letter shapes with one of 20 custom generated images that match the lyric. The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen. The dark outer rim and pale light rim are built from the dilated word mask, so icicles, drips, snow caps, flames, shards and glitch slices are outlined just like the letter bodies, with a soft shadow and a bottom shade for contrast. The intro and outro title `ICE IN MY VEINS` uses the ice veins image and the icicle finish, and dark themes get a soft tint and zoom so their details read inside the letters.
@@ -104,7 +104,7 @@ Each typography system owns its own clips. A lyric scene only uses clips from it
 |---|---|
 | Video | 1920x1080, 60 fps, 2:35.92, H.264 High 3.3 Mbps + AAC 192k stereo 48 kHz, 68.6 MB |
 | Lyric scenes | 41 (12.56s to 135.41s) |
-| Intro / outro | 0s to 12.56s cold open with bottom loading bar / 135.41s to 155.92s title end scene |
+| Intro / outro | 0s to 12.56s cold open with raised frosted loading bar / 135.41s to 155.92s title end scene |
 | Lyric lines / word hits | 33 / 292 |
 | Phrases | 67 multi word phrases, 1 to 3 per scene |
 | Word art themes | 20 custom images |
@@ -123,7 +123,8 @@ Requires Node 20 or newer and `ffmpeg-static` (installed by npm).
 
 ```
 npm install
-npm run assets         # validate the packs, word art and finishes, write assets/manifest.json, media/story-assets-sheet.jpg, media/wordart-sheet.jpg and media/word-finishes-sheet.jpg
+npm run dock-assets    # rebuild the three frost assets for the loading bar (frost ferns, snow drift, ice crystal) in assets/dock/
+npm run assets         # validate the packs, word art, finishes and dock assets, write assets/manifest.json, media/story-assets-sheet.jpg, media/wordart-sheet.jpg and media/word-finishes-sheet.jpg
 npm run plates         # OPTIONAL: the 26 normalized clips are already in assets/video. Rebuild them with npm run plates -- --fetch (downloads the Mixkit sources listed in clips.json into SRC_DIR, default /tmp/final_src, then normalizes them with the calm filter; add -- --meta-only to rewrite clips.json only)
 npm run frames         # extract 480 frames per clip to /tmp/ice-frames (about 1.5 GB, not committed)
 npm run storyboard     # rebuild storyboard.json and media/storyboard-table.txt
@@ -140,7 +141,7 @@ npm run scene-sheet    # one focus phrase frame per lyric scene from the master,
 
 The 6s test clip starts at 12.56s, so its first frames are the incoming zoom through from the intro into scene 1. The six contact sheet frames are taken at 13.06, 14.06, 15.06, 16.06, 17.06 and 18.06 seconds, one per second, and each label names the focus word, its shape finish and its motion effect.
 
-The renderer is deterministic. `storyboard.json` drives every scene. `src/story-renderer.mjs` loads the clip frames, handles transitions and beat FX. `src/story-scene.mjs` draws the moving clip, grade, scrim, atmosphere, hero phrases and focus phrase. `src/story-type.mjs` is the image filled word art engine with the 9 shape finishes and the wave, swipe and style word effects. `src/story-render/{cinema,intro,outro}.mjs` holds the intro and outro. `src/story-living.mjs` holds the video plate drawer, calm atmosphere layers and film grain.
+The renderer is deterministic. `storyboard.json` drives every scene. `src/story-renderer.mjs` loads the clip frames, handles transitions and beat FX. `src/story-scene.mjs` draws the moving clip, grade, scrim, atmosphere, hero phrases and focus phrase. `src/story-type.mjs` is the image filled word art engine with the 9 shape finishes and the wave, swipe and style word effects. `src/story-render/{cinema,intro,dock,outro}.mjs` holds the intro, its frosted loading dock and the outro. `src/story-living.mjs` holds the video plate drawer, calm atmosphere layers and film grain.
 
 ## Project layout
 
@@ -149,15 +150,17 @@ storyboard.json                 storyboard for intro, 41 lyric scenes and outro 
 assets/video/<pack>/*.mp4       26 normalized 60 fps calm motion clips
 assets/video/clips.json         clip metadata, source IDs, source URLs and licenses
 assets/wordart/*.jpg            20 custom word art images (1248x832)
-assets/manifest.json            pack, word art and word finish manifest (reference copy; the renderer reads scripts/word-themes.mjs directly)
+assets/dock/*.png               3 frost assets for the intro loading bar (frost ferns, snow drift, ice crystal)
+assets/manifest.json            pack, word art, word finish and dock asset manifest (reference copy; the renderer reads scripts/word-themes.mjs directly)
 src/story-renderer.mjs          timeline, frame loading, transitions, beat FX
 src/story-scene.mjs             lyric scene: moving clip, camera dive, phrases, atmosphere
 src/story-type.mjs              image filled word art engine, 9 shape finishes, wave and swipe effects
 src/story-living.mjs            video plate drawer, calm atmosphere, grain
 src/story-render/cinema.mjs     shared intro and outro plate, title art and artist drawing
-src/story-render/intro.mjs      cold open: snow forest, glass shatter, icebergs, bottom loading bar, title dive
+src/story-render/intro.mjs      cold open: snow forest, glass shatter, icebergs, title dive
+src/story-render/dock.mjs       raised frosted glass loading bar: blurred glass, frost assets, progress bar and fade for the title
 src/story-render/outro.mjs      closing montage: glass, icebergs, starry night, gin over ice, title hold
-src/story-assets.mjs            manifest loader, word art loader and cached 60 fps frame reader
+src/story-assets.mjs            manifest loader, word art loader, dock frost asset loader and cached 60 fps frame reader
 src/story-util.mjs              easing, metrics, beat helpers, tracked text
 src/fonts.mjs                   font file list
 scripts/word-themes.mjs         20 word art themes, 9 word finishes, theme finish pools and overrides
@@ -165,7 +168,8 @@ scripts/asset-packs.mjs         five motion packs, palettes, grades, cameras, tr
 scripts/storyboard-plan.mjs     scene plan: timings, clips, focus words, phrases, themes and effects
 scripts/build-storyboard.mjs    validates and prints storyboard.json and the scene table
 scripts/build-video-plates.mjs  normalizes the 26 source clips to 60 fps 1080p calm plates
-scripts/build-story-assets.mjs  validates packs, word art and finishes, writes the manifest and three sheets
+scripts/build-story-assets.mjs  validates packs, word art, finishes and dock assets, writes the manifest and three sheets
+scripts/build-dock-assets.mjs   builds the transparent frost assets for the intro loading bar
 scripts/extract-video-frames.mjs extracts 480 frames per clip for the renderer
 scripts/render-story.mjs        stills, contact sheet and video renderer
 scripts/render-chunks.sh        chunked master render, concat and encode
@@ -191,4 +195,4 @@ media/stills/                   selected frames from this cut
 - Veo was not available on the connected ElevenLabs plan (it needs a paid plan), so the backgrounds are real stock motion clips rather than generated video.
 - Fonts are from Google Fonts under the Open Font License: Poppins, Instrument Serif, Archivo Black, Anton, DM Mono.
 - Built with `@napi-rs/canvas` for drawing and `ffmpeg` for encoding.
-- Earlier cuts (the SVG icon cut, the per word ice PNG cut, the v3 single word cut, the v4 custom word art cut and the v5.1 profile screen cut) remain in the GitLab git history.
+- Earlier cuts (the SVG icon cut, the per word ice PNG cut, the v3 single word cut, the v4 custom word art cut, the v5.1 profile screen cut and the v5.2 plain dock cut) remain in the GitLab git history.

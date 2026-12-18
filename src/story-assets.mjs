@@ -5,8 +5,9 @@ import path from 'node:path';
 export const CLIP_FPS = 60;
 export const CLIP_FRAMES = 480;
 
-// Loads the manifest, the 60 fps video frame reader and the custom word art
-// theme images. Frames live outside the repo in FRAMES_DIR.
+// Loads the manifest, the 60 fps video frame reader, the custom word art theme
+// images and the frost assets for the intro loading bar. Frames live outside
+// the repo in FRAMES_DIR.
 export async function loadStoryAssets(root, opts = {}) {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'assets/manifest.json'), 'utf8'));
   const framesDir = opts.framesDir || process.env.ICE_FRAMES_DIR || '/tmp/ice-frames';
@@ -18,6 +19,12 @@ export async function loadStoryAssets(root, opts = {}) {
   for (const t of manifest.wordart || []) {
     const file = path.join(root, t.file);
     if (fs.existsSync(file)) themes.set(t.theme, await loadImage(file));
+  }
+  const dockAssets = new Map();
+  for (const rel of opts.dockAssets || []) {
+    const file = path.join(root, rel);
+    if (!fs.existsSync(file)) throw new Error(`missing dock asset ${rel}`);
+    dockAssets.set(rel, await loadImage(file));
   }
   const cache = new Map();
   const MAX = opts.cacheSize || 24;
@@ -46,5 +53,5 @@ export async function loadStoryAssets(root, opts = {}) {
     if (cache.size > MAX) cache.delete(cache.keys().next().value);
     return img;
   }
-  return { manifest, clips, framesDir, getFrame, themes };
+  return { manifest, clips, framesDir, getFrame, themes, dockAssets };
 }

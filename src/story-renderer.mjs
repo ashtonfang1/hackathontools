@@ -30,8 +30,9 @@ export async function createStoryRenderer(root, opts = {}) {
   registerStoryFonts(root);
   setCanvasFactory(createCanvas);
   const storyboard = JSON.parse(fs.readFileSync(path.join(root, 'storyboard.json'), 'utf8'));
-  const assets = await loadStoryAssets(root, opts);
   const scenes = storyboard.scenes;
+  const introDock = scenes.find((s) => s.kind === 'intro')?.dock;
+  const assets = await loadStoryAssets(root, { ...opts, dockAssets: Object.values(introDock?.assets || {}) });
   const songDuration = storyboard.audio.duration;
   const artCache = new Map();
 

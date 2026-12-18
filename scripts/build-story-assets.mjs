@@ -1,5 +1,5 @@
-// Validates the five calm motion packs and the custom word art themes, writes
-// assets/manifest.json, and builds two overview sheets:
+// Validates the five calm motion packs, the custom word art themes and the
+// intro dock frost assets, writes assets/manifest.json, and builds two overview sheets:
 //   media/story-assets-sheet.jpg  three frames per clip, one row per pack
 //   media/wordart-sheet.jpg       every custom word art image with its name
 import { createCanvas, loadImage } from '@napi-rs/canvas';
@@ -17,7 +17,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 registerStoryFonts(ROOT);
 const FFMPEG = typeof ffmpegPath === 'string' ? ffmpegPath : ffmpegPath.path;
 const missing = [];
-const manifest = { packs: {}, video: { fps: 60, width: 1920, height: 1080, clipDuration: 8, clips: [] }, wordart: [], wordFinishes: [] };
+const manifest = { packs: {}, video: { fps: 60, width: 1920, height: 1080, clipDuration: 8, clips: [] }, wordart: [], wordFinishes: [], dock: [] };
+const DOCK_ASSETS = [
+  { id: 'dock-frost', file: 'assets/dock/frost-ferns.png', label: 'Dock frost ferns', meaning: 'Feathery frost dendrites that creep in from the top and side edges of the loading bar, with nothing hanging below.' },
+  { id: 'dock-snow', file: 'assets/dock/snow-drift.png', label: 'Dock snow drift', meaning: 'Soft snow drift that rests along the top rim of the loading bar.' },
+  { id: 'dock-crystal', file: 'assets/dock/ice-crystal.png', label: 'Dock ice crystal', meaning: 'High detail six fold ice crystal that sits on the glass rim and corners of the loading bar.' },
+];
 
 for (const id of PACK_ORDER) {
   const pack = PACKS[id];
@@ -42,13 +47,17 @@ for (const [theme, t] of Object.entries(WORD_THEMES)) {
 for (const [id, f] of Object.entries(WORD_FINISHES)) {
   manifest.wordFinishes.push({ finish: id, label: f.label, meaning: f.meaning, ext: f.ext || null });
 }
+for (const a of DOCK_ASSETS) {
+  if (!fs.existsSync(path.join(ROOT, a.file))) { missing.push(a.file); continue; }
+  manifest.dock.push(a);
+}
 if (missing.length) {
   console.error('MISSING ASSETS:');
   for (const m of missing) console.error(' -', m);
   process.exit(1);
 }
 fs.writeFileSync(path.join(ROOT, 'assets/manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`manifest: ${PACK_ORDER.length} packs, ${manifest.video.clips.length} 60 fps clips, ${manifest.wordart.length} word art themes, ${manifest.wordFinishes.length} word finishes`);
+console.log(`manifest: ${PACK_ORDER.length} packs, ${manifest.video.clips.length} 60 fps clips, ${manifest.wordart.length} word art themes, ${manifest.wordFinishes.length} word finishes, ${manifest.dock.length} dock assets`);
 
 // Overview sheet: one row per typography pack, three frames per clip.
 // Column count comes from the largest pack so no clip is cut off.

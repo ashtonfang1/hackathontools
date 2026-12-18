@@ -1,13 +1,14 @@
 {
   "name": "ice-in-my-veins-lyric-video",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "private": true,
   "type": "module",
-  "description": "Ice in My Veins by ARTAN: a 60 fps storyboard driven lyric film. The cold open plays over a snow forest, glass shatter and icebergs with a small loading bar at the bottom that fades out when the title comes up, then every scene shows multi word phrases that build word by word, every word is filled with a custom lyric matched image and has its own shape finish (icicle, chipped, cracked, dripping and more), words swipe in or pulse in a letter scale wave, backgrounds are calm graded stock video clips chosen to match the lyrics, and the camera dives into each focus word.",
+  "description": "Ice in My Veins by ARTAN: a 60 fps storyboard driven lyric film. The cold open plays over a snow forest, glass shatter and icebergs with a raised frosted loading bar that uses frost ferns, a snow drift and ice crystal assets and fades out when the title comes up, then every scene shows multi word phrases that build word by word, every word is filled with a custom lyric matched image and has its own shape finish (icicle, chipped, cracked, dripping and more), words swipe in or pulse in a letter scale wave, backgrounds are calm graded stock video clips chosen to match the lyrics, and the camera dives into each focus word.",
   "scripts": {
     "plates": "node scripts/build-video-plates.mjs",
     "assets": "node scripts/build-story-assets.mjs",
     "frames": "node scripts/extract-video-frames.mjs",
+    "dock-assets": "node scripts/build-dock-assets.mjs",
     "storyboard": "node scripts/build-storyboard.mjs",
     "contact-sheet": "node scripts/render-story.mjs --contact-sheet --from 12.56 --to 18.70 --outdir media/test-clip",
     "test-clip": "node scripts/render-story.mjs --from 12.56 --to 18.70 --out media/test-clip/ice-in-my-veins-test-clip-6s.mp4 --fps 60 --crf 20 --preset fast",
