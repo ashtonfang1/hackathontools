@@ -1,0 +1,3308 @@
+{
+ "song": {
+  "title": "Ice in My Veins",
+  "artist": "ARTAN",
+  "duration": 155.922,
+  "bpm": 94,
+  "offset": 0.453
+ },
+ "sections": [
+  {
+   "id": "intro",
+   "start": 0,
+   "end": 12.7
+  },
+  {
+   "id": "verseA",
+   "start": 12.7,
+   "end": 37.82
+  },
+  {
+   "id": "preA",
+   "start": 37.82,
+   "end": 49.94
+  },
+  {
+   "id": "chorusA",
+   "start": 49.94,
+   "end": 63.42
+  },
+  {
+   "id": "verseB",
+   "start": 63.42,
+   "end": 79.04
+  },
+  {
+   "id": "preB",
+   "start": 79.04,
+   "end": 94.18
+  },
+  {
+   "id": "chorusB",
+   "start": 94.18,
+   "end": 131.52
+  },
+  {
+   "id": "finale",
+   "start": 131.52,
+   "end": 135.41
+  },
+  {
+   "id": "outro",
+   "start": 135.41,
+   "end": 155.922
+  }
+ ],
+ "lines": [
+  {
+   "id": "ice-1",
+   "number": 1,
+   "text": "I keep going round and round in these circles",
+   "start": 12.7,
+   "end": 18.04,
+   "section": "verseA",
+   "words": [
+    {
+     "id": "word-001",
+     "index": 0,
+     "text": "I",
+     "norm": "i",
+     "hit": 12.7,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-002",
+     "index": 1,
+     "text": "keep",
+     "norm": "keep",
+     "hit": 13.24,
+     "role": "frost",
+     "style": "frost",
+     "display": "keep"
+    },
+    {
+     "id": "word-003",
+     "index": 2,
+     "text": "going",
+     "norm": "going",
+     "hit": 13.6,
+     "role": "frost",
+     "style": "frost",
+     "display": "going"
+    },
+    {
+     "id": "word-004",
+     "index": 3,
+     "text": "round",
+     "norm": "round",
+     "hit": 14.56,
+     "role": "frost",
+     "style": "frost",
+     "display": "round"
+    },
+    {
+     "id": "word-005",
+     "index": 4,
+     "text": "and",
+     "norm": "and",
+     "hit": 15.12,
+     "role": "glass",
+     "style": "glass",
+     "display": "and"
+    },
+    {
+     "id": "word-006",
+     "index": 5,
+     "text": "round",
+     "norm": "round",
+     "hit": 15.88,
+     "role": "frost",
+     "style": "frost",
+     "display": "round"
+    },
+    {
+     "id": "word-007",
+     "index": 6,
+     "text": "in",
+     "norm": "in",
+     "hit": 16.42,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-008",
+     "index": 7,
+     "text": "these",
+     "norm": "these",
+     "hit": 16.94,
+     "role": "mist",
+     "style": "mist",
+     "display": "these"
+    },
+    {
+     "id": "word-009",
+     "index": 8,
+     "text": "circles",
+     "norm": "circles",
+     "hit": 17.16,
+     "role": "serif",
+     "style": "serif",
+     "display": "circles"
+    }
+   ]
+  },
+  {
+   "id": "ice-2",
+   "number": 2,
+   "text": "And I wonder when I'm ever gon' change",
+   "start": 19.36,
+   "end": 22.92,
+   "section": "verseA",
+   "words": [
+    {
+     "id": "word-010",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 19.36,
+     "role": "serif",
+     "style": "serif",
+     "display": "And"
+    },
+    {
+     "id": "word-011",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 20.0,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-012",
+     "index": 2,
+     "text": "wonder",
+     "norm": "wonder",
+     "hit": 20.08,
+     "role": "frost",
+     "style": "frost",
+     "display": "wonder"
+    },
+    {
+     "id": "word-013",
+     "index": 3,
+     "text": "when",
+     "norm": "when",
+     "hit": 20.44,
+     "role": "serif",
+     "style": "serif",
+     "display": "when"
+    },
+    {
+     "id": "word-014",
+     "index": 4,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 21.12,
+     "role": "glass",
+     "style": "glass",
+     "display": "I'm"
+    },
+    {
+     "id": "word-015",
+     "index": 5,
+     "text": "ever",
+     "norm": "ever",
+     "hit": 21.46,
+     "role": "glass",
+     "style": "glass",
+     "display": "ever"
+    },
+    {
+     "id": "word-016",
+     "index": 6,
+     "text": "gon'",
+     "norm": "gon",
+     "hit": 21.88,
+     "role": "mist",
+     "style": "mist",
+     "display": "gon'"
+    },
+    {
+     "id": "word-017",
+     "index": 7,
+     "text": "change",
+     "norm": "change",
+     "hit": 22.2,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "CHANGE"
+    }
+   ]
+  },
+  {
+   "id": "ice-3",
+   "number": 3,
+   "text": "Sometimes I just can't be sure of my purpose",
+   "start": 22.98,
+   "end": 28.52,
+   "section": "verseA",
+   "words": [
+    {
+     "id": "word-018",
+     "index": 0,
+     "text": "Sometimes",
+     "norm": "sometimes",
+     "hit": 22.98,
+     "role": "frost",
+     "style": "frost",
+     "display": "Sometimes"
+    },
+    {
+     "id": "word-019",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 23.94,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-020",
+     "index": 2,
+     "text": "just",
+     "norm": "just",
+     "hit": 24.0,
+     "role": "mist",
+     "style": "mist",
+     "display": "just"
+    },
+    {
+     "id": "word-021",
+     "index": 3,
+     "text": "can't",
+     "norm": "cant",
+     "hit": 25.1,
+     "role": "glass",
+     "style": "glass",
+     "display": "can't"
+    },
+    {
+     "id": "word-022",
+     "index": 4,
+     "text": "be",
+     "norm": "be",
+     "hit": 25.9,
+     "role": "glass",
+     "style": "glass",
+     "display": "be"
+    },
+    {
+     "id": "word-023",
+     "index": 5,
+     "text": "sure",
+     "norm": "sure",
+     "hit": 26.04,
+     "role": "frost",
+     "style": "frost",
+     "display": "sure"
+    },
+    {
+     "id": "word-024",
+     "index": 6,
+     "text": "of",
+     "norm": "of",
+     "hit": 26.36,
+     "role": "glass",
+     "style": "glass",
+     "display": "of"
+    },
+    {
+     "id": "word-025",
+     "index": 7,
+     "text": "my",
+     "norm": "my",
+     "hit": 27.22,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-026",
+     "index": 8,
+     "text": "purpose",
+     "norm": "purpose",
+     "hit": 27.42,
+     "role": "serif",
+     "style": "serif",
+     "display": "purpose"
+    }
+   ]
+  },
+  {
+   "id": "ice-4",
+   "number": 4,
+   "text": "And I feel like I got ice in my veins",
+   "start": 29.52,
+   "end": 32.72,
+   "section": "verseA",
+   "words": [
+    {
+     "id": "word-027",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 29.52,
+     "role": "glass",
+     "style": "glass",
+     "display": "And"
+    },
+    {
+     "id": "word-028",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 30.2,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-029",
+     "index": 2,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 30.28,
+     "role": "mist",
+     "style": "mist",
+     "display": "feel"
+    },
+    {
+     "id": "word-030",
+     "index": 3,
+     "text": "like",
+     "norm": "like",
+     "hit": 30.58,
+     "role": "glass",
+     "style": "glass",
+     "display": "like"
+    },
+    {
+     "id": "word-031",
+     "index": 4,
+     "text": "I",
+     "norm": "i",
+     "hit": 30.88,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-032",
+     "index": 5,
+     "text": "got",
+     "norm": "got",
+     "hit": 31.16,
+     "role": "glass",
+     "style": "glass",
+     "display": "got"
+    },
+    {
+     "id": "word-033",
+     "index": 6,
+     "text": "ice",
+     "norm": "ice",
+     "hit": 31.54,
+     "role": "hero",
+     "style": "hero",
+     "display": "ICE"
+    },
+    {
+     "id": "word-034",
+     "index": 7,
+     "text": "in",
+     "norm": "in",
+     "hit": 31.94,
+     "role": "serif",
+     "style": "serif",
+     "display": "in"
+    },
+    {
+     "id": "word-035",
+     "index": 8,
+     "text": "my",
+     "norm": "my",
+     "hit": 32.14,
+     "role": "mist",
+     "style": "mist",
+     "display": "my"
+    },
+    {
+     "id": "word-036",
+     "index": 9,
+     "text": "veins",
+     "norm": "veins",
+     "hit": 32.38,
+     "role": "hero",
+     "style": "hero",
+     "display": "VEINS"
+    }
+   ]
+  },
+  {
+   "id": "ice-5",
+   "number": 5,
+   "text": "I'm cold hearted I'm trying I swear",
+   "start": 32.78,
+   "end": 36.98,
+   "section": "verseA",
+   "words": [
+    {
+     "id": "word-037",
+     "index": 0,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 32.78,
+     "role": "serif",
+     "style": "serif",
+     "display": "I'm"
+    },
+    {
+     "id": "word-038",
+     "index": 1,
+     "text": "cold",
+     "norm": "cold",
+     "hit": 33.5,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "COLD"
+    },
+    {
+     "id": "word-039",
+     "index": 2,
+     "text": "hearted",
+     "norm": "hearted",
+     "hit": 33.76,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "HEARTED"
+    },
+    {
+     "id": "word-040",
+     "index": 3,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 34.66,
+     "role": "mist",
+     "style": "mist",
+     "display": "I'm"
+    },
+    {
+     "id": "word-041",
+     "index": 4,
+     "text": "trying",
+     "norm": "trying",
+     "hit": 35.08,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "TRYING"
+    },
+    {
+     "id": "word-042",
+     "index": 5,
+     "text": "I",
+     "norm": "i",
+     "hit": 36.14,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-043",
+     "index": 6,
+     "text": "swear",
+     "norm": "swear",
+     "hit": 36.34,
+     "role": "frost",
+     "style": "frost",
+     "display": "swear"
+    }
+   ]
+  },
+  {
+   "id": "ice-6",
+   "number": 6,
+   "text": "If I told you that I'm fine, I was lying (Oh)",
+   "start": 37.82,
+   "end": 42.66,
+   "section": "preA",
+   "words": [
+    {
+     "id": "word-044",
+     "index": 0,
+     "text": "If",
+     "norm": "if",
+     "hit": 37.82,
+     "role": "glass",
+     "style": "glass",
+     "display": "If"
+    },
+    {
+     "id": "word-045",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 38.5,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-046",
+     "index": 2,
+     "text": "told",
+     "norm": "told",
+     "hit": 38.62,
+     "role": "frost",
+     "style": "frost",
+     "display": "told"
+    },
+    {
+     "id": "word-047",
+     "index": 3,
+     "text": "you",
+     "norm": "you",
+     "hit": 38.9,
+     "role": "glass",
+     "style": "glass",
+     "display": "you"
+    },
+    {
+     "id": "word-048",
+     "index": 4,
+     "text": "that",
+     "norm": "that",
+     "hit": 39.18,
+     "role": "serif",
+     "style": "serif",
+     "display": "that"
+    },
+    {
+     "id": "word-049",
+     "index": 5,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 39.72,
+     "role": "serif",
+     "style": "serif",
+     "display": "I'm"
+    },
+    {
+     "id": "word-050",
+     "index": 6,
+     "text": "fine,",
+     "norm": "fine",
+     "hit": 40.02,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "FINE,"
+    },
+    {
+     "id": "word-051",
+     "index": 7,
+     "text": "I",
+     "norm": "i",
+     "hit": 40.62,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-052",
+     "index": 8,
+     "text": "was",
+     "norm": "was",
+     "hit": 40.86,
+     "role": "serif",
+     "style": "serif",
+     "display": "was"
+    },
+    {
+     "id": "word-053",
+     "index": 9,
+     "text": "lying",
+     "norm": "lying",
+     "hit": 41.22,
+     "role": "serif",
+     "style": "serif",
+     "display": "lying"
+    },
+    {
+     "id": "word-054",
+     "index": 10,
+     "text": "(Oh)",
+     "norm": "oh",
+     "hit": 42.05,
+     "role": "mono",
+     "style": "mono",
+     "display": "(Oh)"
+    }
+   ]
+  },
+  {
+   "id": "ice-7",
+   "number": 7,
+   "text": "And I wonder if they really care about me",
+   "start": 42.72,
+   "end": 48.48,
+   "section": "preA",
+   "words": [
+    {
+     "id": "word-055",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 42.72,
+     "role": "glass",
+     "style": "glass",
+     "display": "And"
+    },
+    {
+     "id": "word-056",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 43.6,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-057",
+     "index": 2,
+     "text": "wonder",
+     "norm": "wonder",
+     "hit": 44.08,
+     "role": "frost",
+     "style": "frost",
+     "display": "wonder"
+    },
+    {
+     "id": "word-058",
+     "index": 3,
+     "text": "if",
+     "norm": "if",
+     "hit": 44.56,
+     "role": "serif",
+     "style": "serif",
+     "display": "if"
+    },
+    {
+     "id": "word-059",
+     "index": 4,
+     "text": "they",
+     "norm": "they",
+     "hit": 45.32,
+     "role": "serif",
+     "style": "serif",
+     "display": "they"
+    },
+    {
+     "id": "word-060",
+     "index": 5,
+     "text": "really",
+     "norm": "really",
+     "hit": 45.56,
+     "role": "glass",
+     "style": "glass",
+     "display": "really"
+    },
+    {
+     "id": "word-061",
+     "index": 6,
+     "text": "care",
+     "norm": "care",
+     "hit": 46.38,
+     "role": "serif",
+     "style": "serif",
+     "display": "care"
+    },
+    {
+     "id": "word-062",
+     "index": 7,
+     "text": "about",
+     "norm": "about",
+     "hit": 46.9,
+     "role": "serif",
+     "style": "serif",
+     "display": "about"
+    },
+    {
+     "id": "word-063",
+     "index": 8,
+     "text": "me",
+     "norm": "me",
+     "hit": 47.64,
+     "role": "serif",
+     "style": "serif",
+     "display": "me"
+    }
+   ]
+  },
+  {
+   "id": "ice-8",
+   "number": 8,
+   "text": "Cos I feel like I got ice in my veins",
+   "start": 49.94,
+   "end": 53.14,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-064",
+     "index": 0,
+     "text": "Cos",
+     "norm": "cos",
+     "hit": 49.94,
+     "role": "mist",
+     "style": "mist",
+     "display": "Cos"
+    },
+    {
+     "id": "word-065",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 50.62,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-066",
+     "index": 2,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 50.74,
+     "role": "serif",
+     "style": "serif",
+     "display": "feel"
+    },
+    {
+     "id": "word-067",
+     "index": 3,
+     "text": "like",
+     "norm": "like",
+     "hit": 50.96,
+     "role": "mist",
+     "style": "mist",
+     "display": "like"
+    },
+    {
+     "id": "word-068",
+     "index": 4,
+     "text": "I",
+     "norm": "i",
+     "hit": 51.34,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-069",
+     "index": 5,
+     "text": "got",
+     "norm": "got",
+     "hit": 51.62,
+     "role": "glass",
+     "style": "glass",
+     "display": "got"
+    },
+    {
+     "id": "word-070",
+     "index": 6,
+     "text": "ice",
+     "norm": "ice",
+     "hit": 51.94,
+     "role": "hero",
+     "style": "hero",
+     "display": "ICE"
+    },
+    {
+     "id": "word-071",
+     "index": 7,
+     "text": "in",
+     "norm": "in",
+     "hit": 52.32,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-072",
+     "index": 8,
+     "text": "my",
+     "norm": "my",
+     "hit": 52.58,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-073",
+     "index": 9,
+     "text": "veins",
+     "norm": "veins",
+     "hit": 52.88,
+     "role": "hero",
+     "style": "hero",
+     "display": "VEINS"
+    }
+   ]
+  },
+  {
+   "id": "ice-9",
+   "number": 9,
+   "text": "Feel like I got ice in my veins",
+   "start": 53.2,
+   "end": 55.36,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-074",
+     "index": 0,
+     "text": "Feel",
+     "norm": "feel",
+     "hit": 53.2,
+     "role": "serif",
+     "style": "serif",
+     "display": "Feel"
+    },
+    {
+     "id": "word-075",
+     "index": 1,
+     "text": "like",
+     "norm": "like",
+     "hit": 53.72,
+     "role": "glass",
+     "style": "glass",
+     "display": "like"
+    },
+    {
+     "id": "word-076",
+     "index": 2,
+     "text": "I",
+     "norm": "i",
+     "hit": 53.95,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-077",
+     "index": 3,
+     "text": "got",
+     "norm": "got",
+     "hit": 54.26,
+     "role": "glass",
+     "style": "glass",
+     "display": "got"
+    },
+    {
+     "id": "word-078",
+     "index": 4,
+     "text": "ice",
+     "norm": "ice",
+     "hit": 54.44,
+     "role": "hero",
+     "style": "hero",
+     "display": "ICE"
+    },
+    {
+     "id": "word-079",
+     "index": 5,
+     "text": "in",
+     "norm": "in",
+     "hit": 54.84,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-080",
+     "index": 6,
+     "text": "my",
+     "norm": "my",
+     "hit": 55.06,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-081",
+     "index": 7,
+     "text": "veins",
+     "norm": "veins",
+     "hit": 55.22,
+     "role": "hero",
+     "style": "hero",
+     "display": "VEINS"
+    }
+   ]
+  },
+  {
+   "id": "ice-10",
+   "number": 10,
+   "text": "I can't even complain",
+   "start": 55.42,
+   "end": 56.72,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-082",
+     "index": 0,
+     "text": "I",
+     "norm": "i",
+     "hit": 55.42,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-083",
+     "index": 1,
+     "text": "can't",
+     "norm": "cant",
+     "hit": 55.74,
+     "role": "mist",
+     "style": "mist",
+     "display": "can't"
+    },
+    {
+     "id": "word-084",
+     "index": 2,
+     "text": "even",
+     "norm": "even",
+     "hit": 55.96,
+     "role": "glass",
+     "style": "glass",
+     "display": "even"
+    },
+    {
+     "id": "word-085",
+     "index": 3,
+     "text": "complain",
+     "norm": "complain",
+     "hit": 56.16,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "COMPLAIN"
+    }
+   ]
+  },
+  {
+   "id": "ice-11",
+   "number": 11,
+   "text": "I've been living better still, tho' it's strange",
+   "start": 56.78,
+   "end": 58.52,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-086",
+     "index": 0,
+     "text": "I've",
+     "norm": "ive",
+     "hit": 56.8,
+     "role": "mist",
+     "style": "mist",
+     "display": "I've"
+    },
+    {
+     "id": "word-087",
+     "index": 1,
+     "text": "been",
+     "norm": "been",
+     "hit": 57.1,
+     "role": "mist",
+     "style": "mist",
+     "display": "been"
+    },
+    {
+     "id": "word-088",
+     "index": 2,
+     "text": "living",
+     "norm": "living",
+     "hit": 57.18,
+     "role": "frost",
+     "style": "frost",
+     "display": "living"
+    },
+    {
+     "id": "word-089",
+     "index": 3,
+     "text": "better",
+     "norm": "better",
+     "hit": 57.36,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "BETTER"
+    },
+    {
+     "id": "word-090",
+     "index": 4,
+     "text": "still,",
+     "norm": "still",
+     "hit": 57.7,
+     "role": "mist",
+     "style": "mist",
+     "display": "still,"
+    },
+    {
+     "id": "word-091",
+     "index": 5,
+     "text": "tho'",
+     "norm": "tho",
+     "hit": 58.0,
+     "role": "mist",
+     "style": "mist",
+     "display": "tho'"
+    },
+    {
+     "id": "word-092",
+     "index": 6,
+     "text": "it's",
+     "norm": "its",
+     "hit": 58.14,
+     "role": "glass",
+     "style": "glass",
+     "display": "it's"
+    },
+    {
+     "id": "word-093",
+     "index": 7,
+     "text": "strange",
+     "norm": "strange",
+     "hit": 58.36,
+     "role": "serif",
+     "style": "serif",
+     "display": "strange"
+    }
+   ]
+  },
+  {
+   "id": "ice-12",
+   "number": 12,
+   "text": "The world is so uninviting, I know",
+   "start": 58.58,
+   "end": 60.5,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-094",
+     "index": 0,
+     "text": "The",
+     "norm": "the",
+     "hit": 58.6,
+     "role": "serif",
+     "style": "serif",
+     "display": "The"
+    },
+    {
+     "id": "word-095",
+     "index": 1,
+     "text": "world",
+     "norm": "world",
+     "hit": 59.1,
+     "role": "serif",
+     "style": "serif",
+     "display": "world"
+    },
+    {
+     "id": "word-096",
+     "index": 2,
+     "text": "is",
+     "norm": "is",
+     "hit": 59.28,
+     "role": "mist",
+     "style": "mist",
+     "display": "is"
+    },
+    {
+     "id": "word-097",
+     "index": 3,
+     "text": "so",
+     "norm": "so",
+     "hit": 59.38,
+     "role": "glass",
+     "style": "glass",
+     "display": "so"
+    },
+    {
+     "id": "word-098",
+     "index": 4,
+     "text": "uninviting,",
+     "norm": "uninviting",
+     "hit": 59.58,
+     "role": "serif",
+     "style": "serif",
+     "display": "uninviting,"
+    },
+    {
+     "id": "word-099",
+     "index": 5,
+     "text": "I",
+     "norm": "i",
+     "hit": 60.22,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-100",
+     "index": 6,
+     "text": "know",
+     "norm": "know",
+     "hit": 60.3,
+     "role": "frost",
+     "style": "frost",
+     "display": "know"
+    }
+   ]
+  },
+  {
+   "id": "ice-13",
+   "number": 13,
+   "text": "Cos most the time your riding alone (Oh)",
+   "start": 60.56,
+   "end": 63.36,
+   "section": "chorusA",
+   "words": [
+    {
+     "id": "word-101",
+     "index": 0,
+     "text": "Cos",
+     "norm": "cos",
+     "hit": 60.58,
+     "role": "serif",
+     "style": "serif",
+     "display": "Cos"
+    },
+    {
+     "id": "word-102",
+     "index": 1,
+     "text": "most",
+     "norm": "most",
+     "hit": 60.98,
+     "role": "frost",
+     "style": "frost",
+     "display": "most"
+    },
+    {
+     "id": "word-103",
+     "index": 2,
+     "text": "the",
+     "norm": "the",
+     "hit": 61.3,
+     "role": "glass",
+     "style": "glass",
+     "display": "the"
+    },
+    {
+     "id": "word-104",
+     "index": 3,
+     "text": "time",
+     "norm": "time",
+     "hit": 61.34,
+     "role": "frost",
+     "style": "frost",
+     "display": "time"
+    },
+    {
+     "id": "word-105",
+     "index": 4,
+     "text": "your",
+     "norm": "your",
+     "hit": 61.52,
+     "role": "mist",
+     "style": "mist",
+     "display": "your"
+    },
+    {
+     "id": "word-106",
+     "index": 5,
+     "text": "riding",
+     "norm": "riding",
+     "hit": 61.62,
+     "role": "frost",
+     "style": "frost",
+     "display": "riding"
+    },
+    {
+     "id": "word-107",
+     "index": 6,
+     "text": "alone",
+     "norm": "alone",
+     "hit": 61.88,
+     "role": "serif",
+     "style": "serif",
+     "display": "alone"
+    },
+    {
+     "id": "word-108",
+     "index": 7,
+     "text": "(Ooh)",
+     "norm": "ooh",
+     "hit": 62.4,
+     "role": "mono",
+     "style": "mono",
+     "display": "(Ooh)"
+    }
+   ]
+  },
+  {
+   "id": "ice-14",
+   "number": 14,
+   "text": "Zoobie to my lips, I've been putting in a shift",
+   "start": 63.42,
+   "end": 65.52,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-109",
+     "index": 0,
+     "text": "Zoobie",
+     "norm": "zoobie",
+     "hit": 63.44,
+     "role": "glass",
+     "style": "glass",
+     "display": "Zoobie"
+    },
+    {
+     "id": "word-110",
+     "index": 1,
+     "text": "to",
+     "norm": "to",
+     "hit": 63.86,
+     "role": "glass",
+     "style": "glass",
+     "display": "to"
+    },
+    {
+     "id": "word-111",
+     "index": 2,
+     "text": "my",
+     "norm": "my",
+     "hit": 64.04,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-112",
+     "index": 3,
+     "text": "lips,",
+     "norm": "lips",
+     "hit": 64.18,
+     "role": "frost",
+     "style": "frost",
+     "display": "lips,"
+    },
+    {
+     "id": "word-113",
+     "index": 4,
+     "text": "I've",
+     "norm": "ive",
+     "hit": 64.76,
+     "role": "glass",
+     "style": "glass",
+     "display": "I've"
+    },
+    {
+     "id": "word-114",
+     "index": 5,
+     "text": "been",
+     "norm": "been",
+     "hit": 64.8,
+     "role": "glass",
+     "style": "glass",
+     "display": "been"
+    },
+    {
+     "id": "word-115",
+     "index": 6,
+     "text": "putting",
+     "norm": "putting",
+     "hit": 64.92,
+     "role": "frost",
+     "style": "frost",
+     "display": "putting"
+    },
+    {
+     "id": "word-116",
+     "index": 7,
+     "text": "in",
+     "norm": "in",
+     "hit": 65.1,
+     "role": "serif",
+     "style": "serif",
+     "display": "in"
+    },
+    {
+     "id": "word-117",
+     "index": 8,
+     "text": "a",
+     "norm": "a",
+     "hit": 65.34,
+     "role": "glass",
+     "style": "glass",
+     "display": "a"
+    },
+    {
+     "id": "word-118",
+     "index": 9,
+     "text": "shift",
+     "norm": "shift",
+     "hit": 65.44,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "SHIFT"
+    }
+   ]
+  },
+  {
+   "id": "ice-15",
+   "number": 15,
+   "text": "Gave her woodie in the ritz, to check my feelings still exist",
+   "start": 65.58,
+   "end": 67.96,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-119",
+     "index": 0,
+     "text": "Gave",
+     "norm": "gave",
+     "hit": 65.58,
+     "role": "frost",
+     "style": "frost",
+     "display": "Gave"
+    },
+    {
+     "id": "word-120",
+     "index": 1,
+     "text": "her",
+     "norm": "her",
+     "hit": 66.14,
+     "role": "mist",
+     "style": "mist",
+     "display": "her"
+    },
+    {
+     "id": "word-121",
+     "index": 2,
+     "text": "woodie",
+     "norm": "woodie",
+     "hit": 66.24,
+     "role": "glass",
+     "style": "glass",
+     "display": "woodie"
+    },
+    {
+     "id": "word-122",
+     "index": 3,
+     "text": "in",
+     "norm": "in",
+     "hit": 66.52,
+     "role": "mist",
+     "style": "mist",
+     "display": "in"
+    },
+    {
+     "id": "word-123",
+     "index": 4,
+     "text": "the",
+     "norm": "the",
+     "hit": 66.64,
+     "role": "glass",
+     "style": "glass",
+     "display": "the"
+    },
+    {
+     "id": "word-124",
+     "index": 5,
+     "text": "ritz,",
+     "norm": "ritz",
+     "hit": 66.76,
+     "role": "glass",
+     "style": "glass",
+     "display": "ritz,"
+    },
+    {
+     "id": "word-125",
+     "index": 6,
+     "text": "to",
+     "norm": "to",
+     "hit": 66.94,
+     "role": "glass",
+     "style": "glass",
+     "display": "to"
+    },
+    {
+     "id": "word-126",
+     "index": 7,
+     "text": "check",
+     "norm": "check",
+     "hit": 67.1,
+     "role": "frost",
+     "style": "frost",
+     "display": "check"
+    },
+    {
+     "id": "word-127",
+     "index": 8,
+     "text": "my",
+     "norm": "my",
+     "hit": 67.24,
+     "role": "mist",
+     "style": "mist",
+     "display": "my"
+    },
+    {
+     "id": "word-128",
+     "index": 9,
+     "text": "feelings",
+     "norm": "feelings",
+     "hit": 67.42,
+     "role": "frost",
+     "style": "frost",
+     "display": "feelings"
+    },
+    {
+     "id": "word-129",
+     "index": 10,
+     "text": "still",
+     "norm": "still",
+     "hit": 67.62,
+     "role": "glass",
+     "style": "glass",
+     "display": "still"
+    },
+    {
+     "id": "word-130",
+     "index": 11,
+     "text": "exist",
+     "norm": "exist",
+     "hit": 67.86,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "EXIST"
+    }
+   ]
+  },
+  {
+   "id": "ice-16",
+   "number": 16,
+   "text": "Cos I ain't felt myself in ages",
+   "start": 68.02,
+   "end": 69.6,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-131",
+     "index": 0,
+     "text": "Cos",
+     "norm": "cos",
+     "hit": 68.04,
+     "role": "glass",
+     "style": "glass",
+     "display": "Cos"
+    },
+    {
+     "id": "word-132",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 68.4,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-133",
+     "index": 2,
+     "text": "ain't",
+     "norm": "aint",
+     "hit": 68.56,
+     "role": "mist",
+     "style": "mist",
+     "display": "ain't"
+    },
+    {
+     "id": "word-134",
+     "index": 3,
+     "text": "felt",
+     "norm": "felt",
+     "hit": 68.76,
+     "role": "frost",
+     "style": "frost",
+     "display": "felt"
+    },
+    {
+     "id": "word-135",
+     "index": 4,
+     "text": "myself",
+     "norm": "myself",
+     "hit": 68.84,
+     "role": "glass",
+     "style": "glass",
+     "display": "myself"
+    },
+    {
+     "id": "word-136",
+     "index": 5,
+     "text": "in",
+     "norm": "in",
+     "hit": 69.18,
+     "role": "serif",
+     "style": "serif",
+     "display": "in"
+    },
+    {
+     "id": "word-137",
+     "index": 6,
+     "text": "ages",
+     "norm": "ages",
+     "hit": 69.34,
+     "role": "serif",
+     "style": "serif",
+     "display": "ages"
+    }
+   ]
+  },
+  {
+   "id": "ice-17",
+   "number": 17,
+   "text": "You ask me why, it's complicated",
+   "start": 69.66,
+   "end": 71.68,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-138",
+     "index": 0,
+     "text": "You",
+     "norm": "you",
+     "hit": 69.68,
+     "role": "glass",
+     "style": "glass",
+     "display": "You"
+    },
+    {
+     "id": "word-139",
+     "index": 1,
+     "text": "ask",
+     "norm": "ask",
+     "hit": 70.32,
+     "role": "serif",
+     "style": "serif",
+     "display": "ask"
+    },
+    {
+     "id": "word-140",
+     "index": 2,
+     "text": "me",
+     "norm": "me",
+     "hit": 70.48,
+     "role": "glass",
+     "style": "glass",
+     "display": "me"
+    },
+    {
+     "id": "word-141",
+     "index": 3,
+     "text": "why,",
+     "norm": "why",
+     "hit": 70.62,
+     "role": "serif",
+     "style": "serif",
+     "display": "why,"
+    },
+    {
+     "id": "word-142",
+     "index": 4,
+     "text": "it's",
+     "norm": "its",
+     "hit": 70.78,
+     "role": "mist",
+     "style": "mist",
+     "display": "it's"
+    },
+    {
+     "id": "word-143",
+     "index": 5,
+     "text": "complicated",
+     "norm": "complicated",
+     "hit": 70.94,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "COMPLICATED"
+    }
+   ]
+  },
+  {
+   "id": "ice-18",
+   "number": 18,
+   "text": "Still having these money conversations",
+   "start": 71.76,
+   "end": 73.2,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-144",
+     "index": 0,
+     "text": "Still",
+     "norm": "still",
+     "hit": 71.78,
+     "role": "serif",
+     "style": "serif",
+     "display": "Still"
+    },
+    {
+     "id": "word-145",
+     "index": 1,
+     "text": "having",
+     "norm": "having",
+     "hit": 72.04,
+     "role": "mist",
+     "style": "mist",
+     "display": "having"
+    },
+    {
+     "id": "word-146",
+     "index": 2,
+     "text": "these",
+     "norm": "these",
+     "hit": 72.36,
+     "role": "serif",
+     "style": "serif",
+     "display": "these"
+    },
+    {
+     "id": "word-147",
+     "index": 3,
+     "text": "money",
+     "norm": "money",
+     "hit": 72.5,
+     "role": "frost",
+     "style": "frost",
+     "display": "money"
+    },
+    {
+     "id": "word-148",
+     "index": 4,
+     "text": "conversations",
+     "norm": "conversations",
+     "hit": 72.72,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "CONVERSATIONS"
+    }
+   ]
+  },
+  {
+   "id": "ice-19",
+   "number": 19,
+   "text": "And she been talking crazy on the telephone",
+   "start": 73.26,
+   "end": 76.02,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-149",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 73.28,
+     "role": "glass",
+     "style": "glass",
+     "display": "And"
+    },
+    {
+     "id": "word-150",
+     "index": 1,
+     "text": "she",
+     "norm": "she",
+     "hit": 74.38,
+     "role": "serif",
+     "style": "serif",
+     "display": "she"
+    },
+    {
+     "id": "word-151",
+     "index": 2,
+     "text": "been",
+     "norm": "been",
+     "hit": 74.54,
+     "role": "serif",
+     "style": "serif",
+     "display": "been"
+    },
+    {
+     "id": "word-152",
+     "index": 3,
+     "text": "talking",
+     "norm": "talking",
+     "hit": 74.66,
+     "role": "frost",
+     "style": "frost",
+     "display": "talking"
+    },
+    {
+     "id": "word-153",
+     "index": 4,
+     "text": "crazy",
+     "norm": "crazy",
+     "hit": 74.96,
+     "role": "frost",
+     "style": "frost",
+     "display": "crazy"
+    },
+    {
+     "id": "word-154",
+     "index": 5,
+     "text": "on",
+     "norm": "on",
+     "hit": 75.24,
+     "role": "glass",
+     "style": "glass",
+     "display": "on"
+    },
+    {
+     "id": "word-155",
+     "index": 6,
+     "text": "the",
+     "norm": "the",
+     "hit": 75.58,
+     "role": "serif",
+     "style": "serif",
+     "display": "the"
+    },
+    {
+     "id": "word-156",
+     "index": 7,
+     "text": "telephone",
+     "norm": "telephone",
+     "hit": 75.68,
+     "role": "serif",
+     "style": "serif",
+     "display": "telephone"
+    }
+   ]
+  },
+  {
+   "id": "ice-20",
+   "number": 20,
+   "text": "But I know she would rather be here than left alone",
+   "start": 76.08,
+   "end": 78.98,
+   "section": "verseB",
+   "words": [
+    {
+     "id": "word-157",
+     "index": 0,
+     "text": "But",
+     "norm": "but",
+     "hit": 76.1,
+     "role": "mist",
+     "style": "mist",
+     "display": "But"
+    },
+    {
+     "id": "word-158",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 76.66,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-159",
+     "index": 2,
+     "text": "know",
+     "norm": "know",
+     "hit": 76.78,
+     "role": "frost",
+     "style": "frost",
+     "display": "know"
+    },
+    {
+     "id": "word-160",
+     "index": 3,
+     "text": "she",
+     "norm": "she",
+     "hit": 76.92,
+     "role": "glass",
+     "style": "glass",
+     "display": "she"
+    },
+    {
+     "id": "word-161",
+     "index": 4,
+     "text": "would",
+     "norm": "would",
+     "hit": 77.12,
+     "role": "glass",
+     "style": "glass",
+     "display": "would"
+    },
+    {
+     "id": "word-162",
+     "index": 5,
+     "text": "rather",
+     "norm": "rather",
+     "hit": 77.26,
+     "role": "frost",
+     "style": "frost",
+     "display": "rather"
+    },
+    {
+     "id": "word-163",
+     "index": 6,
+     "text": "be",
+     "norm": "be",
+     "hit": 77.44,
+     "role": "mist",
+     "style": "mist",
+     "display": "be"
+    },
+    {
+     "id": "word-164",
+     "index": 7,
+     "text": "here",
+     "norm": "here",
+     "hit": 77.76,
+     "role": "serif",
+     "style": "serif",
+     "display": "here"
+    },
+    {
+     "id": "word-165",
+     "index": 8,
+     "text": "than",
+     "norm": "than",
+     "hit": 77.96,
+     "role": "glass",
+     "style": "glass",
+     "display": "than"
+    },
+    {
+     "id": "word-292",
+     "index": 9,
+     "text": "be",
+     "norm": "be",
+     "hit": 78.1,
+     "role": "mist",
+     "style": "mist",
+     "display": "be"
+    },
+    {
+     "id": "word-166",
+     "index": 10,
+     "text": "left",
+     "norm": "left",
+     "hit": 78.24,
+     "role": "frost",
+     "style": "frost",
+     "display": "left"
+    },
+    {
+     "id": "word-167",
+     "index": 11,
+     "text": "alone",
+     "norm": "alone",
+     "hit": 78.4,
+     "role": "serif",
+     "style": "serif",
+     "display": "alone"
+    }
+   ]
+  },
+  {
+   "id": "ice-21",
+   "number": 21,
+   "text": "Got so many decisions that are ahead of me",
+   "start": 79.04,
+   "end": 81.18,
+   "section": "preB",
+   "words": [
+    {
+     "id": "word-168",
+     "index": 0,
+     "text": "Got",
+     "norm": "got",
+     "hit": 79.06,
+     "role": "mist",
+     "style": "mist",
+     "display": "Got"
+    },
+    {
+     "id": "word-169",
+     "index": 1,
+     "text": "so",
+     "norm": "so",
+     "hit": 79.32,
+     "role": "serif",
+     "style": "serif",
+     "display": "so"
+    },
+    {
+     "id": "word-170",
+     "index": 2,
+     "text": "many",
+     "norm": "many",
+     "hit": 79.48,
+     "role": "serif",
+     "style": "serif",
+     "display": "many"
+    },
+    {
+     "id": "word-171",
+     "index": 3,
+     "text": "decisions",
+     "norm": "decisions",
+     "hit": 79.76,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "DECISIONS"
+    },
+    {
+     "id": "word-172",
+     "index": 4,
+     "text": "that",
+     "norm": "that",
+     "hit": 80.22,
+     "role": "glass",
+     "style": "glass",
+     "display": "that"
+    },
+    {
+     "id": "word-173",
+     "index": 5,
+     "text": "are",
+     "norm": "are",
+     "hit": 80.48,
+     "role": "mist",
+     "style": "mist",
+     "display": "are"
+    },
+    {
+     "id": "word-174",
+     "index": 6,
+     "text": "ahead",
+     "norm": "ahead",
+     "hit": 80.74,
+     "role": "serif",
+     "style": "serif",
+     "display": "ahead"
+    },
+    {
+     "id": "word-175",
+     "index": 7,
+     "text": "of",
+     "norm": "of",
+     "hit": 81.0,
+     "role": "glass",
+     "style": "glass",
+     "display": "of"
+    },
+    {
+     "id": "word-176",
+     "index": 8,
+     "text": "me",
+     "norm": "me",
+     "hit": 81.12,
+     "role": "serif",
+     "style": "serif",
+     "display": "me"
+    }
+   ]
+  },
+  {
+   "id": "ice-22",
+   "number": 22,
+   "text": "But, I'm honestly really just trying to better me",
+   "start": 81.24,
+   "end": 83.78,
+   "section": "preB",
+   "words": [
+    {
+     "id": "word-177",
+     "index": 0,
+     "text": "But,",
+     "norm": "but",
+     "hit": 81.26,
+     "role": "mist",
+     "style": "mist",
+     "display": "But,"
+    },
+    {
+     "id": "word-178",
+     "index": 1,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 81.6,
+     "role": "serif",
+     "style": "serif",
+     "display": "I'm"
+    },
+    {
+     "id": "word-179",
+     "index": 2,
+     "text": "honestly",
+     "norm": "honestly",
+     "hit": 82.12,
+     "role": "frost",
+     "style": "frost",
+     "display": "honestly"
+    },
+    {
+     "id": "word-180",
+     "index": 3,
+     "text": "really",
+     "norm": "really",
+     "hit": 82.32,
+     "role": "glass",
+     "style": "glass",
+     "display": "really"
+    },
+    {
+     "id": "word-181",
+     "index": 4,
+     "text": "just",
+     "norm": "just",
+     "hit": 82.72,
+     "role": "glass",
+     "style": "glass",
+     "display": "just"
+    },
+    {
+     "id": "word-182",
+     "index": 5,
+     "text": "trying",
+     "norm": "trying",
+     "hit": 82.98,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "TRYING"
+    },
+    {
+     "id": "word-183",
+     "index": 6,
+     "text": "to",
+     "norm": "to",
+     "hit": 83.24,
+     "role": "serif",
+     "style": "serif",
+     "display": "to"
+    },
+    {
+     "id": "word-184",
+     "index": 7,
+     "text": "better",
+     "norm": "better",
+     "hit": 83.42,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "BETTER"
+    },
+    {
+     "id": "word-185",
+     "index": 8,
+     "text": "me",
+     "norm": "me",
+     "hit": 83.66,
+     "role": "glass",
+     "style": "glass",
+     "display": "me"
+    }
+   ]
+  },
+  {
+   "id": "ice-23",
+   "number": 23,
+   "text": "And I feel like, that everybody in this world try to do me wrong",
+   "start": 83.84,
+   "end": 87.6,
+   "section": "preB",
+   "words": [
+    {
+     "id": "word-186",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 83.86,
+     "role": "mist",
+     "style": "mist",
+     "display": "And"
+    },
+    {
+     "id": "word-187",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 84.48,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-188",
+     "index": 2,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 84.54,
+     "role": "glass",
+     "style": "glass",
+     "display": "feel"
+    },
+    {
+     "id": "word-189",
+     "index": 3,
+     "text": "like,",
+     "norm": "like",
+     "hit": 84.82,
+     "role": "mist",
+     "style": "mist",
+     "display": "like,"
+    },
+    {
+     "id": "word-190",
+     "index": 4,
+     "text": "that",
+     "norm": "that",
+     "hit": 85.28,
+     "role": "glass",
+     "style": "glass",
+     "display": "that"
+    },
+    {
+     "id": "word-191",
+     "index": 5,
+     "text": "everybody",
+     "norm": "everybody",
+     "hit": 85.9,
+     "role": "frost",
+     "style": "frost",
+     "display": "everybody"
+    },
+    {
+     "id": "word-192",
+     "index": 6,
+     "text": "in",
+     "norm": "in",
+     "hit": 86.24,
+     "role": "serif",
+     "style": "serif",
+     "display": "in"
+    },
+    {
+     "id": "word-193",
+     "index": 7,
+     "text": "this",
+     "norm": "this",
+     "hit": 86.74,
+     "role": "glass",
+     "style": "glass",
+     "display": "this"
+    },
+    {
+     "id": "word-194",
+     "index": 8,
+     "text": "world",
+     "norm": "world",
+     "hit": 86.86,
+     "role": "serif",
+     "style": "serif",
+     "display": "world"
+    },
+    {
+     "id": "word-195",
+     "index": 9,
+     "text": "try",
+     "norm": "try",
+     "hit": 87.0,
+     "role": "serif",
+     "style": "serif",
+     "display": "try"
+    },
+    {
+     "id": "word-196",
+     "index": 10,
+     "text": "to",
+     "norm": "to",
+     "hit": 87.14,
+     "role": "glass",
+     "style": "glass",
+     "display": "to"
+    },
+    {
+     "id": "word-197",
+     "index": 11,
+     "text": "do",
+     "norm": "do",
+     "hit": 87.26,
+     "role": "serif",
+     "style": "serif",
+     "display": "do"
+    },
+    {
+     "id": "word-198",
+     "index": 12,
+     "text": "me",
+     "norm": "me",
+     "hit": 87.38,
+     "role": "mist",
+     "style": "mist",
+     "display": "me"
+    },
+    {
+     "id": "word-199",
+     "index": 13,
+     "text": "wrong",
+     "norm": "wrong",
+     "hit": 87.5,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "WRONG"
+    }
+   ]
+  },
+  {
+   "id": "ice-24",
+   "number": 24,
+   "text": "And I feeling really cold so I write this song",
+   "start": 87.66,
+   "end": 90.18,
+   "section": "preB",
+   "words": [
+    {
+     "id": "word-200",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 87.68,
+     "role": "serif",
+     "style": "serif",
+     "display": "And"
+    },
+    {
+     "id": "word-201",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 88.3,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-202",
+     "index": 2,
+     "text": "feeling",
+     "norm": "feeling",
+     "hit": 88.46,
+     "role": "frost",
+     "style": "frost",
+     "display": "feeling"
+    },
+    {
+     "id": "word-203",
+     "index": 3,
+     "text": "really",
+     "norm": "really",
+     "hit": 88.66,
+     "role": "glass",
+     "style": "glass",
+     "display": "really"
+    },
+    {
+     "id": "word-204",
+     "index": 4,
+     "text": "cold",
+     "norm": "cold",
+     "hit": 89.04,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "COLD"
+    },
+    {
+     "id": "word-205",
+     "index": 5,
+     "text": "so",
+     "norm": "so",
+     "hit": 89.26,
+     "role": "mist",
+     "style": "mist",
+     "display": "so"
+    },
+    {
+     "id": "word-206",
+     "index": 6,
+     "text": "I",
+     "norm": "i",
+     "hit": 89.56,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-207",
+     "index": 7,
+     "text": "wrote",
+     "norm": "wrote",
+     "hit": 89.76,
+     "role": "frost",
+     "style": "frost",
+     "display": "wrote"
+    },
+    {
+     "id": "word-208",
+     "index": 8,
+     "text": "this",
+     "norm": "this",
+     "hit": 89.9,
+     "role": "mist",
+     "style": "mist",
+     "display": "this"
+    },
+    {
+     "id": "word-209",
+     "index": 9,
+     "text": "song",
+     "norm": "song",
+     "hit": 90.04,
+     "role": "serif",
+     "style": "serif",
+     "display": "song"
+    }
+   ]
+  },
+  {
+   "id": "ice-25",
+   "number": 25,
+   "text": "I got everybody with me but I feel alone",
+   "start": 90.24,
+   "end": 93.44,
+   "section": "preB",
+   "words": [
+    {
+     "id": "word-210",
+     "index": 0,
+     "text": "I",
+     "norm": "i",
+     "hit": 90.26,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-211",
+     "index": 1,
+     "text": "got",
+     "norm": "got",
+     "hit": 90.8,
+     "role": "mist",
+     "style": "mist",
+     "display": "got"
+    },
+    {
+     "id": "word-212",
+     "index": 2,
+     "text": "everybody",
+     "norm": "everybody",
+     "hit": 91.02,
+     "role": "frost",
+     "style": "frost",
+     "display": "everybody"
+    },
+    {
+     "id": "word-213",
+     "index": 3,
+     "text": "with",
+     "norm": "with",
+     "hit": 91.36,
+     "role": "serif",
+     "style": "serif",
+     "display": "with"
+    },
+    {
+     "id": "word-214",
+     "index": 4,
+     "text": "me",
+     "norm": "me",
+     "hit": 91.78,
+     "role": "serif",
+     "style": "serif",
+     "display": "me"
+    },
+    {
+     "id": "word-215",
+     "index": 5,
+     "text": "but",
+     "norm": "but",
+     "hit": 91.98,
+     "role": "serif",
+     "style": "serif",
+     "display": "but"
+    },
+    {
+     "id": "word-216",
+     "index": 6,
+     "text": "I",
+     "norm": "i",
+     "hit": 92.16,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-217",
+     "index": 7,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 92.32,
+     "role": "glass",
+     "style": "glass",
+     "display": "feel"
+    },
+    {
+     "id": "word-218",
+     "index": 8,
+     "text": "alone",
+     "norm": "alone",
+     "hit": 92.5,
+     "role": "serif",
+     "style": "serif",
+     "display": "alone"
+    }
+   ]
+  },
+  {
+   "id": "ice-26",
+   "number": 26,
+   "text": "I keep going round and round in these circles",
+   "start": 94.18,
+   "end": 99.7,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-219",
+     "index": 0,
+     "text": "I",
+     "norm": "i",
+     "hit": 94.18,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-220",
+     "index": 1,
+     "text": "keep",
+     "norm": "keep",
+     "hit": 94.94,
+     "role": "frost",
+     "style": "frost",
+     "display": "keep"
+    },
+    {
+     "id": "word-221",
+     "index": 2,
+     "text": "going",
+     "norm": "going",
+     "hit": 95.32,
+     "role": "frost",
+     "style": "frost",
+     "display": "going"
+    },
+    {
+     "id": "word-222",
+     "index": 3,
+     "text": "round",
+     "norm": "round",
+     "hit": 96.55,
+     "role": "frost",
+     "style": "frost",
+     "display": "round"
+    },
+    {
+     "id": "word-223",
+     "index": 4,
+     "text": "and",
+     "norm": "and",
+     "hit": 97.14,
+     "role": "glass",
+     "style": "glass",
+     "display": "and"
+    },
+    {
+     "id": "word-224",
+     "index": 5,
+     "text": "round",
+     "norm": "round",
+     "hit": 97.58,
+     "role": "frost",
+     "style": "frost",
+     "display": "round"
+    },
+    {
+     "id": "word-225",
+     "index": 6,
+     "text": "in",
+     "norm": "in",
+     "hit": 98.1,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-226",
+     "index": 7,
+     "text": "these",
+     "norm": "these",
+     "hit": 98.6,
+     "role": "mist",
+     "style": "mist",
+     "display": "these"
+    },
+    {
+     "id": "word-227",
+     "index": 8,
+     "text": "circles",
+     "norm": "circles",
+     "hit": 98.88,
+     "role": "serif",
+     "style": "serif",
+     "display": "circles"
+    }
+   ]
+  },
+  {
+   "id": "ice-27",
+   "number": 27,
+   "text": "And I wonder when I'm ever gonna change",
+   "start": 100.94,
+   "end": 104.68,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-228",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 100.94,
+     "role": "glass",
+     "style": "glass",
+     "display": "And"
+    },
+    {
+     "id": "word-229",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 101.7,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-230",
+     "index": 2,
+     "text": "wonder",
+     "norm": "wonder",
+     "hit": 101.8,
+     "role": "frost",
+     "style": "frost",
+     "display": "wonder"
+    },
+    {
+     "id": "word-231",
+     "index": 3,
+     "text": "when",
+     "norm": "when",
+     "hit": 102.1,
+     "role": "glass",
+     "style": "glass",
+     "display": "when"
+    },
+    {
+     "id": "word-232",
+     "index": 4,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 102.78,
+     "role": "glass",
+     "style": "glass",
+     "display": "I'm"
+    },
+    {
+     "id": "word-233",
+     "index": 5,
+     "text": "ever",
+     "norm": "ever",
+     "hit": 103.2,
+     "role": "glass",
+     "style": "glass",
+     "display": "ever"
+    },
+    {
+     "id": "word-234",
+     "index": 6,
+     "text": "gon'",
+     "norm": "gon",
+     "hit": 103.48,
+     "role": "glass",
+     "style": "glass",
+     "display": "gon'"
+    },
+    {
+     "id": "word-235",
+     "index": 7,
+     "text": "change",
+     "norm": "change",
+     "hit": 103.92,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "CHANGE"
+    }
+   ]
+  },
+  {
+   "id": "ice-28",
+   "number": 28,
+   "text": "Sometimes I just can't be sure of my purpose",
+   "start": 104.74,
+   "end": 109.82,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-236",
+     "index": 0,
+     "text": "Sometimes",
+     "norm": "sometimes",
+     "hit": 104.76,
+     "role": "frost",
+     "style": "frost",
+     "display": "Sometimes"
+    },
+    {
+     "id": "word-237",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 105.62,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-238",
+     "index": 2,
+     "text": "just",
+     "norm": "just",
+     "hit": 105.66,
+     "role": "mist",
+     "style": "mist",
+     "display": "just"
+    },
+    {
+     "id": "word-239",
+     "index": 3,
+     "text": "can't",
+     "norm": "cant",
+     "hit": 106.9,
+     "role": "glass",
+     "style": "glass",
+     "display": "can't"
+    },
+    {
+     "id": "word-240",
+     "index": 4,
+     "text": "be",
+     "norm": "be",
+     "hit": 107.6,
+     "role": "glass",
+     "style": "glass",
+     "display": "be"
+    },
+    {
+     "id": "word-241",
+     "index": 5,
+     "text": "sure",
+     "norm": "sure",
+     "hit": 107.76,
+     "role": "frost",
+     "style": "frost",
+     "display": "sure"
+    },
+    {
+     "id": "word-242",
+     "index": 6,
+     "text": "of",
+     "norm": "of",
+     "hit": 108.5,
+     "role": "glass",
+     "style": "glass",
+     "display": "of"
+    },
+    {
+     "id": "word-243",
+     "index": 7,
+     "text": "my",
+     "norm": "my",
+     "hit": 108.85,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-244",
+     "index": 8,
+     "text": "purpose",
+     "norm": "purpose",
+     "hit": 109.16,
+     "role": "serif",
+     "style": "serif",
+     "display": "purpose"
+    }
+   ]
+  },
+  {
+   "id": "ice-29",
+   "number": 29,
+   "text": "And I feel like I got ice in my veins",
+   "start": 111.1,
+   "end": 114.88,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-245",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 111.1,
+     "role": "glass",
+     "style": "glass",
+     "display": "And"
+    },
+    {
+     "id": "word-246",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 111.9,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-247",
+     "index": 2,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 112.0,
+     "role": "mist",
+     "style": "mist",
+     "display": "feel"
+    },
+    {
+     "id": "word-248",
+     "index": 3,
+     "text": "like",
+     "norm": "like",
+     "hit": 112.24,
+     "role": "glass",
+     "style": "glass",
+     "display": "like"
+    },
+    {
+     "id": "word-249",
+     "index": 4,
+     "text": "I",
+     "norm": "i",
+     "hit": 112.6,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-250",
+     "index": 5,
+     "text": "got",
+     "norm": "got",
+     "hit": 112.88,
+     "role": "glass",
+     "style": "glass",
+     "display": "got"
+    },
+    {
+     "id": "word-251",
+     "index": 6,
+     "text": "ice",
+     "norm": "ice",
+     "hit": 113.18,
+     "role": "hero",
+     "style": "hero",
+     "display": "ICE"
+    },
+    {
+     "id": "word-252",
+     "index": 7,
+     "text": "in",
+     "norm": "in",
+     "hit": 113.64,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-253",
+     "index": 8,
+     "text": "my",
+     "norm": "my",
+     "hit": 113.84,
+     "role": "mist",
+     "style": "mist",
+     "display": "my"
+    },
+    {
+     "id": "word-254",
+     "index": 9,
+     "text": "veins",
+     "norm": "veins",
+     "hit": 114.12,
+     "role": "hero",
+     "style": "hero",
+     "display": "VEINS"
+    }
+   ]
+  },
+  {
+   "id": "ice-30",
+   "number": 30,
+   "text": "I'm cold hearted I'm trying I swear",
+   "start": 114.94,
+   "end": 118.72,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-255",
+     "index": 0,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 114.96,
+     "role": "glass",
+     "style": "glass",
+     "display": "I'm"
+    },
+    {
+     "id": "word-256",
+     "index": 1,
+     "text": "cold",
+     "norm": "cold",
+     "hit": 115.22,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "COLD"
+    },
+    {
+     "id": "word-257",
+     "index": 2,
+     "text": "hearted",
+     "norm": "hearted",
+     "hit": 115.46,
+     "role": "cracked",
+     "style": "cracked",
+     "display": "HEARTED"
+    },
+    {
+     "id": "word-258",
+     "index": 3,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 116.44,
+     "role": "serif",
+     "style": "serif",
+     "display": "I'm"
+    },
+    {
+     "id": "word-259",
+     "index": 4,
+     "text": "trying",
+     "norm": "trying",
+     "hit": 116.74,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "TRYING"
+    },
+    {
+     "id": "word-260",
+     "index": 5,
+     "text": "I",
+     "norm": "i",
+     "hit": 118.0,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-261",
+     "index": 6,
+     "text": "swear",
+     "norm": "swear",
+     "hit": 118.12,
+     "role": "frost",
+     "style": "frost",
+     "display": "swear"
+    }
+   ]
+  },
+  {
+   "id": "ice-31",
+   "number": 31,
+   "text": "If I told you I'm that fine, I was lying (Oh)",
+   "start": 119.42,
+   "end": 124.48,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-262",
+     "index": 0,
+     "text": "If",
+     "norm": "if",
+     "hit": 119.44,
+     "role": "glass",
+     "style": "glass",
+     "display": "If"
+    },
+    {
+     "id": "word-263",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 120.22,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-264",
+     "index": 2,
+     "text": "told",
+     "norm": "told",
+     "hit": 120.4,
+     "role": "frost",
+     "style": "frost",
+     "display": "told"
+    },
+    {
+     "id": "word-265",
+     "index": 3,
+     "text": "you",
+     "norm": "you",
+     "hit": 120.64,
+     "role": "glass",
+     "style": "glass",
+     "display": "you"
+    },
+    {
+     "id": "word-266",
+     "index": 4,
+     "text": "that",
+     "norm": "that",
+     "hit": 120.86,
+     "role": "mist",
+     "style": "mist",
+     "display": "that"
+    },
+    {
+     "id": "word-267",
+     "index": 5,
+     "text": "I'm",
+     "norm": "im",
+     "hit": 121.44,
+     "role": "mist",
+     "style": "mist",
+     "display": "I'm"
+    },
+    {
+     "id": "word-268",
+     "index": 6,
+     "text": "fine,",
+     "norm": "fine",
+     "hit": 121.64,
+     "role": "glacier",
+     "style": "glacier",
+     "display": "FINE,"
+    },
+    {
+     "id": "word-269",
+     "index": 7,
+     "text": "I",
+     "norm": "i",
+     "hit": 122.76,
+     "role": "serif",
+     "style": "serif",
+     "display": "I"
+    },
+    {
+     "id": "word-270",
+     "index": 8,
+     "text": "was",
+     "norm": "was",
+     "hit": 122.92,
+     "role": "glass",
+     "style": "glass",
+     "display": "was"
+    },
+    {
+     "id": "word-271",
+     "index": 9,
+     "text": "lying",
+     "norm": "lying",
+     "hit": 123.18,
+     "role": "serif",
+     "style": "serif",
+     "display": "lying"
+    },
+    {
+     "id": "word-272",
+     "index": 10,
+     "text": "(Oh)",
+     "norm": "oh",
+     "hit": 124.05,
+     "role": "mono",
+     "style": "mono",
+     "display": "(Oh)"
+    }
+   ]
+  },
+  {
+   "id": "ice-32",
+   "number": 32,
+   "text": "And I wonder if they really care about me",
+   "start": 124.54,
+   "end": 130.18,
+   "section": "chorusB",
+   "words": [
+    {
+     "id": "word-273",
+     "index": 0,
+     "text": "And",
+     "norm": "and",
+     "hit": 124.56,
+     "role": "mist",
+     "style": "mist",
+     "display": "And"
+    },
+    {
+     "id": "word-274",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 125.3,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-275",
+     "index": 2,
+     "text": "wonder",
+     "norm": "wonder",
+     "hit": 125.8,
+     "role": "frost",
+     "style": "frost",
+     "display": "wonder"
+    },
+    {
+     "id": "word-276",
+     "index": 3,
+     "text": "if",
+     "norm": "if",
+     "hit": 126.2,
+     "role": "serif",
+     "style": "serif",
+     "display": "if"
+    },
+    {
+     "id": "word-277",
+     "index": 4,
+     "text": "they",
+     "norm": "they",
+     "hit": 127.02,
+     "role": "glass",
+     "style": "glass",
+     "display": "they"
+    },
+    {
+     "id": "word-278",
+     "index": 5,
+     "text": "really",
+     "norm": "really",
+     "hit": 127.26,
+     "role": "glass",
+     "style": "glass",
+     "display": "really"
+    },
+    {
+     "id": "word-279",
+     "index": 6,
+     "text": "care",
+     "norm": "care",
+     "hit": 128.1,
+     "role": "serif",
+     "style": "serif",
+     "display": "care"
+    },
+    {
+     "id": "word-280",
+     "index": 7,
+     "text": "about",
+     "norm": "about",
+     "hit": 128.62,
+     "role": "glass",
+     "style": "glass",
+     "display": "about"
+    },
+    {
+     "id": "word-281",
+     "index": 8,
+     "text": "me",
+     "norm": "me",
+     "hit": 129.34,
+     "role": "serif",
+     "style": "serif",
+     "display": "me"
+    }
+   ]
+  },
+  {
+   "id": "ice-33",
+   "number": 33,
+   "text": "Cos I feel like I got ice in my veins",
+   "start": 131.52,
+   "end": 135.41,
+   "section": "finale",
+   "words": [
+    {
+     "id": "word-282",
+     "index": 0,
+     "text": "Cos",
+     "norm": "cos",
+     "hit": 131.54,
+     "role": "mist",
+     "style": "mist",
+     "display": "Cos"
+    },
+    {
+     "id": "word-283",
+     "index": 1,
+     "text": "I",
+     "norm": "i",
+     "hit": 132.32,
+     "role": "mist",
+     "style": "mist",
+     "display": "I"
+    },
+    {
+     "id": "word-284",
+     "index": 2,
+     "text": "feel",
+     "norm": "feel",
+     "hit": 132.44,
+     "role": "serif",
+     "style": "serif",
+     "display": "feel"
+    },
+    {
+     "id": "word-285",
+     "index": 3,
+     "text": "like",
+     "norm": "like",
+     "hit": 132.68,
+     "role": "mist",
+     "style": "mist",
+     "display": "like"
+    },
+    {
+     "id": "word-286",
+     "index": 4,
+     "text": "I",
+     "norm": "i",
+     "hit": 133.06,
+     "role": "glass",
+     "style": "glass",
+     "display": "I"
+    },
+    {
+     "id": "word-287",
+     "index": 5,
+     "text": "got",
+     "norm": "got",
+     "hit": 133.32,
+     "role": "mist",
+     "style": "mist",
+     "display": "got"
+    },
+    {
+     "id": "word-288",
+     "index": 6,
+     "text": "ice",
+     "norm": "ice",
+     "hit": 133.64,
+     "role": "hero",
+     "style": "hero",
+     "display": "ICE"
+    },
+    {
+     "id": "word-289",
+     "index": 7,
+     "text": "in",
+     "norm": "in",
+     "hit": 134.08,
+     "role": "glass",
+     "style": "glass",
+     "display": "in"
+    },
+    {
+     "id": "word-290",
+     "index": 8,
+     "text": "my",
+     "norm": "my",
+     "hit": 134.3,
+     "role": "serif",
+     "style": "serif",
+     "display": "my"
+    },
+    {
+     "id": "word-291",
+     "index": 9,
+     "text": "veins",
+     "norm": "veins",
+     "hit": 134.6,
+     "role": "hero",
+     "style": "hero",
+     "display": "VEINS"
+    }
+   ]
+  }
+ ]
+}

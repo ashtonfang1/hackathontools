@@ -1,123 +1,160 @@
-# hackathontools
+# Ice in My Veins - ARTAN (60 fps image filled lyric film)
 
-An end-to-end hackathon & Devpost automation toolkit combining **[`IdkwhatImD0ing/hackathonstarterkit`](https://github.com/IdkwhatImD0ing/hackathonstarterkit)**, **[`challengepost/learn-ai-basics`](https://github.com/challengepost/learn-ai-basics)**, 100 agent skills, 172 VoltAgent subagents, slash commands, 16 project MCP servers (video, recording, and YouTube included), **Playwright**, **edge-tts**, **FFmpeg**, **Remotion**, a best-quality local-to-YouTube master pipeline, a **YouTube Data API v3 uploader**, a **Reward & Live-Event Attendance Detector**, and a **local CLI-synced DevLogs server**.
+A frame by frame lyric film for **ARTAN - Ice in My Veins**, rebuilt so the words are the picture.
+Every scene shows multi word phrases that build word by word on the lyric hits. Every word is filled with a custom image chosen to match the lyric: ice veins, frost, flames, liquid gold, cash engraving, a rotary telephone, velvet, a studio microphone, storm clouds, a night road and more. Backgrounds are calm, dark, graded stock video clips picked to fit the lyric, with no neon, no bokeh circles, no fireworks and no vortex rings. The camera dives into the focus word at the end of every scene until it covers 70% to 86% of the frame width.
 
-## What This Suite Automates End-to-End
+![poster](media/poster.jpg)
 
-1. **Full Devpost Scraper + Reward & Ceremony Attendance Alert (`npm run scrape -- <url>` / `npm run check`)**
-   Crawls **Overview** (`/`), **Rules** (`/rules`), **Schedule/Dates** (`/details/dates`), **Resources** (`/resources`), and **Updates** (`/updates`), then automatically runs `scripts/check-attendance.js` to tell you immediately (`🟢` / `🟡` / `🔴`) if getting rewards requires:
-   - Attending the **Awards / Closing Ceremony** ("must be present to win / claim prizes")
-   - Joining a **Live Judging / Zoom or Discord Pitch** (for all teams vs. Top Finalists only)
-   - Showing up **In-Person** for venue/badge check-in
-   - Completing hidden **External Registrations** (Luma, Eventbrite, Google Forms, mandatory Discord verification)
-   - Meeting **Eligibility & Post-Win Claim Windows** (student/age/country rules, 48–72h winner email response deadlines, W-9/W-8BEN tax forms)
-   Saves verbatim quotes to `workspace/hackathon-intel/ATTENDANCE_AND_REWARDS_ALERT.md` and displays a live alert banner inside the Local DevLogs UI.
-2. **Playbook + Agent Skill Pipeline (`npm run setup`)**
-   Clones `IdkwhatImD0ing/hackathonstarterkit` (`domain-to-spec`, `readme-writer`, `devpost-writer`, `youtube-writer`) and `challengepost/learn-ai-basics` so Claude Code, Gemini CLI, Codex, or Cursor can spec, build, test, and deploy `./project`.
-3. **Local CLI-Visible DevLogs (`npm run devlogs`)**
-   Runs a split-screen visual editor on `http://localhost:3456` two-way synced to `./workspace/devlog.json` and `./workspace/DEVPOST.md`, topped with a color-coded Reward & Ceremony Attendance alert bar.
-4. **3:2 Thumbnail & Gallery Generator (`npm run assets`)**
-   Renders a `1200x800` (`3:2`, `<5MB`) Devpost thumbnail plus live screenshots of your running `APP_URL`.
-5. **Automated Demo Video Production & Upload (`npm run video` & `npm run upload-video`)**
-   Synthesizes neural voiceovers with `edge-tts`, records a 1080p master with live UI interactions of your running app via Playwright `recordVideo` and burned-in captions, trims to the hackathon's time limit via `FFmpeg`, builds the 1440p YouTube upload master with `npm run video:youtube` (also run automatically by `ship` and `pipeline`), uploads it to YouTube Studio as **Unlisted** with **not made for kids**, and writes `videoUrl` straight into `devlog.json`.
-6. **Auto-Create & Auto-Submit on Devpost (`npm run submit -- --auto-submit`)**
-   Registers for the hackathon if needed, clicks **Start project**, fills all 6 Devpost steps, submits, and saves `submission-receipt.png`.
-7. **Free AI & Video Tool Stack (`docs/AI_STACK.md`, `docs/VIDEO_STACK.md`)**
-   - **MCP servers** in `.mcp.json`: Playwright, Chrome DevTools, Context7, GitHub, Supabase (read-only), Filesystem, Fetch, Git, Memory, Sequential Thinking, OBS MCP (148 tools), FFmpeg MCP (24 tools), FFmpeg MCP Lite, Remotion MCP, YouTube MCP Server (43 tools), YouTube Uploader MCP (added once `.secrets/client_secret.json` exists), Context Mode, and optional Postgres MCP Pro. Regenerate with `npm run setup:mcp`; check with `npm run mcp:check`.
-   - **Skill packs** in `.agents/skills/` (100 skills): Superpowers, UI UX Pro Max, Impeccable, Planning with Files, Caveman, Addy Osmani lifecycle skills, Matt Pocock Grill Me + Handoff, Karpathy guidelines, Anthropic frontend/webapp/document/MCP skills, Vercel React/UX skills, Remotion skills, Humanizer.
-   - **Subagents and commands**: 172 VoltAgent agents in `.claude/agents/` and 10 slash commands in `.claude/commands/` (`/spec`, `/plan`, `/build`, `/test`, `/review`, `/ship`, `/a11y`, `/webperf`, `/constraints`, `/code-simplify`).
-   - **Remotion** in `video/`: `remotion:studio`, `remotion:render`, `remotion:render:1440p`, `remotion:render:4k`.
-   - **Best-quality YouTube master**: `npm run video:youtube -- workspace/media/demo-final.mp4 --height 1440` (or `2160`). H.264 High CRF 16, closed GOP, 2 B-frames, BT.709, AAC 384 kbps 48 kHz stereo, loudness normalized to -14 LUFS, verified with ffprobe. `npm run video:1440p` remains as the simple Lanczos-only upscale.
-   - **YouTube Data API v3 upload**: `npm run upload-video:api -- --file <master.mp4> --title "..." --description "..." --thumbnail <thumb.png>` (needs Google OAuth desktop client in `.secrets/client_secret.json`). Always Unlisted, not made for kids. YouTube MCP tools are also available; see `docs/VIDEO_STACK.md` for their privacy flags.
+## Watch
 
-## One-Click Work (auto-search, attendance gate)
+- [Final video (MP4, 1920x1080, 60 fps, 2:36, 69 MB)](ice-in-my-veins-lyric-video.mp4)
+- [GitLab raw link](https://gitlab.com/ashtonfang1-group/lilt/-/raw/main/ice-in-my-veins-lyric-video.mp4)
+- [6 second test clip, first 3 lyric scenes](media/test-clip/ice-in-my-veins-test-clip-6s.mp4) (starts on the incoming zoom through at 12.56s)
+- [Contact sheet, 1 frame per second (PNG)](media/test-clip/contact-sheet.png) and [JPG copy](media/test-clip/contact-sheet.jpg)
+- [Storyboard JSON](storyboard.json) and [printed storyboard table](media/storyboard-table.txt)
+- [Custom word art library, all 20 images](media/wordart-sheet.jpg)
+- [Motion pack sheet, 3 frames per clip](media/story-assets-sheet.jpg)
+- [All 41 lyric scenes in one sheet, one focus phrase frame per scene](media/scene-sheet.jpg)
+- [Still frames](media/stills)
 
-Do not want to hunt for a hackathon first? Start the Work app:
+## What is in this cut
 
-```bash
-npm run work
+- **Multiple words at a time.** Every lyric scene is built from 1 to 3 multi word phrases (67 phrases in total). Words land one by one on their lyric hits and stay on screen together as a block, so the line reads as a phrase instead of a single flashing word. No single word scenes, no corner labels, no HUD, no icons, no faces, no emoji, no decorative lines.
+- **Custom images inside the letters.** Each phrase fills its letter shapes with one of 20 custom generated images that match the lyric. The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen, with a dark outer rim, a pale light rim, a soft shadow and a bottom shade for contrast. The intro and outro title `ICE IN MY VEINS` uses the ice veins image.
+- **More word animation.** Words slam in with ghosts (`BRUTAL_STACK`), rise and settle (`EDITORIAL_MIX`), start as a bold outline and flood with the image (`OUTLINE_FILL`), pop with a glass sheen (`UI_OVERLAY`), or snap in letter by letter (`KINETIC_GRID`). Every word keeps bobbing, swaying, breathing and pulsing with the beat while it is on screen, and the image inside the letters keeps moving too.
+- **Calm backgrounds matched to the lyrics.** 26 real 60 fps Mixkit clips, each graded dark, desaturated and softened in ffmpeg (`eq=saturation=0.45:brightness=-0.06:contrast=0.97,gblur=sigma=1.8`) and then washed with a dark grade and a soft scrim in the renderer. Ice field for "I keep going", rain lake for "round and round", ocean bay for "in these circles", waterfall for "when I'm ever gon' change", city night for "can't be sure", icebergs for "of my purpose", snow alps for "ice in my veins", frozen lake for "cold hearted", cocktail bar for "I swear", light trails for "I'm fine", ice melt for "lying", starry night for "really", cold forest for "care about me", glass shatter for "ice in my veins", storm sea for "it's strange", storm sky for "uninviting", road at dawn for "riding alone", gin over ice for "putting in a shift", city traffic for "money conversations", rain window for "telephone", city at night for "left alone", river for "I keep going", snow forest for "this song", crystal shards for "lying", fire for "I'm trying". No neon signs, no bokeh circles, no fireworks, no vortex rings.
+- **Calm atmosphere layers.** Snow, rain, dust, embers, ice shards, mist, ash and tiny star glints replace the old bokeh orbs, vortex rings and spark arcs. Counts and opacity are low so the words stay in front.
+- **Smooth transitions between different clips.** 10 transition types rotate across the 41 lyric scenes: zoom through, whip pan left and right, flash cut, diagonal and bar mask wipes, shard wipe, perspective flip, glitch slice and roll wipe. The circle mask wipe is gone. The outgoing scene keeps playing through the cut, so two moving clips blend instead of freezing on a still.
+- **Camera dive into the focus word.** Every lyric scene ends with a camera dive into the focus word inside its phrase. The word grows 2.2x to 3.0x and fills 70% to 86% of the frame width before the cut.
+- **Five typography systems in fixed rotation:** `BRUTAL_STACK` (9 scenes), `EDITORIAL_MIX` (8), `OUTLINE_FILL` (8), `UI_OVERLAY` (8), `KINETIC_GRID` (8). No style, layout variant, camera move, clip, transition, motion or word art theme repeats on two scenes in a row, and all 41 scene combinations are unique.
+- **Storyboard first.** `storyboard.json` is built from word level timings before any frame is drawn. It holds 41 lyric scenes from 12.56s to 135.41s (each 1.80 to 4.39 seconds), an intro from 0 to 12.56s and an outro from 135.41s to 155.92s. All 292 word hits are covered once.
+- **60 fps end to end.** Every clip is 60 fps, every frame is rendered at 60 fps, and the master is encoded at 60 fps with H.264 High and AAC 192k stereo.
+- **Beat reactive punch at 94 BPM:** a small scale punch, a faint cool glow and a light cool split on key word hits, scene starts and bar downbeats.
+
+## Word art themes
+
+| Theme | Image | Used for |
+|---|---|---|
+| `ice-veins` | Glowing blue ice cracks | "ice in my veins", "I keep going", title |
+| `frost` | Frost crystals on dark glass | "cold hearted", "I'm fine", "left alone", "I swear" |
+| `flames` | Orange flames on black | "I'm trying" |
+| `melt` | Melting ice cube on dark stone | "gon' change", "putting in a shift", "I keep going" |
+| `ripples` | Concentric water ripples | "round and round", "in these circles" |
+| `ocean` | Dark teal ocean swell | "of my purpose" |
+| `shatter` | Cracked glass burst | "lying", "I'm fine" |
+| `gold` | Liquid gold swirl | "I swear", "in the ritz" |
+| `velvet` | Red velvet folds | "care about me", "to my lips" |
+| `smoke` | Silver smoke on black | "sometimes I just", "feel like", "talking crazy", "I'm honestly" |
+| `stardust` | Blue and violet nebula | "and I wonder" |
+| `stormclouds` | Dark storm clouds | "it's strange", "uninviting", "do me wrong" |
+| `nightcity` | City skyline across water | "feel like I got", "rather be here", "everybody with me" |
+| `nightroad` | Empty road toward mountains | "if I told you that", "riding alone" |
+| `horizon` | Dawn road to distant peaks | "can't be sure", "ahead of me", "to better me", "of my purpose" |
+| `cash` | Green engraved banknote lines | "money conversations" |
+| `phone` | Rotary telephone on a desk | "on the telephone" |
+| `mic` | Golden studio microphone | "this song" |
+| `tangled` | Tangled steel wires | "it's complicated", "so many decisions" |
+
+## Motion packs
+
+Each typography system owns its own clips. A lyric scene only uses clips from its own pack.
+
+| Pack | Style | Clips (Mixkit ID) |
+|---|---|---|
+| `brutal` | BRUTAL_STACK | Ice field flyover (26939), Icebergs bay (48402), Ice melt close (46621), Electric storm over the sea (4059), City traffic at night (11) |
+| `editorial` | EDITORIAL_MIX | Rain lake (18312), Snow alps (4283), Starry night (4148), Storm sky (9704), Rain window (2846), Snow forest (35040) |
+| `outline` | OUTLINE_FILL | Ocean bay (1954), Frozen lake (3404), Cold forest (47655), Road at dawn (52452), City at night (49878), City at dusk (4308), Crystal shards (47282) |
+| `glass` | UI_OVERLAY | Waterfall (572), Cocktail at the bar (43964), Glass shatter (28860), Gin over ice (26247), Forest river (4374) |
+| `kinetic` | KINETIC_GRID | City night (40640), Light trails (4240), Flames on black (52312) |
+
+## Quick facts
+
+| | |
+|---|---|
+| Video | 1920x1080, 60 fps, 2:35.92, H.264 High 3.3 Mbps + AAC 192k stereo 48 kHz, 69 MB |
+| Lyric scenes | 41 (12.56s to 135.41s) |
+| Intro / outro | 0s to 12.56s / 135.41s to 155.92s |
+| Lyric lines / word hits | 33 / 292 |
+| Phrases | 67 multi word phrases, 1 to 3 per scene |
+| Word art themes | 20 custom images |
+| Type split | BRUTAL 9, EDITORIAL 8, OUTLINE 8, UI 8, KINETIC 8 |
+| Motion clips | 26 clips, 8 seconds each, 60 fps, graded calm |
+| Camera moves / transitions | 15 / 10 (no circle mask) |
+| Atmosphere layers | 8 calm kinds (snow, rain, dust, embers, shards, mist, ash, glints) |
+| Focus dive | 2.2x to 3.0x zoom, final word width 70% to 86% of frame |
+| Song | ARTAN - Ice in My Veins (94 BPM) |
+
+## Rebuild it
+
+Requires Node 20 or newer and `ffmpeg-static` (installed by npm).
+
+```
+npm install
+npm run assets         # validate the packs and word art, write assets/manifest.json, media/story-assets-sheet.jpg and media/wordart-sheet.jpg
+npm run plates         # OPTIONAL: the 26 normalized clips are already in assets/video. Rebuild them with npm run plates -- --fetch (downloads the Mixkit sources listed in clips.json into SRC_DIR, default /tmp/final_src, then normalizes them with the calm filter; add -- --meta-only to rewrite clips.json only)
+npm run frames         # extract 480 frames per clip to /tmp/ice-frames (about 1.5 GB, not committed)
+npm run storyboard     # rebuild storyboard.json and media/storyboard-table.txt
+npm run contact-sheet  # 1 fps frames and contact sheet for the 6s test window
+npm run test-clip      # render the 6.13s test clip of the first 3 lyric scenes at 60 fps
+npm run stills         # regenerate the JPG stills in media/stills/
+npm run render:chunk   # eight chunks, concat and re-encode to the master with audio
+npm run scene-sheet    # one focus phrase frame per lyric scene from the master, saved to media/scene-sheet.jpg
 ```
 
-Open `http://localhost:3457` (set `WORK_PORT` to change the port) and press the big **Work** button. No login is needed for this step.
+`npm run render` gives the same cut in one pass. The delivered master was built with `npm run render:chunk`: eight frame aligned chunks at 0, 19.5, 39, 58.5, 78, 97.5, 117, 136.5 and 155.922 seconds, each rendered at 60 fps, then concatenated, encoded once at crf 26 preset medium and muxed with the song at AAC 192k.
 
-What happens when you press **Work**:
+`scripts/render-story.mjs` accepts `--stills "13.5,32.5" --outdir --format png|jpg --quality 88 --clean`, `--contact-sheet --from 12.56 --to 18.70 --outdir`, and video options `--from`, `--to`, `--out`, `--crf`, `--preset`, `--noaudio`, `--fps`. Frames are piped straight into ffmpeg. Set `ICE_FRAMES_DIR` to read frames from a folder other than `/tmp/ice-frames`.
 
-1. **Automatic Devpost search.** The Work app reads the open hackathons listed on Devpost one page at a time, in one pass.
-2. **Automatic ranking.** Each hackathon is scored on being online, open, not invite-only, having at least 24 hours left, cash prizes, featured status, registration count, themes, and optional focus keywords.
-3. **Best pick, zero extra clicks.** The top-ranked hackathon is chosen automatically and its Devpost pages are scraped.
-4. **Attendance gate runs automatically.** The Reward & Event Attendance check runs for that hackathon and shows the verdict (green / yellow / red), the deadline, and the four requirement checks: awards ceremony, live judging, in-person attendance, and external check-ins.
+The 6s test clip starts at 12.56s, so its first frames are the incoming zoom through from the intro into scene 1. The six contact sheet frames are taken at 13.06, 14.06, 15.06, 16.06, 17.06 and 18.06 seconds, one per second.
 
-The page shows the search progress, the best pick, the attendance verdict, the top candidates, and an activity log. The best pick has an **Open on Devpost** link, and every candidate has an **Open** link and a **Run this one** button that runs the scrape and attendance check for that hackathon instead.
+The renderer is deterministic. `storyboard.json` drives every scene. `src/story-renderer.mjs` loads the clip frames, handles transitions and beat FX. `src/story-scene.mjs` draws the moving clip, grade, scrim, atmosphere, hero phrases and focus phrase. `src/story-type.mjs` is the image filled word art engine. `src/story-render/{cinema,intro,outro}.mjs` holds the intro and outro. `src/story-living.mjs` holds the video plate drawer, calm atmosphere layers and film grain.
 
-Optional focus keywords boost matching hackathons in the ranking (for example `education` or `AI`); they do not filter out other hackathons. The search covers open hackathons only (up to 10 pages, 90 listings per run). The same search works from the CLI without the UI:
+## Project layout
 
-```bash
-npm run search -- education AI
-# or
-node ./scripts/work-search.js education AI --top 10
+```
+storyboard.json                 storyboard for intro, 41 lyric scenes and outro
+assets/video/<pack>/*.mp4       26 normalized 60 fps calm motion clips
+assets/video/clips.json         clip metadata, source IDs, source URLs and licenses
+assets/wordart/*.jpg            20 custom word art images (1248x832)
+assets/manifest.json            pack and word art manifest used by the renderer
+src/story-renderer.mjs          timeline, frame loading, transitions, beat FX
+src/story-scene.mjs             lyric scene: moving clip, camera dive, phrases, atmosphere
+src/story-type.mjs              image filled word art engine and five entrance systems
+src/story-living.mjs            video plate drawer, calm atmosphere, grain
+src/story-render/cinema.mjs     shared intro and outro plate, title art and artist drawing
+src/story-render/intro.mjs      cold open: snow forest, glass shatter, icebergs, title dive
+src/story-render/outro.mjs      closing montage: glass, icebergs, starry night, gin over ice, title hold
+src/story-assets.mjs            manifest loader, word art loader and cached 60 fps frame reader
+src/story-util.mjs              easing, metrics, beat helpers, tracked text
+src/fonts.mjs                   font file list
+scripts/word-themes.mjs         20 word art themes with rim, lift and meaning
+scripts/asset-packs.mjs         five motion packs, palettes, grades, cameras, transitions, motions
+scripts/storyboard-plan.mjs     scene plan: timings, clips, focus words, phrases and themes
+scripts/build-storyboard.mjs    validates and prints storyboard.json and the scene table
+scripts/build-video-plates.mjs  normalizes the 26 source clips to 60 fps 1080p calm plates
+scripts/build-story-assets.mjs  validates packs and word art, writes the manifest and both sheets
+scripts/extract-video-frames.mjs extracts 480 frames per clip for the renderer
+scripts/render-story.mjs        stills, contact sheet and video renderer
+scripts/render-chunks.sh        chunked master render, concat and encode
+scripts/build-scene-sheet.mjs   41 scene overview sheet from the rendered master
+package.json, package-lock.json scripts and pinned dependencies
+public/ice-in-my-veins.mp3      song audio
+public/fonts/                   Poppins, Instrument Serif, Archivo Black, Anton, DM Mono
+media/test-clip/                6s test clip, 1 fps frames, contact sheet PNG and JPG
+media/storyboard-table.txt      printed storyboard table
+media/wordart-sheet.jpg         all 20 custom word art images
+media/story-assets-sheet.jpg    motion pack overview, 3 frames per clip
+media/scene-sheet.jpg           all 41 lyric scenes at a glance
+media/poster.jpg                poster frame from this cut
+media/stills/                   selected frames from this cut
 ```
 
-The CLI prints page-by-page progress and a ranked table (rank, score, time left, title, organization, prize, URL), then the best pick. Results are saved under `workspace/work/` (`last-search.json`, `last-run.json`, and `scrapes/<runId>/<slug>/intel/`). Work output never overwrites `workspace/hackathon-intel/` or `workspace/devlog.json`.
+## Notes
 
-## Working Rule: one project at a time, two improve prompts, best tools
-
-This is the default rule for agents that work in this repo (see also `AGENTS.md`):
-
-- **One project at a time.** Finish the current hackathon project before you start or search for the next one. The Work flow runs one sequential search and picks one project.
-- **Always 2 improve prompts.** After you finish a project, tell yourself: **"Make everything better."** and run a broad pass over the whole project: features, edge cases, UX on desktop and mobile, copy, accessibility, performance, security, tests, docs, live app, video, and submission text. When that pass is finished, tell yourself **"Make everything better."** again and run a second broad pass over everything again, not only what the first pass touched. Fix every gap worth fixing and check it each time. Apply this after the first finish and after every later finish (rebuild, redeploy, or resubmission). If the project is already submitted and something user-visible changes, update the submission and the video too.
-- **Highest quality and best tools.** Always aim for the highest quality result. Use the installed skills (100), VoltAgent subagents (`.claude/agents/`), slash commands (`.claude/commands/`), and MCP servers (`.mcp.json`) when they give a better result, and read the docs before you use them. For YouTube demo videos, use the best video and motion-graphics stack (Remotion, OBS MCP, FFmpeg MCP, Remotion MCP). The final project master is `workspace/media/demo-final.mp4`. For the best quality from local file to upload, follow `docs/VIDEO_STACK.md` and run `npm run video:youtube -- workspace/media/demo-final.mp4` before upload.
-- **YouTube uploads.** Always upload as **Unlisted**, never Public or Private. Always select **"No, it's not made for kids."** This applies to every upload path, including the YouTube MCP tools. Always make sure the final video also goes on GitHub (see Repository hosting). See `docs/VIDEO_STACK.md` for the recommended quality workflow and the MCP privacy flags.
-
-## Repository hosting
-
-All repositories must be public, on both GitHub and GitLab. After you create or import a repository, set it to public and verify that it opens without a login.
-
-Hackathon project repositories go to GitLab (`ashtonfang1-group`). Use GitHub when the hackathon rules explicitly say GitHub, when using GitLab would lower the score or lose a prize track, or to host the demo video and its link.
-
-Always make sure the demo video goes on GitHub. Upload the final video file to GitHub (for example, as a GitHub Release asset or a file in the repository), link it in the GitHub README, and verify that the link opens without a login. If the project repository is GitLab-only, put the video and its link on GitHub in `ashtonfang1/hackathontools` or a dedicated public GitHub repository.
-
-The full current hackathontools source lives on GitHub (`ashtonfang1/hackathontools`), which is the Freebuff project repo. GitLab (`ashtonfang1-group/hackathontools`) has an older copy. Clone from GitHub. This clone keeps `origin` on GitHub and `gitlab` on GitLab.
-
-## Free-tier limits
-
-Supabase Free allows 2 active projects, counted across every organization where you are an Owner or Admin. Never create a third live Supabase project. To keep 3 or more demos live at once without paying, in this order: (1) reuse a live Supabase project, with a separate schema or table prefix per app and Row Level Security on every table (apps in one project share its 500 MB database, egress, and anon key); (2) use SQLite or another free database for an app that does not need Supabase; (3) pause an older Supabase project only after judges no longer need that demo. Never pause or delete the Supabase project behind a live demo or a submitted project that is still being judged. Free projects pause after 1 week without activity, so keep demo projects active (for example a light periodic read, or resume the project in the dashboard) before and during judging.
-
-## Parallel chats and new projects
-
-GitHub is the current source and the Freebuff project repo. Permanent rules live in the `one-project-at-a-time` account skill, and connected apps follow your account. Each chat in a project gets its own folder and branch.
-
-- Keep `ashtonfang1/hackathontools` public and do not delete it. New chats in this project need it.
-- Start parallel chats for separate tasks and avoid two chats editing the same files.
-- Project secrets live in Settings -> Project settings -> Secrets and do not follow you to another project.
-- See `docs/PORTABLE_SETUP.md` for what carries over and the new-project checklist.
-
-## Quick Start
-
-```bash
-git clone https://github.com/ashtonfang1/hackathontools.git
-cd hackathontools
-
-# 1. Install dependencies, skills, subagents, slash commands, and MCP config
-npm run setup
-
-# 2. Log into Devpost & YouTube Studio once on a desktop (saves session files under ./.sessions/)
-npm run auth          # reuse on this computer (.sessions/browser-profile)
-# or: npm run save-session   # writes .sessions/storage-state.json to move to a cloud workspace
-
-# 3. Scrape hackathon & immediately check if ceremony/live event attendance is needed for rewards
-npm run scrape -- https://YOUR-HACKATHON.devpost.com
-
-# 4. Or let Work find one: press Work in the local UI to auto-search Devpost and check attendance
-npm run work   # then open http://localhost:3457 (CLI equivalent: npm run search)
-
-# 5. Paste prompts/MASTER_AGENT_PROMPT.md into Claude Code / Gemini CLI / Cursor / Codex
-```
-
-## Headless, Cloud and Container Notes
-
-- **Runtime paths:** `scripts/_runtime.js` adds `~/.local/bin` to `PATH` (for user-installed `edge-tts`, `ffmpeg`, `ffprobe`) and, on Linux, adds `~/.local/chrome-sysroot` libraries and fonts when that folder exists. No shell profile edits are needed.
-- **Browser sessions:** every script reuses a Playwright storage-state JSON file or `./.sessions/browser-profile` (created by `npm run auth`). Put the JSON at `./.sessions/storage-state.json`, set `STORAGE_STATE=/path/to/state.json`, or save the JSON text as the `STORAGE_STATE_JSON` secret (recommended on a cloud workspace; it replaces `.sessions/storage-state.json` on each run, so a newer secret always wins). A storage-state file must contain cookies for `devpost.com` and the YouTube Studio domains.
-- **Session from your own computer:** run `npm run save-session` on a laptop or desktop with a visible browser (install first with `npm install && npx playwright install chromium`). Log in to Devpost and YouTube Studio, press Enter in the terminal, and it writes `.sessions/storage-state.json` (gitignored). Keep that file private: it works like a logged-in browser for both sites.
-- **Headless mode:** scripts that normally open a visible window (`upload-video`, `submit`) run headless automatically when no display exists (servers and cloud machines). Set `HEADLESS=true` or `HEADLESS=false` to force a mode.
-- **Devpost scrape fallback:** if Devpost returns a Cloudflare challenge (HTTP 403 from a datacenter IP), `npm run scrape` retries each page through the `r.jina.ai` text reader and writes the same `workspace/hackathon-intel/` files.
-- **Browser channel:** set `BROWSER_CHANNEL=chromium` to use the full Chromium build in new-headless mode instead of the default headless shell.
+- Song and lyrics: ARTAN. This is a fan made lyric video. Lyrics follow the official wording and timings.
+- Background clips are from Mixkit (mixkit.co). Each clip keeps its Mixkit source ID and license in `assets/video/clips.json` and `assets/manifest.json`. Mixkit clips are free to use in video projects; check mixkit.co/license for the exact terms of each clip.
+- Word art images are custom generated for this film and stored in `assets/wordart/`.
+- Veo was not available on the connected ElevenLabs plan (it needs a paid plan), so the backgrounds are real stock motion clips rather than generated video.
+- Fonts are from Google Fonts under the Open Font License: Poppins, Instrument Serif, Archivo Black, Anton, DM Mono.
+- Built with `@napi-rs/canvas` for drawing and `ffmpeg` for encoding.
+- Earlier cuts (the SVG icon cut, the per word ice PNG cut and the v3 single word cut) remain in the GitLab git history.

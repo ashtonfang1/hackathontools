@@ -1,0 +1,871 @@
+{
+  "packs": {
+    "brutal": {
+      "label": "FROZEN MONOLITH",
+      "style": "BRUTAL_STACK",
+      "rule": "Colossal Anton caps stacked word by word. Every phrase is filled with a custom image that matches the lyric, over calm ice, storm and night footage.",
+      "plates": [
+        {
+          "file": "assets/video/brutal/glacier-wall.mp4",
+          "clipId": "brutal-glacier-wall",
+          "label": "Ice field flyover",
+          "meaning": "A drone flies low over a river choked with broken ice floes.",
+          "source": "Mixkit",
+          "sourceId": "26939",
+          "license": "Mixkit Restricted License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/brutal/icebergs.mp4",
+          "clipId": "brutal-icebergs",
+          "label": "Icebergs bay",
+          "meaning": "A drone glides past white icebergs in a cold blue bay.",
+          "source": "Mixkit",
+          "sourceId": "48402",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/brutal/ice-melt.mp4",
+          "clipId": "brutal-ice-melt",
+          "label": "Ice melt close",
+          "meaning": "Close on melting ice and dripping water over dark stone.",
+          "source": "Mixkit",
+          "sourceId": "46621",
+          "license": "Mixkit Restricted License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/brutal/storm-sea.mp4",
+          "clipId": "brutal-storm-sea",
+          "label": "Electric storm over the sea",
+          "meaning": "A dark storm cell rolls over the open sea at dusk.",
+          "source": "Mixkit",
+          "sourceId": "4059",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/brutal/city-traffic.mp4",
+          "clipId": "brutal-city-traffic",
+          "label": "City traffic at night",
+          "meaning": "An aerial night view of city traffic streaming between dark towers.",
+          "source": "Mixkit",
+          "sourceId": "11",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    "editorial": {
+      "label": "COLD MEMORY",
+      "style": "EDITORIAL_MIX",
+      "rule": "Quiet film frames in motion. Poppins Bold and Instrument Serif Italic build each phrase over calm rain, snow, storm and star footage, and every word is filled with its own matching image.",
+      "plates": [
+        {
+          "file": "assets/video/editorial/rain-lake.mp4",
+          "clipId": "editorial-rain-lake",
+          "label": "Rain lake",
+          "meaning": "Rain ripples spread across dark lake water in close up.",
+          "source": "Mixkit",
+          "sourceId": "18312",
+          "license": "Mixkit Free License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/editorial/snow-alps.mp4",
+          "clipId": "editorial-snow-alps",
+          "label": "Snow alps",
+          "meaning": "Cloud shadows race over snow covered alpine peaks.",
+          "source": "Mixkit",
+          "sourceId": "4283",
+          "license": "Mixkit Free License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/editorial/starry-night.mp4",
+          "clipId": "editorial-starry-night",
+          "label": "Starry night",
+          "meaning": "The Milky Way arcs over dark mountain silhouettes.",
+          "source": "Mixkit",
+          "sourceId": "4148",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/editorial/storm-sky.mp4",
+          "clipId": "editorial-storm-sky",
+          "label": "Storm sky",
+          "meaning": "Thick dark storm clouds churn across a gray sky.",
+          "source": "Mixkit",
+          "sourceId": "9704",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/editorial/rain-window.mp4",
+          "clipId": "editorial-rain-window",
+          "label": "Rain window",
+          "meaning": "Rain streaks a window while warm city bokeh pulses behind it.",
+          "source": "Mixkit",
+          "sourceId": "2846",
+          "license": "Mixkit Free License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/editorial/snow-forest.mp4",
+          "clipId": "editorial-snow-forest",
+          "label": "Snow forest",
+          "meaning": "Snow falls through a foggy pine forest in slow motion.",
+          "source": "Mixkit",
+          "sourceId": "35040",
+          "license": "Mixkit Restricted License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    "outline": {
+      "label": "OPEN WATER",
+      "style": "OUTLINE_FILL",
+      "rule": "Archivo Black phrases start as a bold outline, then a custom image floods into the letters. Calm water, ice, mist and city footage stay soft behind the words.",
+      "plates": [
+        {
+          "file": "assets/video/outline/ocean-bay.mp4",
+          "clipId": "outline-ocean-bay",
+          "label": "Ocean bay",
+          "meaning": "Gentle turquoise waves roll into a small rocky bay.",
+          "source": "Mixkit",
+          "sourceId": "1954",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/frozen-lake.mp4",
+          "clipId": "outline-frozen-lake",
+          "label": "Frozen lake",
+          "meaning": "A half frozen lake sits under cold fog and falling snow.",
+          "source": "Mixkit",
+          "sourceId": "3404",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/cold-forest.mp4",
+          "clipId": "outline-cold-forest",
+          "label": "Cold forest",
+          "meaning": "Tall dark pines stand in a cold misty forest.",
+          "source": "Mixkit",
+          "sourceId": "47655",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/road-dawn.mp4",
+          "clipId": "outline-road-dawn",
+          "label": "Road at dawn",
+          "meaning": "An empty asphalt road runs straight toward distant mountains at cold dawn.",
+          "source": "Mixkit",
+          "sourceId": "52452",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/city-night-aerial.mp4",
+          "clipId": "outline-city-night-aerial",
+          "label": "City at night",
+          "meaning": "A dark city skyline glows from an aerial night view.",
+          "source": "Mixkit",
+          "sourceId": "49878",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/city-dusk.mp4",
+          "clipId": "outline-city-dusk",
+          "label": "City at dusk",
+          "meaning": "A wide city stretches to the horizon under a cold dusk sky.",
+          "source": "Mixkit",
+          "sourceId": "4308",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/outline/crystal-shards.mp4",
+          "clipId": "outline-crystal-shards",
+          "label": "Crystal shards",
+          "meaning": "Blue crystal shards tumble through dark water.",
+          "source": "Mixkit",
+          "sourceId": "47282",
+          "license": "Mixkit Restricted License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    "glass": {
+      "label": "LIQUID GLASS",
+      "style": "UI_OVERLAY",
+      "rule": "Poppins Bold phrases carry thick glossy image filled letters with a glass sheen that sweeps across them, over calm water, glass and drink footage.",
+      "plates": [
+        {
+          "file": "assets/video/glass/waterfall.mp4",
+          "clipId": "glass-waterfall",
+          "label": "Waterfall",
+          "meaning": "A waterfall pours over green cliffs in aerial view.",
+          "source": "Mixkit",
+          "sourceId": "572",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/glass/cocktail.mp4",
+          "clipId": "glass-cocktail",
+          "label": "Cocktail at the bar",
+          "meaning": "A bartender pours a red cocktail through a strainer into a glass on a dark bar.",
+          "source": "Mixkit",
+          "sourceId": "43964",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/glass/glass-shatter.mp4",
+          "clipId": "glass-glass-shatter",
+          "label": "Glass shatter",
+          "meaning": "A pane of glass cracks and shatters across a dark floor.",
+          "source": "Mixkit",
+          "sourceId": "28860",
+          "license": "Mixkit Restricted License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/glass/gin-ice.mp4",
+          "clipId": "glass-gin-ice",
+          "label": "Gin over ice",
+          "meaning": "Tonic is poured over ice and lime in a wine glass against a dark background.",
+          "source": "Mixkit",
+          "sourceId": "26247",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/glass/river.mp4",
+          "clipId": "glass-river",
+          "label": "Forest river",
+          "meaning": "A clear river runs over mossy rocks in a green forest.",
+          "source": "Mixkit",
+          "sourceId": "4374",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    },
+    "kinetic": {
+      "label": "NIGHT VELOCITY",
+      "style": "KINETIC_GRID",
+      "rule": "Archivo Black phrases snap in letter by letter. Warm fire and cold city light move slowly behind words filled with images that match the lyric.",
+      "plates": [
+        {
+          "file": "assets/video/kinetic/city-night.mp4",
+          "clipId": "kinetic-city-night",
+          "label": "City night",
+          "meaning": "A night skyline glitters across dark water.",
+          "source": "Mixkit",
+          "sourceId": "40640",
+          "license": "Mixkit Free License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/kinetic/light-trails.mp4",
+          "clipId": "kinetic-light-trails",
+          "label": "Light trails",
+          "meaning": "White and red light trails race along a city highway at night.",
+          "source": "Mixkit",
+          "sourceId": "4240",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "file": "assets/video/kinetic/fire-flames.mp4",
+          "clipId": "kinetic-fire-flames",
+          "label": "Flames on black",
+          "meaning": "Close flames twist and rise against pure black.",
+          "source": "Mixkit",
+          "sourceId": "52312",
+          "license": "Mixkit License",
+          "duration": 8,
+          "fps": 60,
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    }
+  },
+  "video": {
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "clipDuration": 8,
+    "clips": [
+      {
+        "file": "assets/video/brutal/glacier-wall.mp4",
+        "clipId": "brutal-glacier-wall",
+        "label": "Ice field flyover",
+        "meaning": "A drone flies low over a river choked with broken ice floes.",
+        "source": "Mixkit",
+        "sourceId": "26939",
+        "license": "Mixkit Restricted License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "brutal"
+      },
+      {
+        "file": "assets/video/brutal/icebergs.mp4",
+        "clipId": "brutal-icebergs",
+        "label": "Icebergs bay",
+        "meaning": "A drone glides past white icebergs in a cold blue bay.",
+        "source": "Mixkit",
+        "sourceId": "48402",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "brutal"
+      },
+      {
+        "file": "assets/video/brutal/ice-melt.mp4",
+        "clipId": "brutal-ice-melt",
+        "label": "Ice melt close",
+        "meaning": "Close on melting ice and dripping water over dark stone.",
+        "source": "Mixkit",
+        "sourceId": "46621",
+        "license": "Mixkit Restricted License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "brutal"
+      },
+      {
+        "file": "assets/video/brutal/storm-sea.mp4",
+        "clipId": "brutal-storm-sea",
+        "label": "Electric storm over the sea",
+        "meaning": "A dark storm cell rolls over the open sea at dusk.",
+        "source": "Mixkit",
+        "sourceId": "4059",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "brutal"
+      },
+      {
+        "file": "assets/video/brutal/city-traffic.mp4",
+        "clipId": "brutal-city-traffic",
+        "label": "City traffic at night",
+        "meaning": "An aerial night view of city traffic streaming between dark towers.",
+        "source": "Mixkit",
+        "sourceId": "11",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "brutal"
+      },
+      {
+        "file": "assets/video/editorial/rain-lake.mp4",
+        "clipId": "editorial-rain-lake",
+        "label": "Rain lake",
+        "meaning": "Rain ripples spread across dark lake water in close up.",
+        "source": "Mixkit",
+        "sourceId": "18312",
+        "license": "Mixkit Free License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/editorial/snow-alps.mp4",
+        "clipId": "editorial-snow-alps",
+        "label": "Snow alps",
+        "meaning": "Cloud shadows race over snow covered alpine peaks.",
+        "source": "Mixkit",
+        "sourceId": "4283",
+        "license": "Mixkit Free License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/editorial/starry-night.mp4",
+        "clipId": "editorial-starry-night",
+        "label": "Starry night",
+        "meaning": "The Milky Way arcs over dark mountain silhouettes.",
+        "source": "Mixkit",
+        "sourceId": "4148",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/editorial/storm-sky.mp4",
+        "clipId": "editorial-storm-sky",
+        "label": "Storm sky",
+        "meaning": "Thick dark storm clouds churn across a gray sky.",
+        "source": "Mixkit",
+        "sourceId": "9704",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/editorial/rain-window.mp4",
+        "clipId": "editorial-rain-window",
+        "label": "Rain window",
+        "meaning": "Rain streaks a window while warm city bokeh pulses behind it.",
+        "source": "Mixkit",
+        "sourceId": "2846",
+        "license": "Mixkit Free License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/editorial/snow-forest.mp4",
+        "clipId": "editorial-snow-forest",
+        "label": "Snow forest",
+        "meaning": "Snow falls through a foggy pine forest in slow motion.",
+        "source": "Mixkit",
+        "sourceId": "35040",
+        "license": "Mixkit Restricted License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "editorial"
+      },
+      {
+        "file": "assets/video/outline/ocean-bay.mp4",
+        "clipId": "outline-ocean-bay",
+        "label": "Ocean bay",
+        "meaning": "Gentle turquoise waves roll into a small rocky bay.",
+        "source": "Mixkit",
+        "sourceId": "1954",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/frozen-lake.mp4",
+        "clipId": "outline-frozen-lake",
+        "label": "Frozen lake",
+        "meaning": "A half frozen lake sits under cold fog and falling snow.",
+        "source": "Mixkit",
+        "sourceId": "3404",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/cold-forest.mp4",
+        "clipId": "outline-cold-forest",
+        "label": "Cold forest",
+        "meaning": "Tall dark pines stand in a cold misty forest.",
+        "source": "Mixkit",
+        "sourceId": "47655",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/road-dawn.mp4",
+        "clipId": "outline-road-dawn",
+        "label": "Road at dawn",
+        "meaning": "An empty asphalt road runs straight toward distant mountains at cold dawn.",
+        "source": "Mixkit",
+        "sourceId": "52452",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/city-night-aerial.mp4",
+        "clipId": "outline-city-night-aerial",
+        "label": "City at night",
+        "meaning": "A dark city skyline glows from an aerial night view.",
+        "source": "Mixkit",
+        "sourceId": "49878",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/city-dusk.mp4",
+        "clipId": "outline-city-dusk",
+        "label": "City at dusk",
+        "meaning": "A wide city stretches to the horizon under a cold dusk sky.",
+        "source": "Mixkit",
+        "sourceId": "4308",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/outline/crystal-shards.mp4",
+        "clipId": "outline-crystal-shards",
+        "label": "Crystal shards",
+        "meaning": "Blue crystal shards tumble through dark water.",
+        "source": "Mixkit",
+        "sourceId": "47282",
+        "license": "Mixkit Restricted License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "outline"
+      },
+      {
+        "file": "assets/video/glass/waterfall.mp4",
+        "clipId": "glass-waterfall",
+        "label": "Waterfall",
+        "meaning": "A waterfall pours over green cliffs in aerial view.",
+        "source": "Mixkit",
+        "sourceId": "572",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "glass"
+      },
+      {
+        "file": "assets/video/glass/cocktail.mp4",
+        "clipId": "glass-cocktail",
+        "label": "Cocktail at the bar",
+        "meaning": "A bartender pours a red cocktail through a strainer into a glass on a dark bar.",
+        "source": "Mixkit",
+        "sourceId": "43964",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "glass"
+      },
+      {
+        "file": "assets/video/glass/glass-shatter.mp4",
+        "clipId": "glass-glass-shatter",
+        "label": "Glass shatter",
+        "meaning": "A pane of glass cracks and shatters across a dark floor.",
+        "source": "Mixkit",
+        "sourceId": "28860",
+        "license": "Mixkit Restricted License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "glass"
+      },
+      {
+        "file": "assets/video/glass/gin-ice.mp4",
+        "clipId": "glass-gin-ice",
+        "label": "Gin over ice",
+        "meaning": "Tonic is poured over ice and lime in a wine glass against a dark background.",
+        "source": "Mixkit",
+        "sourceId": "26247",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "glass"
+      },
+      {
+        "file": "assets/video/glass/river.mp4",
+        "clipId": "glass-river",
+        "label": "Forest river",
+        "meaning": "A clear river runs over mossy rocks in a green forest.",
+        "source": "Mixkit",
+        "sourceId": "4374",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "glass"
+      },
+      {
+        "file": "assets/video/kinetic/city-night.mp4",
+        "clipId": "kinetic-city-night",
+        "label": "City night",
+        "meaning": "A night skyline glitters across dark water.",
+        "source": "Mixkit",
+        "sourceId": "40640",
+        "license": "Mixkit Free License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "kinetic"
+      },
+      {
+        "file": "assets/video/kinetic/light-trails.mp4",
+        "clipId": "kinetic-light-trails",
+        "label": "Light trails",
+        "meaning": "White and red light trails race along a city highway at night.",
+        "source": "Mixkit",
+        "sourceId": "4240",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "kinetic"
+      },
+      {
+        "file": "assets/video/kinetic/fire-flames.mp4",
+        "clipId": "kinetic-fire-flames",
+        "label": "Flames on black",
+        "meaning": "Close flames twist and rise against pure black.",
+        "source": "Mixkit",
+        "sourceId": "52312",
+        "license": "Mixkit License",
+        "duration": 8,
+        "fps": 60,
+        "width": 1920,
+        "height": 1080,
+        "pack": "kinetic"
+      }
+    ]
+  },
+  "wordart": [
+    {
+      "theme": "ice-veins",
+      "file": "assets/wordart/ice-veins.jpg",
+      "label": "Ice veins",
+      "meaning": "Deep blue glacier ice crossed by bright white fracture veins."
+    },
+    {
+      "theme": "frost",
+      "file": "assets/wordart/frost.jpg",
+      "label": "Frost crystals",
+      "meaning": "White fern frost growing across dark glass."
+    },
+    {
+      "theme": "melt",
+      "file": "assets/wordart/melt.jpg",
+      "label": "Melting ice",
+      "meaning": "A melting block of ice with water running over dark slate."
+    },
+    {
+      "theme": "shatter",
+      "file": "assets/wordart/shatter.jpg",
+      "label": "Shattered glass",
+      "meaning": "Shattered glass with sharp shards and cyan reflections."
+    },
+    {
+      "theme": "stormclouds",
+      "file": "assets/wordart/stormclouds.jpg",
+      "label": "Storm clouds",
+      "meaning": "Dark storm clouds split by a white lightning bolt."
+    },
+    {
+      "theme": "snowpines",
+      "file": "assets/wordart/snowpines.jpg",
+      "label": "Snow pines",
+      "meaning": "A snow covered pine forest under falling snow at blue hour."
+    },
+    {
+      "theme": "nightcity",
+      "file": "assets/wordart/nightcity.jpg",
+      "label": "Night city",
+      "meaning": "A dark city skyline at night with lights on wet asphalt."
+    },
+    {
+      "theme": "nightroad",
+      "file": "assets/wordart/nightroad.jpg",
+      "label": "Night highway",
+      "meaning": "A wet night highway with long white and red light trails."
+    },
+    {
+      "theme": "flames",
+      "file": "assets/wordart/flames.jpg",
+      "label": "Flames",
+      "meaning": "Bright orange flames and drifting embers on black."
+    },
+    {
+      "theme": "ocean",
+      "file": "assets/wordart/ocean.jpg",
+      "label": "Ocean swell",
+      "meaning": "Dark teal ocean swells with white foam crests."
+    },
+    {
+      "theme": "cash",
+      "file": "assets/wordart/cash.jpg",
+      "label": "Banknote engraving",
+      "meaning": "Green engraved banknote scrollwork and guilloche lines."
+    },
+    {
+      "theme": "phone",
+      "file": "assets/wordart/phone.jpg",
+      "label": "Telephone",
+      "meaning": "A black vintage telephone handset and coiled cord under warm light."
+    },
+    {
+      "theme": "gold",
+      "file": "assets/wordart/gold.jpg",
+      "label": "Liquid gold",
+      "meaning": "Flowing liquid gold on black velvet."
+    },
+    {
+      "theme": "velvet",
+      "file": "assets/wordart/velvet.jpg",
+      "label": "Crimson velvet",
+      "meaning": "Glossy crimson silk velvet folds."
+    },
+    {
+      "theme": "smoke",
+      "file": "assets/wordart/smoke.jpg",
+      "label": "Drifting smoke",
+      "meaning": "White and steel blue smoke tendrils on black."
+    },
+    {
+      "theme": "stardust",
+      "file": "assets/wordart/stardust.jpg",
+      "label": "Nebula and stars",
+      "meaning": "A blue and violet nebula inside a dense star field."
+    },
+    {
+      "theme": "tangled",
+      "file": "assets/wordart/tangled.jpg",
+      "label": "Tangled wires",
+      "meaning": "Tangled black cables crossing in a knot."
+    },
+    {
+      "theme": "ripples",
+      "file": "assets/wordart/ripples.jpg",
+      "label": "Rain ripples",
+      "meaning": "Concentric rain ripples on dark water catching moonlight."
+    },
+    {
+      "theme": "horizon",
+      "file": "assets/wordart/horizon.jpg",
+      "label": "Dawn road",
+      "meaning": "An empty wet road leading toward dark mountains at dawn."
+    },
+    {
+      "theme": "mic",
+      "file": "assets/wordart/mic.jpg",
+      "label": "Studio microphone",
+      "meaning": "A vintage studio microphone in a single warm spotlight."
+    }
+  ]
+}
