@@ -69,6 +69,18 @@ export async function createStoryRenderer(root, opts = {}) {
     const loadPhases = async (sc, lt) => {
       for (const ph of sc.background.phases || []) {
         if (lt < ph.inA - 0.05 || lt > ph.outB + 0.05) continue;
+        if (ph.loop) {
+          const cycle = ph.loopCycle || 7.0;
+          const fade = ph.loopFade || 0.8;
+          const tau = ((lt % cycle) + cycle) % cycle;
+          const base = ph.offsetFrames || 0;
+          const wrap = (v) => ((v % CLIP_FRAMES) + CLIP_FRAMES) % CLIP_FRAMES;
+          frames[`${sc.id}:${ph.clipId}`] = await assets.getFrame(ph.clipId, wrap(base + Math.round((tau + fade) * CLIP_FPS)));
+          if (tau >= cycle - fade) {
+            frames[`${sc.id}:${ph.clipId}:fade`] = await assets.getFrame(ph.clipId, wrap(base + Math.round((tau - (cycle - fade)) * CLIP_FPS)));
+          }
+          continue;
+        }
         frames[`${sc.id}:${ph.clipId}`] = await assets.getFrame(ph.clipId, phaseFrameIndex(ph, lt));
       }
     };

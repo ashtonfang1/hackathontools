@@ -7,7 +7,7 @@ Every scene shows multi word phrases that build word by word on the lyric hits. 
 
 ## Watch
 
-- [Final video (MP4, 1920x1080, 60 fps, 2:36, 68.6 MB)](ice-in-my-veins-lyric-video.mp4)
+- [Final video (MP4, 1920x1080, 60 fps, 2:35.92, 67.1 MB)](ice-in-my-veins-lyric-video.mp4)
 - [GitLab raw link](https://gitlab.com/ashtonfang1-group/lilt/-/raw/main/ice-in-my-veins-lyric-video.mp4)
 - [6 second test clip, first 3 lyric scenes](media/test-clip/ice-in-my-veins-test-clip-6s.mp4) (starts on the incoming zoom through at 12.56s and shows the icicle GOING word, the dripping CIRCLES word, a swipe and a letter wave)
 - [Contact sheet, 1 frame per second (PNG)](media/test-clip/contact-sheet.png) and [JPG copy](media/test-clip/contact-sheet.jpg)
@@ -20,16 +20,17 @@ Every scene shows multi word phrases that build word by word on the lyric hits. 
 
 ## What is in this cut
 
-- **Multiple words at a time.** Every lyric scene is built from 1 to 3 multi word phrases (67 phrases in total). Words land one by one on their lyric hits and stay on screen together as a block, so the line reads as a phrase instead of a single flashing word. No single word scenes, no corner labels, no HUD, no icons, no faces, no emoji, no decorative lines.
+- **Profile screen cold open with a loading dock.** The first 12.56 seconds hold on a frosted glass profile card (`ashtenz`, `// IRON 3 clips below`, `Pedra Rija`, 1 view) over a calm looping snow forest. A glass loading dock at the bottom fills from 0% to 100% with animated dots, a shimmer bar and a percent readout, then flips to `LYRICS READY` right before the zoom through into the first lyric line. The snow forest loops with a soft crossfade so the profile screen holds steady until the lyrics arrive.
+- **Multiple words at a time.** Every lyric scene is built from 1 to 3 multi word phrases (67 phrases in total). Words land one by one on their lyric hits and stay on screen together as a block, so the line reads as a phrase instead of a single flashing word. No single word scenes, no corner labels, no HUD, no decorative lines. The lyric scenes have no icons, faces or emoji; the intro profile card uses a high detail illustrated avatar and small vector marks for the bio, location and view count.
 - **Every word has its own letter shape.** All 292 words get one of 9 procedural shape finishes cut straight into the word mask: `icicle` (long icicles hang from the bottom edges), `chipped` (angular chips bitten out of the edges), `cracked` (branching fracture lines across the letters), `dripping` (rounded liquid drips and falling drops), `snowcap` (soft snow lumps packed on top), `flame` (curved flame tongues rising from the top), `splinter` (sharp shards breaking off), `glitch` (thin horizontal slices shifted and cut out) and `clean` (smooth letterforms). Key lyric words keep a signature shape: ICE and COLD are icicles, GOING in the first scene is an icicle word, VEINS is cracked, CIRCLES and round drip, TRYING is flame edged, LYING and WRONG are splintered, MONEY is chipped, TELEPHONE and STILL are glitch cut, ALONE and SWEAR wear snow caps. The focus word of every scene claims its signature shape first, then the first unused finish in its theme pool, so the word the camera dives into carries the strongest shape in its pool (the clean `song` card is a deliberate exception). Long words (10 or more letters) never get glitch or splinter cuts so they stay readable.
-- **Custom images inside the letters.** Each phrase fills its letter shapes with one of 20 custom generated images that match the lyric. The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen. The dark outer rim and pale light rim are built from the dilated word mask, so icicles, drips, snow caps, flames, shards and glitch slices are outlined just like the letter bodies, with a soft shadow and a bottom shade for contrast. The intro and outro title `ICE IN MY VEINS` uses the ice veins image and the icicle finish, and dark themes get a soft tint and zoom so their details read inside the letters.
+- **Custom images inside the letters.** Each phrase fills its letter shapes with one of 20 custom generated images that match the lyric. The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen. The dark outer rim and pale light rim are built from the dilated word mask, so icicles, drips, snow caps, flames, shards and glitch slices are outlined just like the letter bodies, with a soft shadow and a bottom shade for contrast. The outro title `ICE IN MY VEINS` uses the ice veins image and the icicle finish, and dark themes get a soft tint and zoom so their details read inside the letters.
 - **Word motion effects, not just camera zoom.** All 292 words also get a motion effect. 126 use the typography `style` entrance, 82 run a travelling letter scale `wave` (each letter swells and shrinks in turn along the word, anchored on the baseline with a small bounce, like a a A A a a), 43 `swipe-lr` from the left edge and 41 `swipe-rl` from the right edge with a stretch, three fading ghost trails, a speed streak and an image fill wipe on `OUTLINE_FILL`. Focus words wave on every fifth scene and swipe on the others; hero words mix entrances, waves and swipes. Every scene has at least one wave word and at least one swipe word, and late words get a compressed swipe so they still land before the cut.
 - **Five typography systems in fixed rotation:** `BRUTAL_STACK` (9 scenes), `EDITORIAL_MIX` (8), `OUTLINE_FILL` (8), `UI_OVERLAY` (8), `KINETIC_GRID` (8). No style, layout variant, camera move, clip, transition or motion repeats on two scenes in a row, and all 41 scene combinations are unique.
 - **Calm backgrounds matched to the lyrics.** 26 real 60 fps Mixkit clips, each graded dark, desaturated and softened in ffmpeg (`eq=saturation=0.45:brightness=-0.06:contrast=0.97,gblur=sigma=1.8`) and then washed with a dark grade and a soft scrim in the renderer. Ice field for "I keep going", rain lake for "round and round", ocean bay for "in these circles", waterfall for "when I'm ever gon' change", city night for "can't be sure", icebergs for "of my purpose", snow alps for "ice in my veins", frozen lake for "cold hearted", cocktail bar for "I swear", light trails for "I'm fine", ice melt for "lying", starry night for "really", cold forest for "care about me", glass shatter for "ice in my veins", storm sea for "it's strange", storm sky for "uninviting", road at dawn for "riding alone", gin over ice for "putting in a shift", city traffic for "money conversations", rain window for "telephone", city at night for "left alone", city at dusk for "but I feel alone", river for "I keep going", snow forest for "really cold" and "this song", crystal shards for "lying", fire for "I'm trying". No neon signs, no bokeh circles, no fireworks, no vortex rings.
 - **Calm atmosphere layers.** Snow, rain, dust, embers, ice shards, mist, ash and tiny star glints replace the old bokeh orbs, vortex rings and spark arcs. Counts and opacity are low so the words stay in front.
 - **Smooth transitions between different clips.** 10 transition types rotate across the 41 lyric scenes: zoom through, whip pan left and right, flash cut, diagonal and bar mask wipes, shard wipe, perspective flip, glitch slice and roll wipe. The circle mask wipe is gone. The outgoing scene keeps playing through the cut, so two moving clips blend instead of freezing on a still.
 - **Camera dive into the focus word.** Every lyric scene ends with a camera dive into the focus word inside its phrase. The word grows 2.2x to 3.0x and fills 70% to 84% of the frame width before the cut.
-- **Storyboard first.** `storyboard.json` (version 5) is built from word level timings before any frame is drawn. It holds 41 lyric scenes from 12.56s to 135.41s (each 1.80 to 4.39 seconds), an intro from 0 to 12.56s and an outro from 135.41s to 155.92s. All 292 word hits are covered once, and every word carries its own character layout, shape finish and motion effect.
+- **Storyboard first.** `storyboard.json` (version 5) is built from word level timings before any frame is drawn. It holds 41 lyric scenes from 12.56s to 135.41s (each 1.80 to 4.39 seconds), an intro from 0 to 12.56s (profile screen with loading dock) and an outro from 135.41s to 155.92s. All 292 word hits are covered once, and every word carries its own character layout, shape finish and motion effect.
 - **60 fps end to end.** Every clip is 60 fps, every frame is rendered at 60 fps, and the master is encoded at 60 fps with H.264 High and AAC 192k stereo.
 - **Beat reactive punch at 94 BPM:** a small scale punch, a faint cool glow and a light cool split on key word hits, scene starts and bar downbeats.
 
@@ -101,9 +102,9 @@ Each typography system owns its own clips. A lyric scene only uses clips from it
 
 | | |
 |---|---|
-| Video | 1920x1080, 60 fps, 2:35.92, H.264 High 3.3 Mbps + AAC 192k stereo 48 kHz, 68.6 MB |
+| Video | 1920x1080, 60 fps, 2:35.92, H.264 High 3.2 Mbps + AAC 192k stereo 48 kHz, 67.1 MB |
 | Lyric scenes | 41 (12.56s to 135.41s) |
-| Intro / outro | 0s to 12.56s / 135.41s to 155.92s |
+| Intro / outro | 0s to 12.56s profile screen with loading dock / 135.41s to 155.92s title end scene |
 | Lyric lines / word hits | 33 / 292 |
 | Phrases | 67 multi word phrases, 1 to 3 per scene |
 | Word art themes | 20 custom images |
@@ -137,7 +138,7 @@ npm run scene-sheet    # one focus phrase frame per lyric scene from the master,
 
 `scripts/render-story.mjs` accepts `--stills "13.5,32.5" --outdir --format png|jpg --quality 88 --clean`, `--contact-sheet --from 12.56 --to 18.70 --outdir`, and video options `--from`, `--to`, `--out`, `--crf`, `--preset`, `--noaudio`, `--fps`. Frames are piped straight into ffmpeg. Set `ICE_FRAMES_DIR` to read frames from a folder other than `/tmp/ice-frames`.
 
-The 6s test clip starts at 12.56s, so its first frames are the incoming zoom through from the intro into scene 1. The six contact sheet frames are taken at 13.06, 14.06, 15.06, 16.06, 17.06 and 18.06 seconds, one per second, and each label names the focus word, its shape finish and its motion effect.
+The 6s test clip starts at 12.56s, so its first frames are the incoming zoom through from the intro profile screen into scene 1. The six contact sheet frames are taken at 13.06, 14.06, 15.06, 16.06, 17.06 and 18.06 seconds, one per second, and each label names the focus word, its shape finish and its motion effect.
 
 The renderer is deterministic. `storyboard.json` drives every scene. `src/story-renderer.mjs` loads the clip frames, handles transitions and beat FX. `src/story-scene.mjs` draws the moving clip, grade, scrim, atmosphere, hero phrases and focus phrase. `src/story-type.mjs` is the image filled word art engine with the 9 shape finishes and the wave, swipe and style word effects. `src/story-render/{cinema,intro,outro}.mjs` holds the intro and outro. `src/story-living.mjs` holds the video plate drawer, calm atmosphere layers and film grain.
 
@@ -148,13 +149,14 @@ storyboard.json                 storyboard for intro, 41 lyric scenes and outro 
 assets/video/<pack>/*.mp4       26 normalized 60 fps calm motion clips
 assets/video/clips.json         clip metadata, source IDs, source URLs and licenses
 assets/wordart/*.jpg            20 custom word art images (1248x832)
+assets/profile/avatar.png       intro profile avatar art (1024x1024)
 assets/manifest.json            pack, word art and word finish manifest (reference copy; the renderer reads scripts/word-themes.mjs directly)
 src/story-renderer.mjs          timeline, frame loading, transitions, beat FX
 src/story-scene.mjs             lyric scene: moving clip, camera dive, phrases, atmosphere
 src/story-type.mjs              image filled word art engine, 9 shape finishes, wave and swipe effects
 src/story-living.mjs            video plate drawer, calm atmosphere, grain
 src/story-render/cinema.mjs     shared intro and outro plate, title art and artist drawing
-src/story-render/intro.mjs      cold open: snow forest, glass shatter, icebergs, title dive
+src/story-render/intro.mjs      profile screen cold open: looping snow forest, glass profile card, loading dock
 src/story-render/outro.mjs      closing montage: glass, icebergs, starry night, gin over ice, title hold
 src/story-assets.mjs            manifest loader, word art loader and cached 60 fps frame reader
 src/story-util.mjs              easing, metrics, beat helpers, tracked text

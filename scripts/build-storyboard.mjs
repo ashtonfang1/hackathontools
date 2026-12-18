@@ -318,30 +318,34 @@ function layoutFocusPhrase(style, rowsWords, focusWord, n, pi, start, targetFrac
   };
 }
 
-// Intro: three calm moving clips and an image filled title dive. No cards, no corner labels.
+// Intro: profile screen cold open over a calm snow forest, with a loading dock
+// at the bottom that fills until the lyrics arrive. No corner labels.
 const intro = {
   id: 'intro', index: 0, kind: 'intro', section: 'intro', start: 0, end: INTRO_END, duration: r2(INTRO_END),
   lyric: null, lines: [], words: [], phrases: [], focusWord: null, wordCount: 0,
   typography: {
-    style: 'UI_OVERLAY', variant: 'intro-cinema', font: 'Anton + InstrumentSerifItalic', assetPack: 'mixed',
-    rule: 'Cold open montage of calm moving clips. ARTAN appears small, then the title ICE IN MY VEINS, filled with ice vein art, dives from a seed to fill the frame.',
+    style: 'UI_OVERLAY', variant: 'intro-profile', font: 'PoppinsBold + PoppinsMedium', assetPack: 'editorial',
+    rule: 'Profile screen cold open over a calm snow forest. The profile card holds the frame while a loading dock at the bottom fills and flips to LYRICS READY.',
   },
   background: {
-    kind: 'intro-montage', pack: 'mixed', plate: null, source: null, label: 'Intro montage',
-    meaning: 'Snow forest, glass shatter and icebergs play in sequence, graded dark and soft.',
+    kind: 'profile-screen', pack: 'editorial', plate: null, source: null, label: 'Snow forest profile screen',
+    meaning: 'A calm snowy pine forest loops softly behind the frosted glass profile card and its bottom loading dock.',
     palette: PACKS.glass.palette, grade: PACKS.glass.grade,
     phases: [
-      { id: 'a', clipId: 'editorial-snow-forest', file: 'assets/video/editorial/snow-forest.mp4', inA: 0, inB: 0.01, outA: 3.6, outB: 4.4, offsetFrames: 0 },
-      { id: 'b', clipId: 'glass-glass-shatter', file: 'assets/video/glass/glass-shatter.mp4', inA: 3.6, inB: 4.4, outA: 7.2, outB: 8.0, offsetFrames: 0 },
-      { id: 'c', clipId: 'brutal-icebergs', file: 'assets/video/brutal/icebergs.mp4', inA: 7.2, inB: 8.0, outA: 99, outB: 100, offsetFrames: 0 },
+      { id: 'a', clipId: 'editorial-snow-forest', file: 'assets/video/editorial/snow-forest.mp4', inA: 0, inB: 0.01, outA: 99, outB: 100, offsetFrames: 0, loop: true, loopCycle: 7.0, loopFade: 0.8 },
     ],
   },
-  camera: { move: 'push-in', description: 'Slow push through three calm moving clips, then an image filled title dive and zoom through into scene 1.' },
+  camera: { move: 'push-in', description: 'Slow push across the snow forest behind the profile screen, then zoom through into scene 1.' },
   transitionIn: null, transitionOut: INTRO_TRANSITION_OUT,
-  assets: [packAsset('editorial', 'snow-forest.mp4'), packAsset('glass', 'glass-shatter.mp4'), packAsset('brutal', 'icebergs.mp4'), themeAsset('ice-veins')],
-  assetPrimary: 'assets/video/brutal/icebergs.mp4', layout: 'INTRO:cinema', keyWords: [], serifWords: [],
+  assets: [packAsset('editorial', 'snow-forest.mp4')],
+  assetPrimary: 'assets/video/editorial/snow-forest.mp4', layout: 'INTRO:profile', keyWords: [], serifWords: [],
+  profile: {
+    handle: 'ashtenz', bio: '// IRON 3 clips below', location: 'Pedra Rija', views: 1,
+    avatar: 'assets/profile/avatar.png', loadingLabel: 'LOADING LYRICS', readyLabel: 'LYRICS READY',
+    progressStart: 1.4, progressEnd: 12.05,
+  },
   beatCues: beatCues(0, INTRO_END, []),
-  note: 'Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. ARTAN appears small, then ICE IN MY VEINS, filled with ice vein art, dives from a seed to fill the frame and zooms through into scene 1. No cards, no corner text.',
+  note: 'Profile screen cold open. A snow forest drifts behind the frosted glass ashtenz profile card (IRON 3 clips below, Pedra Rija, 1 view) while the loading dock at the bottom fills and flips to LYRICS READY, then the screen zooms through into scene 1. No corner labels.',
 };
 
 const scenes = [intro];
@@ -662,11 +666,17 @@ for (const s of [intro, outro]) {
   for (let i = 0; i < s.background.phases.length; i += 1) {
     const ph = s.background.phases[i];
     if (!fs.existsSync(path.join(ROOT, ph.file))) fail(`missing phase clip ${ph.file}`);
-    const span = Math.min(ph.outB, s.duration) - ph.inA;
-    const maxFrames = (ph.offsetFrames || 0) + Math.ceil(span * 60);
-    if (maxFrames > 480) fail(`${s.id} phase ${ph.id} needs ${maxFrames} frames, clip has 480`);
+    if (!ph.loop) {
+      const span = Math.min(ph.outB, s.duration) - ph.inA;
+      const maxFrames = (ph.offsetFrames || 0) + Math.ceil(span * 60);
+      if (maxFrames > 480) fail(`${s.id} phase ${ph.id} needs ${maxFrames} frames, clip has 480`);
+    }
     if (i > 0 && s.background.phases[i - 1].clipId === ph.clipId) fail(`${s.id} repeats clip ${ph.clipId} in adjacent phases`);
   }
+}
+if (intro.profile && !fs.existsSync(path.join(ROOT, intro.profile.avatar))) fail(`missing profile avatar ${intro.profile.avatar}`);
+if (intro.profile && !(intro.profile.progressStart < intro.profile.progressEnd && intro.profile.progressEnd <= INTRO_END)) {
+  fail('intro loading bar progress window must end inside the intro');
 }
 const firstClip = (sc) => (sc.kind === 'lyric' ? sc.background.clipId : sc.background.phases[0].clipId);
 const lastClip = (sc) => (sc.kind === 'lyric' ? sc.background.clipId : sc.background.phases[sc.background.phases.length - 1].clipId);
@@ -745,7 +755,7 @@ const storyboard = {
     outro: { start: LYRIC_END, end: r2(SONG_END) },
   },
   rules: {
-    sceneLength: 'Lyric scenes are 1.7 to 4.5 seconds. Intro and outro are special title and end scenes.',
+    sceneLength: 'Lyric scenes are 1.7 to 4.5 seconds. Intro is a profile screen with a loading dock that holds until the lyrics arrive; outro is the title end scene.',
     noAdjacentRepeats: ['typographyStyle', 'layoutVariant', 'cameraMove', 'primaryAsset', 'backgroundPlate', 'transitionIn', 'motion'],
     uniqueSceneCombination: 'style + variant + plate + camera + transitionIn + motion is unique for every lyric scene.',
     everyLyricSceneHasVisualAsset: true,
@@ -783,7 +793,7 @@ const pad = (v, n) => String(v).padEnd(n);
 const lines = [];
 lines.push(`${storyboard.project} | STORYBOARD v5 | ${lyricScenes.length} lyric scenes + intro + outro | ${allWords.length} words | ${storyboard.rules.totalPhrases} phrases`);
 lines.push(`Timeline ${LYRIC_START.toFixed(2)}s to ${LYRIC_END.toFixed(2)}s | ${BPM} BPM | 60 fps | 1920x1080`);
-lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. No corner labels, no HUD, no icons.');
+lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. Lyric scenes have no corner labels, no HUD and no icons.');
 lines.push('');
 lines.push(`${pad('#', 4)} ${pad('TIME', 13)} ${pad('DUR', 5)} ${pad('TYPE / VARIANT', 34)} ${pad('PACK / PLATE', 30)} ${pad('CAMERA', 17)} ${pad('TRANSITION IN', 19)} ${pad('MOTION', 8)} ${pad('FOCUS WORD', 16)} ZOOM / COVER`);
 lines.push('-'.repeat(196));

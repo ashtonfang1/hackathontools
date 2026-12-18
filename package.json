@@ -1,9 +1,9 @@
 {
   "name": "ice-in-my-veins-lyric-video",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "type": "module",
-  "description": "Ice in My Veins by ARTAN: a 60 fps storyboard driven lyric film. Every scene shows multi word phrases that build word by word, every word is filled with a custom lyric matched image and has its own shape finish (icicle, chipped, cracked, dripping and more), words swipe in or pulse in a letter scale wave, backgrounds are calm graded stock video clips chosen to match the lyrics, and the camera dives into each focus word.",
+  "description": "Ice in My Veins by ARTAN: a 60 fps storyboard driven lyric film. It opens on a profile screen with a loading dock over a snow forest, then every scene shows multi word phrases that build word by word, every word is filled with a custom lyric matched image and has its own shape finish (icicle, chipped, cracked, dripping and more), words swipe in or pulse in a letter scale wave, backgrounds are calm graded stock video clips chosen to match the lyrics, and the camera dives into each focus word.",
   "scripts": {
     "plates": "node scripts/build-video-plates.mjs",
     "assets": "node scripts/build-story-assets.mjs",
