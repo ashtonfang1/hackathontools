@@ -9,7 +9,6 @@ import { renderLyricScene } from './story-scene.mjs';
 import { drawGrain } from './story-living.mjs';
 import { setCanvasFactory } from './story-type.mjs';
 import { renderIntro } from './story-render/intro.mjs';
-import { loopState } from './story-loop.mjs';
 import { renderOutro } from './story-render/outro.mjs';
 import { TRANSITION_DURATION as TRANS_DUR } from '../scripts/asset-packs.mjs';
 
@@ -31,9 +30,8 @@ export async function createStoryRenderer(root, opts = {}) {
   registerStoryFonts(root);
   setCanvasFactory(createCanvas);
   const storyboard = JSON.parse(fs.readFileSync(path.join(root, 'storyboard.json'), 'utf8'));
+  const assets = await loadStoryAssets(root, opts);
   const scenes = storyboard.scenes;
-  const introProfile = scenes.find((s) => s.kind === 'intro')?.profile;
-  const assets = await loadStoryAssets(root, { ...opts, avatarPath: introProfile?.avatar || null });
   const songDuration = storyboard.audio.duration;
   const artCache = new Map();
 
@@ -71,12 +69,6 @@ export async function createStoryRenderer(root, opts = {}) {
     const loadPhases = async (sc, lt) => {
       for (const ph of sc.background.phases || []) {
         if (lt < ph.inA - 0.05 || lt > ph.outB + 0.05) continue;
-        if (ph.loop) {
-          const loop = loopState(ph, lt);
-          frames[`${sc.id}:${ph.clipId}`] = await assets.getFrame(ph.clipId, loop.mainFrame);
-          if (loop.fadeFrame !== null) frames[`${sc.id}:${ph.clipId}:fade`] = await assets.getFrame(ph.clipId, loop.fadeFrame);
-          continue;
-        }
         frames[`${sc.id}:${ph.clipId}`] = await assets.getFrame(ph.clipId, phaseFrameIndex(ph, lt));
       }
     };

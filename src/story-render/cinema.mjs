@@ -1,10 +1,10 @@
-import { W, H, CX, CY, rgba, metrics, wordW, drawCover, clamp } from '../story-util.mjs';
+import { W, H, CX, CY, rgba, metrics, wordW, drawCover } from '../story-util.mjs';
 import { drawAtmosphere, OVER } from '../story-living.mjs';
 import { drawTitleArt } from '../story-type.mjs';
 
 // Draws one moving clip phase with its own camera and calm atmosphere.
 export function drawCinemaPlate(ctx, env, tmp, opts) {
-  const { clipId, fx = 0.5, fy = 0.5, motion = 'snow', cam = { x: 0, y: 0, scale: 1.08, rot: 0 }, alpha = 1, grade, blend } = opts;
+  const { clipId, fx = 0.5, fy = 0.5, motion = 'snow', cam = { x: 0, y: 0, scale: 1.08, rot: 0 }, alpha = 1, grade } = opts;
   if (alpha <= 0.002) return;
   const frame = env.frames?.[`${env.scene.id}:${clipId}`];
   const phaseEnv = {
@@ -24,13 +24,6 @@ export function drawCinemaPlate(ctx, env, tmp, opts) {
   const rect = { x: -OVER, y: -OVER, w: W + OVER * 2, h: H + OVER * 2 };
   if (frame) drawCover(ctx, frame, rect.x, rect.y, rect.w, rect.h, fx, fy);
   else { ctx.fillStyle = '#020812'; ctx.fillRect(rect.x, rect.y, rect.w, rect.h); }
-  if (blend && blend.frame && blend.alpha > 0.002) {
-    ctx.save();
-    ctx.globalAlpha = ctx.globalAlpha * clamp(blend.alpha);
-    drawCover(ctx, blend.frame, rect.x, rect.y, rect.w, rect.h, fx, fy);
-    ctx.restore();
-  }
-  ctx.globalAlpha = alpha;
   const g = phaseEnv.scene.background.grade;
   const gg = ctx.createLinearGradient(0, -OVER, 0, H + OVER);
   gg.addColorStop(0, rgba(g.top, 0.56));

@@ -30,7 +30,7 @@
     }
   },
   "rules": {
-    "sceneLength": "Lyric scenes are 1.7 to 4.5 seconds. Intro is a profile screen with a loading dock that holds until the lyrics arrive; outro is the title end scene.",
+    "sceneLength": "Lyric scenes are 1.7 to 4.5 seconds. Intro is a cold open montage with a bottom loading bar that fades when the title arrives; outro is the title end scene.",
     "noAdjacentRepeats": [
       "typographyStyle",
       "layoutVariant",
@@ -975,18 +975,18 @@
       "wordCount": 0,
       "typography": {
         "style": "UI_OVERLAY",
-        "variant": "intro-profile",
-        "font": "PoppinsBold + PoppinsMedium",
-        "assetPack": "editorial",
-        "rule": "Profile screen cold open over a calm snow forest. The profile card holds the frame while a loading dock at the bottom fills and flips to LYRICS READY."
+        "variant": "intro-cinema",
+        "font": "Anton + InstrumentSerifItalic",
+        "assetPack": "mixed",
+        "rule": "Cold open montage of calm moving clips. A small bottom loading bar fills to 100 percent and fades out when the title ICE IN MY VEINS comes up, filled with ice vein art, then dives from a seed to fill the frame."
       },
       "background": {
-        "kind": "profile-screen",
-        "pack": "editorial",
+        "kind": "intro-montage",
+        "pack": "mixed",
         "plate": null,
         "source": null,
-        "label": "Snow forest profile screen",
-        "meaning": "A calm snowy pine forest loops softly behind the frosted glass profile card and its bottom loading dock.",
+        "label": "Intro montage",
+        "meaning": "Snow forest, glass shatter and icebergs play in sequence, graded dark and soft, behind a small bottom loading bar.",
         "palette": {
           "ink": "#f4fbff",
           "accent": "#c7e6f2",
@@ -1010,18 +1010,35 @@
             "file": "assets/video/editorial/snow-forest.mp4",
             "inA": 0,
             "inB": 0.01,
+            "outA": 3.6,
+            "outB": 4.4,
+            "offsetFrames": 0
+          },
+          {
+            "id": "b",
+            "clipId": "glass-glass-shatter",
+            "file": "assets/video/glass/glass-shatter.mp4",
+            "inA": 3.6,
+            "inB": 4.4,
+            "outA": 7.2,
+            "outB": 8,
+            "offsetFrames": 0
+          },
+          {
+            "id": "c",
+            "clipId": "brutal-icebergs",
+            "file": "assets/video/brutal/icebergs.mp4",
+            "inA": 7.2,
+            "inB": 8,
             "outA": 99,
             "outB": 100,
-            "offsetFrames": 0,
-            "loop": true,
-            "loopCycle": 7,
-            "loopFade": 0.8
+            "offsetFrames": 0
           }
         ]
       },
       "camera": {
         "move": "push-in",
-        "description": "Slow push across the snow forest behind the profile screen, then zoom through into scene 1."
+        "description": "Slow push through three calm moving clips, then an image filled title dive and zoom through into scene 1."
       },
       "transitionIn": null,
       "transitionOut": "zoom-through",
@@ -1036,22 +1053,50 @@
           "motion": "video-60fps",
           "sourceId": "35040",
           "license": "Mixkit Restricted License"
+        },
+        {
+          "file": "assets/video/glass/glass-shatter.mp4",
+          "role": "background-plate",
+          "pack": "glass",
+          "clipId": "glass-glass-shatter",
+          "label": "Glass shatter",
+          "meaning": "A pane of glass cracks and shatters across a dark floor.",
+          "motion": "video-60fps",
+          "sourceId": "28860",
+          "license": "Mixkit Restricted License"
+        },
+        {
+          "file": "assets/video/brutal/icebergs.mp4",
+          "role": "background-plate",
+          "pack": "brutal",
+          "clipId": "brutal-icebergs",
+          "label": "Icebergs bay",
+          "meaning": "A drone glides past white icebergs in a cold blue bay.",
+          "motion": "video-60fps",
+          "sourceId": "48402",
+          "license": "Mixkit License"
+        },
+        {
+          "file": "assets/wordart/ice-veins.jpg",
+          "role": "word-art",
+          "theme": "ice-veins",
+          "label": "Ice veins",
+          "meaning": "Deep blue glacier ice crossed by bright white fracture veins."
         }
       ],
-      "assetPrimary": "assets/video/editorial/snow-forest.mp4",
-      "layout": "INTRO:profile",
+      "assetPrimary": "assets/video/brutal/icebergs.mp4",
+      "layout": "INTRO:cinema",
       "keyWords": [],
       "serifWords": [],
-      "profile": {
-        "handle": "ashtenz",
-        "bio": "// IRON 3 clips below",
-        "location": "Pedra Rija",
-        "views": 1,
-        "avatar": "assets/profile/avatar.png",
-        "loadingLabel": "LOADING LYRICS",
-        "readyLabel": "LYRICS READY",
-        "progressStart": 1.4,
-        "progressEnd": 12.05
+      "titleIn": 8.35,
+      "dock": {
+        "label": "LOADING",
+        "inStart": 0.25,
+        "inEnd": 1.05,
+        "progressStart": 0.6,
+        "progressEnd": 7.75,
+        "outStart": 7.8,
+        "outEnd": 8.35
       },
       "beatCues": {
         "bpm": 94,
@@ -1086,7 +1131,7 @@
         ],
         "keyHits": []
       },
-      "note": "Profile screen cold open. A snow forest drifts behind the frosted glass ashtenz profile card (IRON 3 clips below, Pedra Rija, 1 view) while the loading dock at the bottom fills and flips to LYRICS READY, then the screen zooms through into scene 1. No corner labels."
+      "note": "Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A small frosted loading bar at the bottom shows LOADING and a percent readout that fills from 0 to 100 percent, then fades out when the title ICE IN MY VEINS comes up at 8.35s. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels."
     },
     {
       "id": "s01",

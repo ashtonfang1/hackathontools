@@ -106,7 +106,7 @@ export function drawTracked(ctx, text, x, y, size, family = 'DMMono', tracking =
   const tr = tracking * size;
   const widths = chars.map((ch) => ctx.measureText(ch).width);
   const total = widths.reduce((a, b) => a + b, 0) + tr * Math.max(0, chars.length - 1);
-  let cx = align === 'center' ? x - total / 2 : x;
+  let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
   for (let i = 0; i < chars.length; i += 1) { ctx.fillText(chars[i], cx, y); cx += widths[i] + tr; }
   ctx.restore();
   return total;

@@ -1,11 +1,11 @@
 ARTAN - Ice in My Veins | STORYBOARD v5 | 41 lyric scenes + intro + outro | 292 words | 67 phrases
 Timeline 12.56s to 135.41s | 94 BPM | 60 fps | 1920x1080
-Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. Lyric scenes have no corner labels, no HUD and no icons.
+Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. The intro adds only a small bottom loading bar that fades when the title comes up. No corner labels, no HUD, no icons.
 
 #    TIME          DUR   TYPE / VARIANT                     PACK / PLATE                   CAMERA            TRANSITION IN       MOTION   FOCUS WORD       ZOOM / COVER
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-intro 0.00-12.56    12.56 UI_OVERLAY/intro-profile           profile-screen                 push-in           START               -        -                -
-     note: Profile screen cold open. A snow forest drifts behind the frosted glass ashtenz profile card (IRON 3 clips below, Pedra Rija, 1 view) while the loading dock at the bottom fills and flips to LYRICS READY, then the screen zooms through into scene 1. No corner labels.
+intro 0.00-12.56    12.56 UI_OVERLAY/intro-cinema            intro-montage                  push-in           START               -        -                -
+     note: Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. A small frosted loading bar at the bottom shows LOADING and a percent readout that fills from 0 to 100 percent, then fades out when the title ICE IN MY VEINS comes up at 8.35s. ARTAN appears under the title, and the title dives from a seed to fill the frame and zooms through into scene 1. No cards, no extra text, no corner labels.
 1    12.56-14.56   2.00  BRUTAL_STACK/slam-center           brutal/glacier-wall            dive-orbit-left   zoom-through        snow     GOING @13.60     2.7x / 79%W 57%H
      FOCUS [ice-veins] I KEEP / GOING
            shapes: I=cracked, KEEP=chipped, GOING=icicle

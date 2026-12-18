@@ -19,8 +19,6 @@ export async function loadStoryAssets(root, opts = {}) {
     const file = path.join(root, t.file);
     if (fs.existsSync(file)) themes.set(t.theme, await loadImage(file));
   }
-  const avatarRel = opts.avatarPath;
-  const profileAvatar = avatarRel && fs.existsSync(path.join(root, avatarRel)) ? await loadImage(path.join(root, avatarRel)) : null;
   const cache = new Map();
   const MAX = opts.cacheSize || 24;
   async function getFrame(clipId, frameIdx) {
@@ -48,5 +46,5 @@ export async function loadStoryAssets(root, opts = {}) {
     if (cache.size > MAX) cache.delete(cache.keys().next().value);
     return img;
   }
-  return { manifest, clips, framesDir, getFrame, themes, profileAvatar };
+  return { manifest, clips, framesDir, getFrame, themes };
 }
