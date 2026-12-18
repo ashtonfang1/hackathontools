@@ -10,8 +10,10 @@ import { fileURLToPath } from 'node:url';
 import ffmpegPath from 'ffmpeg-static';
 import { PACKS, PACK_ORDER } from './asset-packs.mjs';
 import { WORD_THEMES } from './word-themes.mjs';
+import { registerStoryFonts } from '../src/story-util.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+registerStoryFonts(ROOT);
 const FFMPEG = typeof ffmpegPath === 'string' ? ffmpegPath : ffmpegPath.path;
 const missing = [];
 const manifest = { packs: {}, video: { fps: 60, width: 1920, height: 1080, clipDuration: 8, clips: [] }, wordart: [] };
@@ -45,9 +47,10 @@ fs.writeFileSync(path.join(ROOT, 'assets/manifest.json'), `${JSON.stringify(mani
 console.log(`manifest: ${PACK_ORDER.length} packs, ${manifest.video.clips.length} 60 fps clips, ${manifest.wordart.length} word art themes`);
 
 // Overview sheet: one row per typography pack, three frames per clip.
-const cols = 5;
-const fw = 320; const fh = 180; const fgap = 4; const cellW = fw * 3 + fgap * 2;
-const pad = 12; const titleH = 44; const cap = 28; const rowGap = 10;
+// Column count comes from the largest pack so no clip is cut off.
+const cols = Math.max(...PACK_ORDER.map((id) => PACKS[id].plates.length));
+const fw = 240; const fh = 135; const fgap = 4; const cellW = fw * 3 + fgap * 2;
+const pad = 12; const titleH = 48; const cap = 30; const rowGap = 10;
 const rowW = cols * (cellW + pad) + pad;
 const rowH = titleH + fh + cap + rowGap;
 const sheet = createCanvas(rowW, PACK_ORDER.length * rowH + pad);
@@ -61,8 +64,8 @@ for (let r = 0; r < PACK_ORDER.length; r += 1) {
   const pack = PACKS[id];
   const y0 = pad + r * rowH;
   sx.fillStyle = '#9fe8ff';
-  sx.font = '700 24px sans-serif';
-  sx.fillText(`${pack.label}  /  ${pack.style}  /  calm 60 fps motion pack  /  assets/video/${id}/`, pad + 4, y0 + 30);
+  sx.font = '400 27px PoppinsBold';
+  sx.fillText(`${pack.label}  /  ${pack.style}  /  calm 60 fps motion pack  /  assets/video/${id}/`, pad + 4, y0 + 33);
   for (let c = 0; c < pack.plates.length; c += 1) {
     const p = pack.plates[c];
     const x = pad + c * (cellW + pad);
@@ -83,8 +86,8 @@ for (let r = 0; r < PACK_ORDER.length; r += 1) {
     sx.fillStyle = '#06101c';
     sx.fillRect(x, y + fh, cellW, cap);
     sx.fillStyle = '#dff6ff';
-    sx.font = '17px sans-serif';
-    sx.fillText(`${p.file}  -  ${p.label}  -  Mixkit ${p.sourceId}`, x + 6, y + fh + 20);
+    sx.font = '400 17px PoppinsMedium';
+    sx.fillText(`${p.file}  -  ${p.label}  -  Mixkit ${p.sourceId}`, x + 4, y + fh + 21);
   }
 }
 const sheetPath = path.join(ROOT, 'media/story-assets-sheet.jpg');
@@ -100,7 +103,7 @@ const wx = wsheet.getContext('2d');
 wx.fillStyle = '#06101c';
 wx.fillRect(0, 0, wsheet.width, wsheet.height);
 wx.fillStyle = '#eaf9ff';
-wx.font = '700 30px sans-serif';
+wx.font = '400 30px PoppinsBold';
 wx.fillText('Custom word art library  /  each lyric phrase fills its letters with one of these images', 16, 42);
 for (let i = 0; i < themes.length; i += 1) {
   const [id, t] = themes[i];
@@ -109,7 +112,7 @@ for (let i = 0; i < themes.length; i += 1) {
   const x = 10 + col * (tw + 10); const y = 70 + row * (th + 34);
   wx.drawImage(img, x, y, tw, th);
   wx.fillStyle = '#dff6ff';
-  wx.font = '700 18px sans-serif';
+  wx.font = '400 18px PoppinsBold';
   wx.fillText(`${id}  -  ${t.label}`, x + 2, y + th + 23);
 }
 const wsheetPath = path.join(ROOT, 'media/wordart-sheet.jpg');

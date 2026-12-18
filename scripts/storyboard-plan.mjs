@@ -131,7 +131,7 @@ export const LYRIC_PLAN = [
     { theme: 'stormclouds', rows: ['THAT EVERYBODY IN', 'THIS WORLD TRY TO', 'DO ME WRONG'] },
   ]],
   [27, 87.66, 90.24, 'snow-forest.mp4', 'song', [
-    { theme: 'frost', rows: ['AND I FEELING', 'REALLY COLD'] },
+    { theme: 'snowpines', rows: ['AND I FEELING', 'REALLY COLD'] },
     { theme: 'mic', rows: ['SO I WROTE', 'THIS SONG'] },
   ]],
   [28, 90.24, 94.18, 'city-dusk.mp4', 'alone', [

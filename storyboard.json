@@ -47,7 +47,7 @@
     "multiWordPhrases": "Every scene shows multi word phrases. Words land one by one on their lyric hits and stay on screen together. No single word scenes, no corner labels, no HUD.",
     "customWordImages": "Every phrase fills its letter shapes with a custom image chosen to match the lyric (ice veins, frost, flames, cash engraving, telephone, velvet, storm, stars and more). The image drifts and zooms inside the letters while the phrase is on screen.",
     "wordAnimation": "Words slam, rise, snap from outline to image fill, pop with a glass sheen or snap in letter by letter. Each word keeps drifting, breathing and pulsing with the beat while it is on screen.",
-    "focusZoom": "Every lyric scene ends with a camera dive into the focus word inside its phrase. The focus word grows 2.2x to 3.5x and fills 70% to 86% of the frame width.",
+    "focusZoom": "Every lyric scene ends with a camera dive into the focus word inside its phrase. The focus word grows 2.2x to 3.0x and fills 70% to 84% of the frame width.",
     "beatReactive": "Renderer adds a small scale punch and a faint cool split on strong hits and bar downbeats.",
     "lyricScenesCount": 41,
     "totalScenesCount": 43,
@@ -145,7 +145,7 @@
       "assets/wordart/ocean.jpg": 1,
       "assets/video/editorial/snow-alps.mp4": 2,
       "assets/video/outline/frozen-lake.mp4": 1,
-      "assets/wordart/frost.jpg": 8,
+      "assets/wordart/frost.jpg": 7,
       "assets/wordart/flames.jpg": 2,
       "assets/video/glass/cocktail.mp4": 1,
       "assets/wordart/gold.jpg": 2,
@@ -170,6 +170,7 @@
       "assets/wordart/phone.jpg": 1,
       "assets/video/outline/city-night-aerial.mp4": 1,
       "assets/video/editorial/snow-forest.mp4": 1,
+      "assets/wordart/snowpines.jpg": 1,
       "assets/wordart/mic.jpg": 1,
       "assets/video/outline/city-dusk.mp4": 1,
       "assets/video/glass/river.mp4": 1,
@@ -184,7 +185,7 @@
       "smoke": 13,
       "horizon": 5,
       "ocean": 1,
-      "frost": 8,
+      "frost": 7,
       "flames": 2,
       "gold": 2,
       "nightroad": 2,
@@ -195,6 +196,7 @@
       "tangled": 2,
       "cash": 1,
       "phone": 1,
+      "snowpines": 1,
       "mic": 1
     }
   },
@@ -19198,10 +19200,10 @@
         {
           "id": "s27-p1",
           "kind": "hero",
-          "theme": "frost",
-          "themeLabel": "Frost crystals",
-          "themeMeaning": "White fern frost growing across dark glass.",
-          "themeFile": "assets/wordart/frost.jpg",
+          "theme": "snowpines",
+          "themeLabel": "Snow pines",
+          "themeMeaning": "A snow covered pine forest under falling snow at blue hour.",
+          "themeFile": "assets/wordart/snowpines.jpg",
           "offset": {
             "x": 0,
             "y": -4,
@@ -19725,11 +19727,11 @@
           "license": "Mixkit Restricted License"
         },
         {
-          "file": "assets/wordart/frost.jpg",
+          "file": "assets/wordart/snowpines.jpg",
           "role": "word-art",
-          "theme": "frost",
-          "label": "Frost crystals",
-          "meaning": "White fern frost growing across dark glass."
+          "theme": "snowpines",
+          "label": "Snow pines",
+          "meaning": "A snow covered pine forest under falling snow at blue hour."
         },
         {
           "file": "assets/wordart/mic.jpg",
@@ -19765,7 +19767,7 @@
           }
         ]
       },
-      "note": "Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with frost crystals then studio microphone art over the snow forest clip; the camera dives into song."
+      "note": "Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with snow pines then studio microphone art over the snow forest clip; the camera dives into song."
     },
     {
       "id": "s28",

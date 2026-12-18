@@ -78,7 +78,7 @@ async function main() {
       console.log(`sheet frame ${i + 1}/${times.length} t=${t.toFixed(2)}s  render ${ms.toFixed(1)}ms`);
     }
     // Compose labeled contact sheet PNG.
-          const cw = 960; const ch = 540; const cap = 56; const cols = 3; const rows = Math.ceil(frames.length / cols);
+    const cw = 960; const ch = 540; const cap = 56; const cols = 3; const rows = Math.ceil(frames.length / cols);
     const sheet = createCanvas(cols * cw, rows * (ch + cap));
     const sx = sheet.getContext('2d');
     sx.fillStyle = '#07131f'; sx.fillRect(0, 0, sheet.width, sheet.height);

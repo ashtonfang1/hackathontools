@@ -103,9 +103,9 @@ intro 0.00-12.56    12.56 UI_OVERLAY/intro-cinema            intro-montage      
      FOCUS [stormclouds] THAT EVERYBODY IN / THIS WORLD TRY TO / DO ME WRONG
      note: Phrases AND I FEEL LIKE then THAT EVERYBODY IN / THIS WORLD TRY TO / DO ME WRONG fill with drifting smoke then storm clouds art over the electric storm over the sea clip; the camera dives into WRONG.
 27   87.66-90.24   2.58  EDITORIAL_MIX/serif-center         editorial/snow-forest          dive-right        whip-pan-right      rain     SONG @90.04      2.2x / 77%W 70%H
-     HERO  [frost] AND I feeling / REALLY cold
+     HERO  [snowpines] AND I feeling / REALLY cold
      FOCUS [mic] SO I wrote / THIS song
-     note: Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with frost crystals then studio microphone art over the snow forest clip; the camera dives into song.
+     note: Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with snow pines then studio microphone art over the snow forest clip; the camera dives into song.
 28   90.24-94.18   3.94  OUTLINE_FILL/hollow-center         outline/city-dusk              dive-rise         mask-wipe-bars      mist     ALONE @92.50     2.7x / 73%W 24%H
      HERO  [nightcity] I GOT EVERYBODY / WITH ME
      FOCUS [frost] BUT I FEEL ALONE
@@ -161,7 +161,7 @@ outro 135.41-155.92 20.51 UI_OVERLAY/outro-cinema            outro-montage      
 VALIDATION PASS: 41 lyric scenes, 292 words covered once, 67 phrases, durations 1.80-4.39s.
 Focus dives: zoom 2.2x to 3.0x, final word width 70% to 84% of frame.
 Styles: BRUTAL_STACK 9, EDITORIAL_MIX 8, OUTLINE_FILL 8, UI_OVERLAY 8, KINETIC_GRID 8
-Word art themes: smoke 13, frost 8, ice-veins 6, horizon 5, stardust 4, melt 4, ripples 3, shatter 3, velvet 3, nightcity 3, stormclouds 3, flames 2, gold 2, nightroad 2, tangled 2, ocean 1, cash 1, phone 1, mic 1
+Word art themes: smoke 13, frost 7, ice-veins 6, horizon 5, stardust 4, melt 4, ripples 3, shatter 3, velvet 3, nightcity 3, stormclouds 3, flames 2, gold 2, nightroad 2, tangled 2, ocean 1, cash 1, phone 1, snowpines 1, mic 1
 Video plates: 26 distinct 60 fps clips across 108 placements.
 Cameras: dive-orbit-left 3, dive-fall 3, dive-arc-left 3, dive-low 3, dive-orbit-right 3, dive-roll-left 3, dive-arc-right 3, dive-left 3, dive-crash 3, dive-roll-right 3, dive-snap 3, dive-right 2, dive-rise 2, dive-pull 2, dive-center 2
 Transitions in: flash-cut 4, glitch-slice 4, mask-wipe-bars 4, mask-wipe-diagonal 4, perspective-flip 4, roll-wipe 4, shard-wipe 4, whip-pan-left 4, whip-pan-right 4, zoom-through 5

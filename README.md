@@ -1,7 +1,7 @@
 # Ice in My Veins - ARTAN (60 fps image filled lyric film)
 
 A frame by frame lyric film for **ARTAN - Ice in My Veins**, rebuilt so the words are the picture.
-Every scene shows multi word phrases that build word by word on the lyric hits. Every word is filled with a custom image chosen to match the lyric: ice veins, frost, flames, liquid gold, cash engraving, a rotary telephone, velvet, a studio microphone, storm clouds, a night road and more. Backgrounds are calm, dark, graded stock video clips picked to fit the lyric, with no neon, no bokeh circles, no fireworks and no vortex rings. The camera dives into the focus word at the end of every scene until it covers 70% to 86% of the frame width.
+Every scene shows multi word phrases that build word by word on the lyric hits. Every word is filled with a custom image chosen to match the lyric: ice veins, frost, flames, liquid gold, cash engraving, a rotary telephone, velvet, a studio microphone, storm clouds, a night road and more. Backgrounds are calm, dark, graded stock video clips picked to fit the lyric, with no neon, no bokeh circles, no fireworks and no vortex rings. The camera dives into the focus word at the end of every scene until it covers 70% to 84% of the frame width.
 
 ![poster](media/poster.jpg)
 
@@ -22,11 +22,11 @@ Every scene shows multi word phrases that build word by word on the lyric hits. 
 - **Multiple words at a time.** Every lyric scene is built from 1 to 3 multi word phrases (67 phrases in total). Words land one by one on their lyric hits and stay on screen together as a block, so the line reads as a phrase instead of a single flashing word. No single word scenes, no corner labels, no HUD, no icons, no faces, no emoji, no decorative lines.
 - **Custom images inside the letters.** Each phrase fills its letter shapes with one of 20 custom generated images that match the lyric. The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen, with a dark outer rim, a pale light rim, a soft shadow and a bottom shade for contrast. The intro and outro title `ICE IN MY VEINS` uses the ice veins image.
 - **More word animation.** Words slam in with ghosts (`BRUTAL_STACK`), rise and settle (`EDITORIAL_MIX`), start as a bold outline and flood with the image (`OUTLINE_FILL`), pop with a glass sheen (`UI_OVERLAY`), or snap in letter by letter (`KINETIC_GRID`). Every word keeps bobbing, swaying, breathing and pulsing with the beat while it is on screen, and the image inside the letters keeps moving too.
-- **Calm backgrounds matched to the lyrics.** 26 real 60 fps Mixkit clips, each graded dark, desaturated and softened in ffmpeg (`eq=saturation=0.45:brightness=-0.06:contrast=0.97,gblur=sigma=1.8`) and then washed with a dark grade and a soft scrim in the renderer. Ice field for "I keep going", rain lake for "round and round", ocean bay for "in these circles", waterfall for "when I'm ever gon' change", city night for "can't be sure", icebergs for "of my purpose", snow alps for "ice in my veins", frozen lake for "cold hearted", cocktail bar for "I swear", light trails for "I'm fine", ice melt for "lying", starry night for "really", cold forest for "care about me", glass shatter for "ice in my veins", storm sea for "it's strange", storm sky for "uninviting", road at dawn for "riding alone", gin over ice for "putting in a shift", city traffic for "money conversations", rain window for "telephone", city at night for "left alone", river for "I keep going", snow forest for "this song", crystal shards for "lying", fire for "I'm trying". No neon signs, no bokeh circles, no fireworks, no vortex rings.
+- **Calm backgrounds matched to the lyrics.** 26 real 60 fps Mixkit clips, each graded dark, desaturated and softened in ffmpeg (`eq=saturation=0.45:brightness=-0.06:contrast=0.97,gblur=sigma=1.8`) and then washed with a dark grade and a soft scrim in the renderer. Ice field for "I keep going", rain lake for "round and round", ocean bay for "in these circles", waterfall for "when I'm ever gon' change", city night for "can't be sure", icebergs for "of my purpose", snow alps for "ice in my veins", frozen lake for "cold hearted", cocktail bar for "I swear", light trails for "I'm fine", ice melt for "lying", starry night for "really", cold forest for "care about me", glass shatter for "ice in my veins", storm sea for "it's strange", storm sky for "uninviting", road at dawn for "riding alone", gin over ice for "putting in a shift", city traffic for "money conversations", rain window for "telephone", city at night for "left alone", city at dusk for "but I feel alone", river for "I keep going", snow forest for "really cold" and "this song", crystal shards for "lying", fire for "I'm trying". No neon signs, no bokeh circles, no fireworks, no vortex rings.
 - **Calm atmosphere layers.** Snow, rain, dust, embers, ice shards, mist, ash and tiny star glints replace the old bokeh orbs, vortex rings and spark arcs. Counts and opacity are low so the words stay in front.
 - **Smooth transitions between different clips.** 10 transition types rotate across the 41 lyric scenes: zoom through, whip pan left and right, flash cut, diagonal and bar mask wipes, shard wipe, perspective flip, glitch slice and roll wipe. The circle mask wipe is gone. The outgoing scene keeps playing through the cut, so two moving clips blend instead of freezing on a still.
-- **Camera dive into the focus word.** Every lyric scene ends with a camera dive into the focus word inside its phrase. The word grows 2.2x to 3.0x and fills 70% to 86% of the frame width before the cut.
-- **Five typography systems in fixed rotation:** `BRUTAL_STACK` (9 scenes), `EDITORIAL_MIX` (8), `OUTLINE_FILL` (8), `UI_OVERLAY` (8), `KINETIC_GRID` (8). No style, layout variant, camera move, clip, transition, motion or word art theme repeats on two scenes in a row, and all 41 scene combinations are unique.
+- **Camera dive into the focus word.** Every lyric scene ends with a camera dive into the focus word inside its phrase. The word grows 2.2x to 3.0x and fills 70% to 84% of the frame width before the cut.
+- **Five typography systems in fixed rotation:** `BRUTAL_STACK` (9 scenes), `EDITORIAL_MIX` (8), `OUTLINE_FILL` (8), `UI_OVERLAY` (8), `KINETIC_GRID` (8). No style, layout variant, camera move, clip, transition or motion repeats on two scenes in a row, and all 41 scene combinations are unique.
 - **Storyboard first.** `storyboard.json` is built from word level timings before any frame is drawn. It holds 41 lyric scenes from 12.56s to 135.41s (each 1.80 to 4.39 seconds), an intro from 0 to 12.56s and an outro from 135.41s to 155.92s. All 292 word hits are covered once.
 - **60 fps end to end.** Every clip is 60 fps, every frame is rendered at 60 fps, and the master is encoded at 60 fps with H.264 High and AAC 192k stereo.
 - **Beat reactive punch at 94 BPM:** a small scale punch, a faint cool glow and a light cool split on key word hits, scene starts and bar downbeats.
@@ -37,6 +37,7 @@ Every scene shows multi word phrases that build word by word on the lyric hits. 
 |---|---|---|
 | `ice-veins` | Glowing blue ice cracks | "ice in my veins", "I keep going", title |
 | `frost` | Frost crystals on dark glass | "cold hearted", "I'm fine", "left alone", "I swear" |
+| `snowpines` | Snow covered pines in blue night | "really cold" |
 | `flames` | Orange flames on black | "I'm trying" |
 | `melt` | Melting ice cube on dark stone | "gon' change", "putting in a shift", "I keep going" |
 | `ripples` | Concentric water ripples | "round and round", "in these circles" |
@@ -81,7 +82,7 @@ Each typography system owns its own clips. A lyric scene only uses clips from it
 | Motion clips | 26 clips, 8 seconds each, 60 fps, graded calm |
 | Camera moves / transitions | 15 / 10 (no circle mask) |
 | Atmosphere layers | 8 calm kinds (snow, rain, dust, embers, shards, mist, ash, glints) |
-| Focus dive | 2.2x to 3.0x zoom, final word width 70% to 86% of frame |
+| Focus dive | 2.2x to 3.0x zoom, final word width 70% to 84% of frame |
 | Song | ARTAN - Ice in My Veins (94 BPM) |
 
 ## Rebuild it

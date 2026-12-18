@@ -620,7 +620,7 @@ const storyboard = {
     multiWordPhrases: 'Every scene shows multi word phrases. Words land one by one on their lyric hits and stay on screen together. No single word scenes, no corner labels, no HUD.',
     customWordImages: 'Every phrase fills its letter shapes with a custom image chosen to match the lyric (ice veins, frost, flames, cash engraving, telephone, velvet, storm, stars and more). The image drifts and zooms inside the letters while the phrase is on screen.',
     wordAnimation: 'Words slam, rise, snap from outline to image fill, pop with a glass sheen or snap in letter by letter. Each word keeps drifting, breathing and pulsing with the beat while it is on screen.',
-    focusZoom: 'Every lyric scene ends with a camera dive into the focus word inside its phrase. The focus word grows 2.2x to 3.5x and fills 70% to 86% of the frame width.',
+    focusZoom: 'Every lyric scene ends with a camera dive into the focus word inside its phrase. The focus word grows 2.2x to 3.0x and fills 70% to 84% of the frame width.',
     beatReactive: 'Renderer adds a small scale punch and a faint cool split on strong hits and bar downbeats.',
     lyricScenesCount: lyricScenes.length,
     totalScenesCount: scenes.length,
