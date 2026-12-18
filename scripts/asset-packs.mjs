@@ -159,27 +159,27 @@ export const STYLE_VARIANTS = {
 export const TYPOGRAPHY_META = {
   BRUTAL_STACK: {
     label: 'BRUTAL_STACK', font: 'Anton', assetPack: 'brutal',
-    rule: 'Multi word phrases in oversized Anton caps. Words stack word by word, each letter shape is filled with a custom image that matches the lyric, and the camera dives into the focus word at the end.',
+    rule: 'Multi word phrases in oversized Anton caps. Every word has its own shape finish (icicle, chipped, cracked, dripping and more) and a custom lyric matched image fill. Words mix slams, swipes and letter waves, then the camera dives into the focus word at the end.',
     variants: STYLE_VARIANTS.BRUTAL_STACK,
   },
   EDITORIAL_MIX: {
     label: 'EDITORIAL_MIX', font: 'PoppinsBold + InstrumentSerifItalic', assetPack: 'editorial',
-    rule: 'Multi word phrases over calm rain, snow, storm and star footage. Poppins Bold caps and Instrument Serif Italic carry the line, every word is image filled, and the camera dives into the focus word.',
+    rule: 'Multi word phrases over calm rain, snow, storm and star footage. Poppins Bold caps and Instrument Serif Italic carry the line. Every word is image filled with its own shape finish and mixes rises, swipes and letter waves, then the camera dives into the focus word.',
     variants: STYLE_VARIANTS.EDITORIAL_MIX,
   },
   OUTLINE_FILL: {
     label: 'OUTLINE_FILL', font: 'ArchivoBlack', assetPack: 'outline',
-    rule: 'Multi word phrases in Archivo Black. Each word starts as a bold outline and a custom image floods into the letters, then the camera dives into the focus word.',
+    rule: 'Multi word phrases in Archivo Black. Each word starts as a bold outline and a custom image floods into the letters left to right. Words carry individual shape finishes and swipe or wave effects, then the camera dives into the focus word.',
     variants: STYLE_VARIANTS.OUTLINE_FILL,
   },
   UI_OVERLAY: {
     label: 'UI_OVERLAY', font: 'PoppinsBold', assetPack: 'glass',
-    rule: 'Multi word phrases in Poppins Bold. Letters hold custom images behind a glassy rim and a sweeping sheen, then the camera dives into the focus word.',
+    rule: 'Multi word phrases in Poppins Bold. Letters hold custom images behind a glassy rim and a sweeping sheen, with per-word shape finishes and swipe or wave effects, then the camera dives into the focus word.',
     variants: STYLE_VARIANTS.UI_OVERLAY,
   },
   KINETIC_GRID: {
     label: 'KINETIC_GRID', font: 'ArchivoBlack', assetPack: 'kinetic',
-    rule: 'Multi word phrases in Archivo Black. Letters snap in one by one, images drift inside the letter shapes, and the camera dives into the focus word.',
+    rule: 'Multi word phrases in Archivo Black. Letters snap in one by one or wave up and down, images drift inside per-word shape finishes, and the camera dives into the focus word.',
     variants: STYLE_VARIANTS.KINETIC_GRID,
   },
 };

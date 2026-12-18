@@ -93,8 +93,9 @@ async function main() {
       sx.fillStyle = '#7fe6ff'; sx.fillRect(px, py + ch, 6, cap);
       drawTracked(sx, `${formatTime(f.t)} / T+${f.t.toFixed(2)}s`, px + 22, py + ch + 35, 20, 'DMMono', 0.08, { fill: '#e9fbff' });
       const focus = sc.phrases ? sc.phrases.find((p) => p.kind === 'focus') : null;
-      const label = sc.kind === 'lyric' ? `SCENE ${String(sc.index).padStart(2, '0')} / ${sc.typography.style} / ${sc.typography.variant} / ${sc.background.plate.replace('.mp4', '')} / ${focus ? focus.theme : ''}` : `${sc.kind.toUpperCase()} / ${sc.typography.style} / ${sc.background.kind}`;
-      drawTracked(sx, label.toUpperCase(), px + 250, py + ch + 35, 14, 'DMMono', 0.05, { fill: 'rgba(233,251,255,0.72)' });
+      const fw = focus ? focus.words.find((w) => w.role === 'focus') : null;
+      const label = sc.kind === 'lyric' ? `SCENE ${String(sc.index).padStart(2, '0')} / ${sc.typography.style} / ${sc.typography.variant} / ${sc.background.plate.replace('.mp4', '')} / ${focus ? focus.theme : ''} / ${fw ? `${fw.finish} + ${fw.fx}` : ''}` : `${sc.kind.toUpperCase()} / ${sc.typography.style} / ${sc.background.kind}`;
+      drawTracked(sx, label.toUpperCase(), px + 240, py + ch + 35, 12, 'DMMono', 0.03, { fill: 'rgba(233,251,255,0.72)' });
     }
     const sheetPng = path.join(outDir, 'contact-sheet.png');
     fs.writeFileSync(sheetPng, sheet.toBuffer('image/png'));

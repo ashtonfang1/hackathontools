@@ -36,7 +36,7 @@ export const WORD_THEMES = {
     meaning: 'A wet night highway with long white and red light trails.',
   },
   flames: {
-    label: 'Flames', file: 'assets/wordart/flames.jpg', rim: '#ffedc9', lift: 0.04,
+    label: 'Flames', file: 'assets/wordart/flames.jpg', rim: '#ffedc9', lift: 0.07, tint: '#ff6a10', tintAlpha: 0.36, zoom: 1.85,
     meaning: 'Bright orange flames and drifting embers on black.',
   },
   ocean: {
@@ -48,7 +48,7 @@ export const WORD_THEMES = {
     meaning: 'Green engraved banknote scrollwork and guilloche lines.',
   },
   phone: {
-    label: 'Telephone', file: 'assets/wordart/phone.jpg', rim: '#ffe4c2', lift: 0.24,
+    label: 'Telephone', file: 'assets/wordart/phone.jpg', rim: '#ffe4c2', lift: 0.24, tint: '#ffb070', tintAlpha: 0.16, zoom: 1.30,
     meaning: 'A black vintage telephone handset and coiled cord under warm light.',
   },
   gold: {
@@ -68,7 +68,7 @@ export const WORD_THEMES = {
     meaning: 'A blue and violet nebula inside a dense star field.',
   },
   tangled: {
-    label: 'Tangled wires', file: 'assets/wordart/tangled.jpg', rim: '#e2eaf5', lift: 0.26,
+    label: 'Tangled wires', file: 'assets/wordart/tangled.jpg', rim: '#e2eaf5', lift: 0.26, tint: '#9fc4e8', tintAlpha: 0.14, zoom: 1.22,
     meaning: 'Tangled black cables crossing in a knot.',
   },
   ripples: {
@@ -80,7 +80,88 @@ export const WORD_THEMES = {
     meaning: 'An empty wet road leading toward dark mountains at dawn.',
   },
   mic: {
-    label: 'Studio microphone', file: 'assets/wordart/mic.jpg', rim: '#ffe9c4', lift: 0.28,
+    label: 'Studio microphone', file: 'assets/wordart/mic.jpg', rim: '#ffe9c4', lift: 0.32, tint: '#ffb45a', tintAlpha: 0.18, zoom: 1.60,
     meaning: 'A vintage studio microphone in a single warm spotlight.',
   },
+};
+
+// Per-word letter shape finishes. The same image fill can sit inside different
+// letter silhouettes, so each word in a phrase can look like its own object:
+// an icicle word, a chipped word, a cracked word, a dripping word and more.
+// ext = extra canvas room around the glyph in em (left, right, top, bottom).
+export const WORD_FINISHES = {
+  clean: {
+    label: 'Clean cut', meaning: 'Clean letterforms with no extra edge treatment.',
+    ext: { l: 0.24, r: 0.24, t: 0.24, b: 0.24 },
+  },
+  chipped: {
+    label: 'Chipped', meaning: 'Angular chips are cut out of the letter edges like worn ice or stone.',
+    ext: { l: 0.28, r: 0.28, t: 0.28, b: 0.28 },
+  },
+  cracked: {
+    label: 'Cracked', meaning: 'Thin jagged cracks cut through the letter bodies.',
+    ext: { l: 0.26, r: 0.26, t: 0.26, b: 0.26 },
+  },
+  icicle: {
+    label: 'Icicle', meaning: 'Tapered icicles hang from the bottom edge of every letter.',
+    ext: { l: 0.28, r: 0.28, t: 0.26, b: 0.62 },
+  },
+  dripping: {
+    label: 'Dripping', meaning: 'Rounded liquid drips hang from the lower edge of the letters.',
+    ext: { l: 0.28, r: 0.28, t: 0.26, b: 0.58 },
+  },
+  snowcap: {
+    label: 'Snow capped', meaning: 'Soft snow caps rest on the top edge of the letters.',
+    ext: { l: 0.28, r: 0.28, t: 0.50, b: 0.28 },
+  },
+  flame: {
+    label: 'Flame edged', meaning: 'Curved flame tongues rise from the top edge of the letters.',
+    ext: { l: 0.28, r: 0.28, t: 0.54, b: 0.26 },
+  },
+  splinter: {
+    label: 'Splintered', meaning: 'Sharp shards and splinters jut out from the edges of the letters.',
+    ext: { l: 0.36, r: 0.36, t: 0.36, b: 0.38 },
+  },
+  glitch: {
+    label: 'Glitch cut', meaning: 'Thin horizontal slices are shifted and cut out like a broken signal.',
+    ext: { l: 0.24, r: 0.24, t: 0.26, b: 0.26 },
+  },
+};
+
+// Which finishes suit each image theme. The first entry is the boldest and is
+// preferred for the focus word. Words in one phrase avoid repeating a finish
+// while the pool has unused options.
+export const THEME_FINISHES = {
+  'ice-veins': ['icicle', 'cracked', 'chipped', 'clean'],
+  frost: ['snowcap', 'icicle', 'cracked', 'chipped'],
+  melt: ['dripping', 'icicle', 'chipped', 'clean'],
+  shatter: ['splinter', 'cracked', 'chipped', 'clean'],
+  stormclouds: ['snowcap', 'cracked', 'splinter', 'chipped'],
+  snowpines: ['snowcap', 'icicle', 'clean', 'chipped'],
+  nightcity: ['glitch', 'chipped', 'clean', 'cracked'],
+  nightroad: ['glitch', 'chipped', 'clean', 'cracked'],
+  flames: ['flame', 'chipped', 'cracked', 'clean'],
+  ocean: ['dripping', 'chipped', 'clean', 'cracked'],
+  cash: ['chipped', 'cracked', 'glitch', 'clean'],
+  phone: ['glitch', 'chipped', 'clean', 'cracked'],
+  gold: ['dripping', 'chipped', 'clean', 'cracked'],
+  velvet: ['dripping', 'chipped', 'clean', 'cracked'],
+  smoke: ['chipped', 'cracked', 'glitch', 'clean'],
+  stardust: ['snowcap', 'clean', 'cracked', 'chipped'],
+  tangled: ['splinter', 'cracked', 'chipped', 'clean'],
+  ripples: ['dripping', 'clean', 'chipped', 'cracked'],
+  horizon: ['chipped', 'clean', 'cracked', 'glitch'],
+  mic: ['clean', 'chipped', 'glitch', 'cracked'],
+};
+
+// Lyric words that should always wear a specific finish when their theme
+// allows it. This is how ICE becomes an icicle word, VEINS cracks, TRYING
+// burns, SWEAR drips gold and MONEY looks chipped.
+export const FINISH_OVERRIDES = {
+  ice: 'icicle', icy: 'icicle', veins: 'cracked', cold: 'icicle', heart: 'cracked', hearted: 'cracked',
+  trying: 'flame', fire: 'flame', flames: 'flame',
+  swear: 'dripping', gold: 'dripping', me: 'dripping', round: 'dripping', circles: 'dripping',
+  change: 'dripping', purpose: 'dripping', money: 'chipped', cash: 'chipped',
+  telephone: 'glitch', phone: 'glitch', song: 'clean', lying: 'splinter', wrong: 'splinter',
+  alone: 'snowcap', fine: 'cracked',
 };

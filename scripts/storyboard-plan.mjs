@@ -4,9 +4,20 @@
 // meaning. The last phrase is the focus phrase: the camera dives into its
 // focus word until that word fills the frame.
 import { PACKS, PACK_ORDER, STYLE_CYCLE, STYLE_PACK, STYLE_VARIANTS, TYPOGRAPHY_META, CAMERA_META, TRANSITION_META, MOTION_META, ASSET_ROLES } from './asset-packs.mjs';
-import { WORD_THEMES } from './word-themes.mjs';
+import { WORD_THEMES, WORD_FINISHES, THEME_FINISHES, FINISH_OVERRIDES } from './word-themes.mjs';
 
-export { PACKS, PACK_ORDER, STYLE_CYCLE, STYLE_PACK, STYLE_VARIANTS, TYPOGRAPHY_META, CAMERA_META, TRANSITION_META, MOTION_META, ASSET_ROLES, WORD_THEMES };
+export { PACKS, PACK_ORDER, STYLE_CYCLE, STYLE_PACK, STYLE_VARIANTS, TYPOGRAPHY_META, CAMERA_META, TRANSITION_META, MOTION_META, ASSET_ROLES, WORD_THEMES, WORD_FINISHES, THEME_FINISHES, FINISH_OVERRIDES };
+
+// Word level motion effects. These run on the words themselves, separate from
+// the camera dive. style = the typography entrance, wave = letters scale up and
+// down in a travelling wave, swipe-lr / swipe-rl = the word slides in across the
+// frame from the left or right with ghost trails and a streak.
+export const WORD_EFFECTS = {
+  style: 'Typography entrance: slam, rise, outline flood, glass pop or letter snap.',
+  wave: 'Letters pulse in a travelling scale wave: small, small, big, big, small, small, while the word is on screen.',
+  'swipe-lr': 'Word swipes in from the left and lands with trailing ghosts and a speed streak.',
+  'swipe-rl': 'Word swipes in from the right and lands with trailing ghosts and a speed streak.',
+};
 
 export const CAMERAS = [
   'dive-center', 'dive-low', 'dive-left', 'dive-right', 'dive-orbit-left',

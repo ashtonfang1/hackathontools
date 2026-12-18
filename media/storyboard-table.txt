@@ -1,6 +1,6 @@
-ARTAN - Ice in My Veins | STORYBOARD v4 | 41 lyric scenes + intro + outro | 292 words | 67 phrases
+ARTAN - Ice in My Veins | STORYBOARD v5 | 41 lyric scenes + intro + outro | 292 words | 67 phrases
 Timeline 12.56s to 135.41s | 94 BPM | 60 fps | 1920x1080
-Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. No corner labels, no HUD, no icons.
+Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. No corner labels, no HUD, no icons.
 
 #    TIME          DUR   TYPE / VARIANT                     PACK / PLATE                   CAMERA            TRANSITION IN       MOTION   FOCUS WORD       ZOOM / COVER
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -8,153 +8,287 @@ intro 0.00-12.56    12.56 UI_OVERLAY/intro-cinema            intro-montage      
      note: Cold open. Snow forest, glass shatter and icebergs play in sequence with light snow. ARTAN appears small, then ICE IN MY VEINS, filled with ice vein art, dives from a seed to fill the frame and zooms through into scene 1. No cards, no corner text.
 1    12.56-14.56   2.00  BRUTAL_STACK/slam-center           brutal/glacier-wall            dive-orbit-left   zoom-through        snow     GOING @13.60     2.7x / 79%W 57%H
      FOCUS [ice-veins] I KEEP / GOING
-     note: Phrases I KEEP / GOING fill with ice veins art over the ice field flyover clip; the camera dives into GOING.
+           shapes: I=cracked, KEEP=chipped, GOING=icicle
+           effects: I=style, KEEP=wave, GOING=swipe-rl
+     note: Phrases I KEEP / GOING fill with ice veins art over the ice field flyover clip. Word shapes vary per word (cracked, chipped, icicle) and word effects mix style, wave, swipe-rl; the camera dives into GOING.
 2    14.56-16.36   1.80  EDITORIAL_MIX/serif-center         editorial/rain-lake            dive-fall         perspective-flip    rain     ROUND @15.88     2.3x / 73%W 44%H
      FOCUS [ripples] round AND / round
-     note: Phrases round AND / round fill with rain ripples art over the rain lake clip; the camera dives into round.
+           shapes: round=clean, AND=chipped, round=dripping
+           effects: round=style, AND=wave, round=swipe-lr
+     note: Phrases round AND / round fill with rain ripples art over the rain lake clip. Word shapes vary per word (clean, chipped, dripping) and word effects mix style, wave, swipe-lr; the camera dives into round.
 3    16.36-18.70   2.34  OUTLINE_FILL/hollow-center         outline/ocean-bay              dive-arc-left     zoom-through        mist     CIRCLES @17.16   2.8x / 80%W 21%H
      FOCUS [ripples] IN THESE / CIRCLES
-     note: Phrases IN THESE / CIRCLES fill with rain ripples art over the ocean bay clip; the camera dives into CIRCLES.
+           shapes: IN=cracked, THESE=clean, CIRCLES=dripping
+           effects: IN=style, THESE=wave, CIRCLES=swipe-rl
+     note: Phrases IN THESE / CIRCLES fill with rain ripples art over the ocean bay clip. Word shapes vary per word (cracked, clean, dripping) and word effects mix style, wave, swipe-rl; the camera dives into CIRCLES.
 4    18.70-22.70   4.00  UI_OVERLAY/glass-center            glass/waterfall                dive-low          flash-cut           rain     CHANGE @22.20    2.4x / 74%W 22%H
      HERO  [stardust] AND I WONDER
+           shapes: AND=chipped, I=snowcap, WONDER=cracked
+           effects: AND=style, I=wave, WONDER=style
      FOCUS [melt] WHEN I'M EVER / GON' CHANGE
-     note: Phrases AND I WONDER then WHEN I'M EVER / GON' CHANGE fill with nebula and stars then melting ice art over the waterfall clip; the camera dives into CHANGE.
+           shapes: WHEN=icicle, I'M=chipped, EVER=clean, GON'=chipped, CHANGE=dripping
+           effects: WHEN=style, I'M=wave, EVER=swipe-lr, GON'=style, CHANGE=swipe-lr
+     note: Phrases AND I WONDER then WHEN I'M EVER / GON' CHANGE fill with nebula and stars then melting ice art over the waterfall clip. Word shapes vary per word (chipped, snowcap, cracked, icicle, clean, dripping) and word effects mix style, wave, swipe-lr; the camera dives into CHANGE.
 5    22.70-26.36   3.66  KINETIC_GRID/kinetic-center        kinetic/city-night             dive-orbit-right  shard-wipe          embers   SURE @26.04      2.9x / 81%W 34%H
      HERO  [smoke] SOMETIMES I JUST
+           shapes: SOMETIMES=clean, I=chipped, JUST=cracked
+           effects: SOMETIMES=swipe-rl, I=wave, JUST=style
      FOCUS [horizon] CAN'T BE SURE
-     note: Phrases SOMETIMES I JUST then CAN'T BE SURE fill with drifting smoke then dawn road art over the city night clip; the camera dives into SURE.
+           shapes: CAN'T=cracked, BE=clean, SURE=chipped
+           effects: CAN'T=style, BE=style, SURE=wave
+     note: Phrases SOMETIMES I JUST then CAN'T BE SURE fill with drifting smoke then dawn road art over the city night clip. Word shapes vary per word (clean, chipped, cracked) and word effects mix swipe-rl, wave, style; the camera dives into SURE.
 6    26.36-29.52   3.16  BRUTAL_STACK/slam-low              brutal/icebergs                dive-roll-left    roll-wipe           shards   PURPOSE @27.42   2.5x / 75%W 36%H
      FOCUS [ocean] OF MY / PURPOSE
-     note: Phrases OF MY / PURPOSE fill with ocean swell art over the icebergs bay clip; the camera dives into PURPOSE.
+           shapes: OF=chipped, MY=clean, PURPOSE=dripping
+           effects: OF=style, MY=wave, PURPOSE=swipe-lr
+     note: Phrases OF MY / PURPOSE fill with ocean swell art over the icebergs bay clip. Word shapes vary per word (chipped, clean, dripping) and word effects mix style, wave, swipe-lr; the camera dives into PURPOSE.
 7    29.52-32.78   3.26  EDITORIAL_MIX/serif-left           editorial/snow-alps            dive-arc-right    whip-pan-right      snow     VEINS @32.38     3.0x / 82%W 57%H
      HERO  [smoke] AND I feel LIKE
+           shapes: AND=clean, I=chipped, feel=cracked, LIKE=glitch
+           effects: AND=style, I=swipe-lr, feel=style, LIKE=swipe-rl
      FOCUS [ice-veins] I GOT ice / IN MY veins
-     note: Phrases AND I feel LIKE then I GOT ice / IN MY veins fill with drifting smoke then ice veins art over the snow alps clip; the camera dives into veins.
+           shapes: I=chipped, GOT=clean, ice=icicle, IN=cracked, MY=chipped, veins=cracked
+           effects: I=style, GOT=swipe-rl, ice=wave, IN=style, MY=wave, veins=swipe-rl
+     note: Phrases AND I feel LIKE then I GOT ice / IN MY veins fill with drifting smoke then ice veins art over the snow alps clip. Word shapes vary per word (clean, chipped, cracked, glitch, icicle) and word effects mix style, swipe-lr, swipe-rl, wave; the camera dives into veins.
 8    32.78-35.55   2.77  OUTLINE_FILL/hollow-left           outline/frozen-lake            dive-left         mask-wipe-bars      rain     TRYING @35.08    2.6x / 76%W 22%H
      HERO  [frost] I'M COLD / HEARTED
+           shapes: I'M=chipped, COLD=icicle, HEARTED=cracked
+           effects: I'M=style, COLD=style, HEARTED=swipe-rl
      FOCUS [flames] I'M TRYING
-     note: Phrases I'M COLD / HEARTED then I'M TRYING fill with frost crystals then flames art over the frozen lake clip; the camera dives into TRYING.
+           shapes: I'M=cracked, TRYING=flame
+           effects: I'M=wave, TRYING=swipe-lr
+     note: Phrases I'M COLD / HEARTED then I'M TRYING fill with frost crystals then flames art over the frozen lake clip. Word shapes vary per word (chipped, icicle, cracked, flame) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into TRYING.
 9    35.55-37.82   2.27  UI_OVERLAY/glass-left              glass/cocktail                 dive-crash        glitch-slice        glints   SWEAR @36.34     2.2x / 83%W 30%H
      FOCUS [gold] I SWEAR
-     note: Phrases I SWEAR fill with liquid gold art over the cocktail at the bar clip; the camera dives into SWEAR.
+           shapes: I=chipped, SWEAR=dripping
+           effects: I=wave, SWEAR=swipe-rl
+     note: Phrases I SWEAR fill with liquid gold art over the cocktail at the bar clip. Word shapes vary per word (chipped, dripping) and word effects mix wave, swipe-rl; the camera dives into SWEAR.
 10   37.82-40.62   2.80  KINETIC_GRID/kinetic-left          kinetic/light-trails           dive-roll-right   whip-pan-left       ash      FINE @40.02      2.7x / 77%W 46%H
      HERO  [nightroad] IF I TOLD YOU THAT
+           shapes: IF=cracked, I=glitch, TOLD=clean, YOU=chipped, THAT=clean
+           effects: IF=swipe-lr, I=style, TOLD=wave, YOU=style, THAT=style
      FOCUS [frost] I'M FINE
-     note: Phrases IF I TOLD YOU THAT then I'M FINE fill with night highway then frost crystals art over the light trails clip; the camera dives into FINE.
+           shapes: I'M=chipped, FINE=cracked
+           effects: I'M=style, FINE=wave
+     note: Phrases IF I TOLD YOU THAT then I'M FINE fill with night highway then frost crystals art over the light trails clip. Word shapes vary per word (cracked, glitch, clean, chipped) and word effects mix swipe-lr, style, wave; the camera dives into FINE.
 11   40.62-42.72   2.10  BRUTAL_STACK/slam-left             brutal/ice-melt                dive-snap         mask-wipe-diagonal  dust     LYING @41.22     2.3x / 84%W 65%H
      FOCUS [shatter] I WAS / LYING OH
-     note: Phrases I WAS / LYING OH fill with shattered glass art over the ice melt close clip; the camera dives into LYING.
+           shapes: I=cracked, WAS=chipped, LYING=splinter, OH=clean
+           effects: I=style, WAS=style, LYING=swipe-rl, OH=wave
+     note: Phrases I WAS / LYING OH fill with shattered glass art over the ice melt close clip. Word shapes vary per word (cracked, chipped, splinter, clean) and word effects mix style, swipe-rl, wave; the camera dives into LYING.
 12   42.72-46.30   3.58  EDITORIAL_MIX/serif-low            editorial/starry-night         dive-right        perspective-flip    mist     REALLY @45.56    2.8x / 78%W 65%H
      HERO  [stardust] AND I wonder
+           shapes: AND=chipped, I=snowcap, wonder=cracked
+           effects: AND=style, I=wave, wonder=swipe-lr
      FOCUS [smoke] IF THEY really
-     note: Phrases AND I wonder then IF THEY really fill with nebula and stars then drifting smoke art over the starry night clip; the camera dives into really.
+           shapes: IF=clean, THEY=cracked, really=chipped
+           effects: IF=style, THEY=style, really=swipe-lr
+     note: Phrases AND I wonder then IF THEY really fill with nebula and stars then drifting smoke art over the starry night clip. Word shapes vary per word (chipped, snowcap, cracked, clean) and word effects mix style, wave, swipe-lr; the camera dives into really.
 13   46.30-49.94   3.64  OUTLINE_FILL/hollow-low            outline/cold-forest            dive-rise         zoom-through        rain     ME @47.64        2.4x / 72%W 67%H
      FOCUS [velvet] CARE ABOUT / ME
-     note: Phrases CARE ABOUT / ME fill with crimson velvet art over the cold forest clip; the camera dives into ME.
+           shapes: CARE=clean, ABOUT=chipped, ME=dripping
+           effects: CARE=style, ABOUT=wave, ME=swipe-rl
+     note: Phrases CARE ABOUT / ME fill with crimson velvet art over the cold forest clip. Word shapes vary per word (clean, chipped, dripping) and word effects mix style, wave, swipe-rl; the camera dives into ME.
 14   49.94-53.20   3.26  UI_OVERLAY/glass-low               glass/glass-shatter            dive-pull         flash-cut           mist     VEINS @52.88     2.9x / 79%W 35%H
      HERO  [smoke] COS I FEEL LIKE
+           shapes: COS=clean, I=chipped, FEEL=cracked, LIKE=glitch
+           effects: COS=style, I=style, FEEL=swipe-rl, LIKE=wave
      FOCUS [ice-veins] I GOT ICE / IN MY VEINS
-     note: Phrases COS I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the glass shatter clip; the camera dives into VEINS.
+           shapes: I=chipped, GOT=clean, ICE=icicle, IN=cracked, MY=chipped, VEINS=cracked
+           effects: I=style, GOT=wave, ICE=style, IN=wave, MY=swipe-lr, VEINS=swipe-lr
+     note: Phrases COS I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the glass shatter clip. Word shapes vary per word (clean, chipped, cracked, glitch, icicle) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into VEINS.
 15   53.20-55.42   2.22  KINETIC_GRID/kinetic-low           kinetic/city-night             dive-center       shard-wipe          glints   VEINS @55.22     2.5x / 73%W 27%H
      HERO  [nightcity] FEEL LIKE I GOT
+           shapes: FEEL=clean, LIKE=cracked, I=glitch, GOT=chipped
+           effects: FEEL=swipe-rl, LIKE=style, I=style, GOT=wave
      FOCUS [ice-veins] ICE IN MY / VEINS
-     note: Phrases FEEL LIKE I GOT then ICE IN MY / VEINS fill with night city then ice veins art over the city night clip; the camera dives into VEINS.
+           shapes: ICE=icicle, IN=chipped, MY=clean, VEINS=cracked
+           effects: ICE=style, IN=style, MY=wave, VEINS=wave
+     note: Phrases FEEL LIKE I GOT then ICE IN MY / VEINS fill with night city then ice veins art over the city night clip. Word shapes vary per word (clean, cracked, glitch, chipped, icicle) and word effects mix swipe-rl, style, wave; the camera dives into VEINS.
 16   55.42-58.56   3.14  BRUTAL_STACK/slam-right            brutal/storm-sea               dive-orbit-left   roll-wipe           dust     STRANGE @58.36   3.0x / 80%W 39%H
      HERO  [smoke] I CAN'T EVEN / COMPLAIN
+           shapes: I=chipped, CAN'T=cracked, EVEN=glitch, COMPLAIN=clean
+           effects: I=style, CAN'T=wave, EVEN=style, COMPLAIN=wave
      FOCUS [stormclouds] I'VE BEEN LIVING / BETTER STILL / THO' IT'S STRANGE
-     note: Phrases I CAN'T EVEN / COMPLAIN then I'VE BEEN LIVING / BETTER STILL / THO' IT'S STRANGE fill with drifting smoke then storm clouds art over the electric storm over the sea clip; the camera dives into STRANGE.
+           shapes: I'VE=chipped, BEEN=splinter, LIVING=cracked, BETTER=splinter, STILL=cracked, THO'=splinter, IT'S=cracked, STRANGE=snowcap
+           effects: I'VE=style, BEEN=wave, LIVING=swipe-lr, BETTER=style, STILL=swipe-rl, THO'=wave, IT'S=style, STRANGE=swipe-lr
+     note: Phrases I CAN'T EVEN / COMPLAIN then I'VE BEEN LIVING / BETTER STILL / THO' IT'S STRANGE fill with drifting smoke then storm clouds art over the electric storm over the sea clip. Word shapes vary per word (chipped, cracked, glitch, clean, splinter, snowcap) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into STRANGE.
 17   58.56-60.56   2.00  EDITORIAL_MIX/serif-right          editorial/storm-sky            dive-fall         whip-pan-right      glints   UNINVITING @59.58 2.6x / 74%W 31%H
      FOCUS [stormclouds] THE world IS SO / uninviting / I know
-     note: Phrases THE world IS SO / uninviting / I know fill with storm clouds art over the storm sky clip; the camera dives into uninviting.
+           shapes: THE=cracked, world=splinter, IS=chipped, SO=splinter, uninviting=snowcap, I=chipped, know=snowcap
+           effects: THE=style, world=style, IS=wave, SO=swipe-lr, uninviting=swipe-rl, I=swipe-rl, know=wave
+     note: Phrases THE world IS SO / uninviting / I know fill with storm clouds art over the storm sky clip. Word shapes vary per word (cracked, splinter, chipped, snowcap) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into uninviting.
 18   60.56-63.42   2.86  OUTLINE_FILL/hollow-right          outline/road-dawn              dive-arc-left     mask-wipe-bars      ash      ALONE @61.88     2.2x / 81%W 27%H
      FOCUS [nightroad] COS MOST THE TIME / YOUR RIDING / ALONE OOH
-     note: Phrases COS MOST THE TIME / YOUR RIDING / ALONE OOH fill with night highway art over the road at dawn clip; the camera dives into ALONE.
+           shapes: COS=cracked, MOST=chipped, THE=clean, TIME=cracked, YOUR=clean, RIDING=cracked, ALONE=glitch, OOH=chipped
+           effects: COS=style, MOST=wave, THE=swipe-lr, TIME=style, YOUR=swipe-rl, RIDING=wave, ALONE=swipe-lr, OOH=wave
+     note: Phrases COS MOST THE TIME / YOUR RIDING / ALONE OOH fill with night highway art over the road at dawn clip. Word shapes vary per word (cracked, chipped, clean, glitch) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into ALONE.
 19   63.42-65.58   2.16  UI_OVERLAY/glass-right             glass/gin-ice                  dive-low          glitch-slice        shards   SHIFT @65.44     2.7x / 75%W 35%H
      HERO  [velvet] ZOOBIE TO MY LIPS
+           shapes: ZOOBIE=clean, TO=cracked, MY=dripping, LIPS=chipped
+           effects: ZOOBIE=style, TO=swipe-lr, MY=style, LIPS=swipe-rl
      FOCUS [melt] I'VE BEEN PUTTING / IN A SHIFT
-     note: Phrases ZOOBIE TO MY LIPS then I'VE BEEN PUTTING / IN A SHIFT fill with crimson velvet then melting ice art over the gin over ice clip; the camera dives into SHIFT.
+           shapes: I'VE=clean, BEEN=chipped, PUTTING=icicle, IN=dripping, A=icicle, SHIFT=dripping
+           effects: I'VE=style, BEEN=swipe-rl, PUTTING=wave, IN=style, A=wave, SHIFT=swipe-rl
+     note: Phrases ZOOBIE TO MY LIPS then I'VE BEEN PUTTING / IN A SHIFT fill with crimson velvet then melting ice art over the gin over ice clip. Word shapes vary per word (clean, cracked, dripping, chipped, icicle) and word effects mix style, swipe-lr, swipe-rl, wave; the camera dives into SHIFT.
 20   65.58-69.58   4.00  KINETIC_GRID/kinetic-right         kinetic/city-night             dive-orbit-right  whip-pan-left       dust     AGES @69.34      2.3x / 82%W 34%H
      HERO  [gold] GAVE HER WOODIE / IN THE RITZ
+           shapes: GAVE=cracked, HER=dripping, WOODIE=chipped, IN=clean, THE=chipped, RITZ=dripping
+           effects: GAVE=swipe-lr, HER=wave, WOODIE=style, IN=style, THE=wave, RITZ=style
      HERO  [smoke] TO CHECK MY FEELINGS / STILL EXIST
+           shapes: TO=chipped, CHECK=glitch, MY=cracked, FEELINGS=clean, STILL=cracked, EXIST=clean
+           effects: TO=style, CHECK=style, MY=style, FEELINGS=wave, STILL=style, EXIST=style
      FOCUS [frost] COS I AIN'T FELT / MYSELF IN AGES
-     note: Phrases GAVE HER WOODIE / IN THE RITZ then TO CHECK MY FEELINGS / STILL EXIST then COS I AIN'T FELT / MYSELF IN AGES fill with liquid gold then drifting smoke then frost crystals art over the city night clip; the camera dives into AGES.
+           shapes: COS=chipped, I=icicle, AIN'T=cracked, FELT=chipped, MYSELF=icicle, IN=cracked, AGES=snowcap
+           effects: COS=style, I=style, AIN'T=wave, FELT=style, MYSELF=style, IN=wave, AGES=wave
+     note: Phrases GAVE HER WOODIE / IN THE RITZ then TO CHECK MY FEELINGS / STILL EXIST then COS I AIN'T FELT / MYSELF IN AGES fill with liquid gold then drifting smoke then frost crystals art over the city night clip. Word shapes vary per word (cracked, dripping, chipped, clean, glitch, icicle, snowcap) and word effects mix swipe-lr, wave, style; the camera dives into AGES.
 21   69.58-73.22   3.64  BRUTAL_STACK/slam-split            brutal/city-traffic            dive-roll-left    mask-wipe-diagonal  mist     CONVERSATIONS @72.72 2.8x / 76%W 20%H
      HERO  [tangled] YOU ASK ME WHY / IT'S COMPLICATED
+           shapes: YOU=chipped, ASK=clean, ME=splinter, WHY=cracked, IT'S=clean, COMPLICATED=chipped
+           effects: YOU=style, ASK=swipe-rl, ME=wave, WHY=style, IT'S=wave, COMPLICATED=swipe-lr
      FOCUS [cash] STILL HAVING THESE / MONEY CONVERSATIONS
-     note: Phrases YOU ASK ME WHY / IT'S COMPLICATED then STILL HAVING THESE / MONEY CONVERSATIONS fill with tangled wires then banknote engraving art over the city traffic at night clip; the camera dives into CONVERSATIONS.
+           shapes: STILL=glitch, HAVING=clean, THESE=glitch, MONEY=chipped, CONVERSATIONS=cracked
+           effects: STILL=style, HAVING=style, THESE=wave, MONEY=swipe-lr, CONVERSATIONS=swipe-rl
+     note: Phrases YOU ASK ME WHY / IT'S COMPLICATED then STILL HAVING THESE / MONEY CONVERSATIONS fill with tangled wires then banknote engraving art over the city traffic at night clip. Word shapes vary per word (chipped, clean, splinter, cracked, glitch) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into CONVERSATIONS.
 22   73.22-76.04   2.82  EDITORIAL_MIX/serif-split          editorial/rain-window          dive-arc-right    perspective-flip    glints   TELEPHONE @75.68 2.4x / 83%W 42%H
      HERO  [smoke] AND SHE BEEN / talking crazy
+           shapes: AND=clean, SHE=chipped, BEEN=cracked, talking=glitch, crazy=cracked
+           effects: AND=style, SHE=wave, BEEN=style, talking=wave, crazy=swipe-lr
      FOCUS [phone] ON THE telephone
-     note: Phrases AND SHE BEEN / talking crazy then ON THE telephone fill with drifting smoke then telephone art over the rain window clip; the camera dives into telephone.
+           shapes: ON=chipped, THE=clean, telephone=glitch
+           effects: ON=style, THE=wave, telephone=swipe-lr
+     note: Phrases AND SHE BEEN / talking crazy then ON THE telephone fill with drifting smoke then telephone art over the rain window clip. Word shapes vary per word (clean, chipped, cracked, glitch) and word effects mix style, wave, swipe-lr; the camera dives into telephone.
 23   76.04-79.04   3.00  OUTLINE_FILL/hollow-split          outline/city-night-aerial      dive-left         zoom-through        dust     ALONE @78.40     2.9x / 77%W 26%H
      HERO  [nightcity] BUT I KNOW SHE WOULD / RATHER BE HERE
+           shapes: BUT=cracked, I=glitch, KNOW=chipped, SHE=clean, WOULD=chipped, RATHER=clean, BE=glitch, HERE=cracked
+           effects: BUT=style, I=style, KNOW=wave, SHE=swipe-lr, WOULD=style, RATHER=swipe-rl, BE=wave, HERE=style
      FOCUS [frost] THAN BE LEFT ALONE
-     note: Phrases BUT I KNOW SHE WOULD / RATHER BE HERE then THAN BE LEFT ALONE fill with night city then frost crystals art over the city at night clip; the camera dives into ALONE.
+           shapes: THAN=chipped, BE=icicle, LEFT=cracked, ALONE=snowcap
+           effects: THAN=style, BE=swipe-lr, LEFT=style, ALONE=swipe-rl
+     note: Phrases BUT I KNOW SHE WOULD / RATHER BE HERE then THAN BE LEFT ALONE fill with night city then frost crystals art over the city at night clip. Word shapes vary per word (cracked, glitch, chipped, clean, icicle, snowcap) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into ALONE.
 24   79.04-81.24   2.20  UI_OVERLAY/glass-split             glass/waterfall                dive-crash        flash-cut           rain     AHEAD @80.74     2.5x / 84%W 38%H
      HERO  [tangled] GOT SO MANY DECISIONS
+           shapes: GOT=clean, SO=splinter, MANY=cracked, DECISIONS=chipped
+           effects: GOT=style, SO=wave, MANY=swipe-lr, DECISIONS=style
      FOCUS [horizon] THAT ARE AHEAD OF ME
-     note: Phrases GOT SO MANY DECISIONS then THAT ARE AHEAD OF ME fill with tangled wires then dawn road art over the waterfall clip; the camera dives into AHEAD.
+           shapes: THAT=clean, ARE=cracked, AHEAD=chipped, OF=glitch, ME=cracked
+           effects: THAT=style, ARE=style, AHEAD=swipe-lr, OF=wave, ME=style
+     note: Phrases GOT SO MANY DECISIONS then THAT ARE AHEAD OF ME fill with tangled wires then dawn road art over the waterfall clip. Word shapes vary per word (clean, splinter, cracked, chipped, glitch) and word effects mix style, wave, swipe-lr; the camera dives into AHEAD.
 25   81.24-83.84   2.60  KINETIC_GRID/kinetic-split         kinetic/light-trails           dive-roll-right   shard-wipe          embers   BETTER @83.42    3.0x / 78%W 27%H
      HERO  [smoke] BUT I'M HONESTLY / REALLY JUST TRYING
+           shapes: BUT=clean, I'M=cracked, HONESTLY=glitch, REALLY=chipped, JUST=cracked, TRYING=chipped
+           effects: BUT=swipe-rl, I'M=style, HONESTLY=wave, REALLY=style, JUST=style, TRYING=wave
      FOCUS [horizon] TO BETTER ME
-     note: Phrases BUT I'M HONESTLY / REALLY JUST TRYING then TO BETTER ME fill with drifting smoke then dawn road art over the light trails clip; the camera dives into BETTER.
+           shapes: TO=clean, BETTER=chipped, ME=cracked
+           effects: TO=style, BETTER=wave, ME=style
+     note: Phrases BUT I'M HONESTLY / REALLY JUST TRYING then TO BETTER ME fill with drifting smoke then dawn road art over the light trails clip. Word shapes vary per word (clean, cracked, glitch, chipped) and word effects mix swipe-rl, style, wave; the camera dives into BETTER.
 26   83.84-87.66   3.82  BRUTAL_STACK/slam-center           brutal/storm-sea               dive-snap         roll-wipe           snow     WRONG @87.50     2.6x / 72%W 42%H
      HERO  [smoke] AND I FEEL LIKE
+           shapes: AND=clean, I=chipped, FEEL=cracked, LIKE=glitch
+           effects: AND=style, I=style, FEEL=swipe-rl, LIKE=wave
      FOCUS [stormclouds] THAT EVERYBODY IN / THIS WORLD TRY TO / DO ME WRONG
-     note: Phrases AND I FEEL LIKE then THAT EVERYBODY IN / THIS WORLD TRY TO / DO ME WRONG fill with drifting smoke then storm clouds art over the electric storm over the sea clip; the camera dives into WRONG.
+           shapes: THAT=cracked, EVERYBODY=snowcap, IN=chipped, THIS=snowcap, WORLD=splinter, TRY=cracked, TO=splinter, DO=chipped, ME=splinter, WRONG=splinter
+           effects: THAT=style, EVERYBODY=wave, IN=style, THIS=wave, WORLD=swipe-lr, TRY=style, TO=swipe-rl, DO=wave, ME=style, WRONG=swipe-lr
+     note: Phrases AND I FEEL LIKE then THAT EVERYBODY IN / THIS WORLD TRY TO / DO ME WRONG fill with drifting smoke then storm clouds art over the electric storm over the sea clip. Word shapes vary per word (clean, chipped, cracked, glitch, snowcap, splinter) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into WRONG.
 27   87.66-90.24   2.58  EDITORIAL_MIX/serif-center         editorial/snow-forest          dive-right        whip-pan-right      rain     SONG @90.04      2.2x / 77%W 70%H
      HERO  [snowpines] AND I feeling / REALLY cold
+           shapes: AND=chipped, I=snowcap, feeling=clean, REALLY=icicle, cold=icicle
+           effects: AND=style, I=swipe-rl, feeling=wave, REALLY=style, cold=wave
      FOCUS [mic] SO I wrote / THIS song
-     note: Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with snow pines then studio microphone art over the snow forest clip; the camera dives into song.
+           shapes: SO=chipped, I=cracked, wrote=glitch, THIS=clean, song=clean
+           effects: SO=style, I=style, wrote=wave, THIS=swipe-lr, song=swipe-rl
+     note: Phrases AND I feeling / REALLY cold then SO I wrote / THIS song fill with snow pines then studio microphone art over the snow forest clip. Word shapes vary per word (chipped, snowcap, clean, icicle, cracked, glitch) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into song.
 28   90.24-94.18   3.94  OUTLINE_FILL/hollow-center         outline/city-dusk              dive-rise         mask-wipe-bars      mist     ALONE @92.50     2.7x / 73%W 24%H
      HERO  [nightcity] I GOT EVERYBODY / WITH ME
+           shapes: I=glitch, GOT=clean, EVERYBODY=cracked, WITH=chipped, ME=clean
+           effects: I=style, GOT=wave, EVERYBODY=style, WITH=wave, ME=swipe-lr
      FOCUS [frost] BUT I FEEL ALONE
-     note: Phrases I GOT EVERYBODY / WITH ME then BUT I FEEL ALONE fill with night city then frost crystals art over the city at dusk clip; the camera dives into ALONE.
+           shapes: BUT=chipped, I=icicle, FEEL=cracked, ALONE=snowcap
+           effects: BUT=style, I=wave, FEEL=swipe-lr, ALONE=swipe-lr
+     note: Phrases I GOT EVERYBODY / WITH ME then BUT I FEEL ALONE fill with night city then frost crystals art over the city at dusk clip. Word shapes vary per word (glitch, clean, cracked, chipped, icicle, snowcap) and word effects mix style, wave, swipe-lr; the camera dives into ALONE.
 29   94.18-96.55   2.37  UI_OVERLAY/glass-center            glass/river                    dive-pull         glitch-slice        rain     GOING @95.32     2.3x / 80%W 31%H
      FOCUS [melt] I KEEP / GOING
-     note: Phrases I KEEP / GOING fill with melting ice art over the forest river clip; the camera dives into GOING.
+           shapes: I=icicle, KEEP=chipped, GOING=dripping
+           effects: I=style, KEEP=wave, GOING=swipe-rl
+     note: Phrases I KEEP / GOING fill with melting ice art over the forest river clip. Word shapes vary per word (icicle, chipped, dripping) and word effects mix style, wave, swipe-rl; the camera dives into GOING.
 30   96.55-100.94  4.39  KINETIC_GRID/kinetic-center        kinetic/light-trails           dive-center       whip-pan-left       embers   CIRCLES @98.88   2.8x / 74%W 19%H
      FOCUS [ripples] ROUND AND ROUND / IN THESE CIRCLES
-     note: Phrases ROUND AND ROUND / IN THESE CIRCLES fill with rain ripples art over the light trails clip; the camera dives into CIRCLES.
+           shapes: ROUND=clean, AND=chipped, ROUND=cracked, IN=dripping, THESE=clean, CIRCLES=dripping
+           effects: ROUND=swipe-lr, AND=style, ROUND=style, IN=wave, THESE=style, CIRCLES=wave
+     note: Phrases ROUND AND ROUND / IN THESE CIRCLES fill with rain ripples art over the light trails clip. Word shapes vary per word (clean, chipped, cracked, dripping) and word effects mix swipe-lr, style, wave; the camera dives into CIRCLES.
 31   100.94-104.74 3.80  BRUTAL_STACK/slam-low              brutal/ice-melt                dive-orbit-left   mask-wipe-diagonal  shards   CHANGE @103.92   2.4x / 81%W 44%H
      HERO  [stardust] AND I WONDER
+           shapes: AND=chipped, I=snowcap, WONDER=cracked
+           effects: AND=style, I=swipe-lr, WONDER=style
      FOCUS [melt] WHEN I'M EVER / GON' CHANGE
-     note: Phrases AND I WONDER then WHEN I'M EVER / GON' CHANGE fill with nebula and stars then melting ice art over the ice melt close clip; the camera dives into CHANGE.
+           shapes: WHEN=icicle, I'M=chipped, EVER=clean, GON'=chipped, CHANGE=dripping
+           effects: WHEN=style, I'M=swipe-rl, EVER=wave, GON'=style, CHANGE=swipe-rl
+     note: Phrases AND I WONDER then WHEN I'M EVER / GON' CHANGE fill with nebula and stars then melting ice art over the ice melt close clip. Word shapes vary per word (chipped, snowcap, cracked, icicle, clean, dripping) and word effects mix style, swipe-lr, swipe-rl, wave; the camera dives into CHANGE.
 32   104.74-108.30 3.56  EDITORIAL_MIX/serif-left           editorial/snow-alps            dive-fall         perspective-flip    snow     SURE @107.76     2.9x / 75%W 47%H
      HERO  [smoke] Sometimes I JUST
+           shapes: Sometimes=clean, I=chipped, JUST=cracked
+           effects: Sometimes=style, I=style, JUST=swipe-rl
      FOCUS [horizon] CAN'T BE sure
-     note: Phrases Sometimes I JUST then CAN'T BE sure fill with drifting smoke then dawn road art over the snow alps clip; the camera dives into sure.
+           shapes: CAN'T=cracked, BE=clean, sure=chipped
+           effects: CAN'T=style, BE=wave, sure=swipe-lr
+     note: Phrases Sometimes I JUST then CAN'T BE sure fill with drifting smoke then dawn road art over the snow alps clip. Word shapes vary per word (clean, chipped, cracked) and word effects mix style, swipe-rl, wave, swipe-lr; the camera dives into sure.
 33   108.30-111.10 2.80  OUTLINE_FILL/hollow-left           outline/road-dawn              dive-arc-left     zoom-through        rain     PURPOSE @109.16  2.5x / 82%W 19%H
      FOCUS [horizon] OF MY / PURPOSE
-     note: Phrases OF MY / PURPOSE fill with dawn road art over the road at dawn clip; the camera dives into PURPOSE.
+           shapes: OF=clean, MY=cracked, PURPOSE=chipped
+           effects: OF=style, MY=wave, PURPOSE=swipe-rl
+     note: Phrases OF MY / PURPOSE fill with dawn road art over the road at dawn clip. Word shapes vary per word (clean, cracked, chipped) and word effects mix style, wave, swipe-rl; the camera dives into PURPOSE.
 34   111.10-114.94 3.84  UI_OVERLAY/glass-left              glass/glass-shatter            dive-low          flash-cut           glints   VEINS @114.12    3.0x / 76%W 34%H
      HERO  [smoke] AND I FEEL LIKE
+           shapes: AND=clean, I=chipped, FEEL=cracked, LIKE=glitch
+           effects: AND=style, I=wave, FEEL=style, LIKE=wave
      FOCUS [ice-veins] I GOT ICE / IN MY VEINS
-     note: Phrases AND I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the glass shatter clip; the camera dives into VEINS.
+           shapes: I=chipped, GOT=clean, ICE=icicle, IN=cracked, MY=chipped, VEINS=cracked
+           effects: I=style, GOT=wave, ICE=swipe-lr, IN=style, MY=swipe-rl, VEINS=swipe-lr
+     note: Phrases AND I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the glass shatter clip. Word shapes vary per word (clean, chipped, cracked, glitch, icicle) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into VEINS.
 35   114.94-117.40 2.46  KINETIC_GRID/kinetic-left          kinetic/fire-flames            dive-orbit-right  shard-wipe          ash      TRYING @116.74   2.6x / 83%W 24%H
      HERO  [frost] I'M COLD / HEARTED
+           shapes: I'M=chipped, COLD=icicle, HEARTED=cracked
+           effects: I'M=swipe-rl, COLD=wave, HEARTED=style
      FOCUS [flames] I'M TRYING
-     note: Phrases I'M COLD / HEARTED then I'M TRYING fill with frost crystals then flames art over the flames on black clip; the camera dives into TRYING.
+           shapes: I'M=cracked, TRYING=flame
+           effects: I'M=style, TRYING=wave
+     note: Phrases I'M COLD / HEARTED then I'M TRYING fill with frost crystals then flames art over the flames on black clip. Word shapes vary per word (chipped, icicle, cracked, flame) and word effects mix swipe-rl, wave, style; the camera dives into TRYING.
 36   117.40-119.42 2.02  BRUTAL_STACK/slam-left             brutal/icebergs                dive-roll-left    roll-wipe           dust     SWEAR @118.12    2.2x / 77%W 47%H
      FOCUS [frost] I SWEAR
-     note: Phrases I SWEAR fill with frost crystals art over the icebergs bay clip; the camera dives into SWEAR.
+           shapes: I=icicle, SWEAR=snowcap
+           effects: I=wave, SWEAR=swipe-lr
+     note: Phrases I SWEAR fill with frost crystals art over the icebergs bay clip. Word shapes vary per word (icicle, snowcap) and word effects mix wave, swipe-lr; the camera dives into SWEAR.
 37   119.42-122.20 2.78  EDITORIAL_MIX/serif-low            editorial/rain-window          dive-arc-right    whip-pan-right      mist     FINE @121.64     2.7x / 70%W 70%H
      HERO  [smoke] IF I told YOU THAT
+           shapes: IF=clean, I=chipped, told=glitch, YOU=cracked, THAT=glitch
+           effects: IF=style, I=swipe-lr, told=style, YOU=swipe-rl, THAT=wave
      FOCUS [shatter] I'M fine
-     note: Phrases IF I told YOU THAT then I'M fine fill with drifting smoke then shattered glass art over the rain window clip; the camera dives into fine.
+           shapes: I'M=chipped, fine=cracked
+           effects: I'M=style, fine=swipe-rl
+     note: Phrases IF I told YOU THAT then I'M fine fill with drifting smoke then shattered glass art over the rain window clip. Word shapes vary per word (clean, chipped, glitch, cracked) and word effects mix style, swipe-lr, swipe-rl, wave; the camera dives into fine.
 38   122.20-124.54 2.34  OUTLINE_FILL/hollow-low            outline/crystal-shards         dive-left         mask-wipe-bars      rain     LYING @123.18    2.3x / 78%W 29%H
      FOCUS [shatter] I WAS / LYING OH
-     note: Phrases I WAS / LYING OH fill with shattered glass art over the crystal shards clip; the camera dives into LYING.
+           shapes: I=cracked, WAS=chipped, LYING=splinter, OH=clean
+           effects: I=style, WAS=style, LYING=swipe-lr, OH=wave
+     note: Phrases I WAS / LYING OH fill with shattered glass art over the crystal shards clip. Word shapes vary per word (cracked, chipped, splinter, clean) and word effects mix style, swipe-lr, wave; the camera dives into LYING.
 39   124.54-128.00 3.46  UI_OVERLAY/glass-low               glass/waterfall                dive-crash        glitch-slice        mist     REALLY @127.26   2.8x / 72%W 32%H
      FOCUS [stardust] AND I WONDER / IF THEY REALLY
-     note: Phrases AND I WONDER / IF THEY REALLY fill with nebula and stars art over the waterfall clip; the camera dives into REALLY.
+           shapes: AND=chipped, I=clean, WONDER=cracked, IF=snowcap, THEY=cracked, REALLY=snowcap
+           effects: AND=style, I=swipe-rl, WONDER=wave, IF=style, THEY=wave, REALLY=swipe-rl
+     note: Phrases AND I WONDER / IF THEY REALLY fill with nebula and stars art over the waterfall clip. Word shapes vary per word (chipped, clean, cracked, snowcap) and word effects mix style, swipe-rl, wave; the camera dives into REALLY.
 40   128.00-131.52 3.52  KINETIC_GRID/kinetic-low           kinetic/city-night             dive-roll-right   whip-pan-left       glints   ME @129.34       2.4x / 75%W 70%H
      FOCUS [velvet] CARE ABOUT / ME
-     note: Phrases CARE ABOUT / ME fill with crimson velvet art over the city night clip; the camera dives into ME.
+           shapes: CARE=clean, ABOUT=chipped, ME=dripping
+           effects: CARE=swipe-lr, ABOUT=style, ME=wave
+     note: Phrases CARE ABOUT / ME fill with crimson velvet art over the city night clip. Word shapes vary per word (clean, chipped, dripping) and word effects mix swipe-lr, style, wave; the camera dives into ME.
 41   131.52-135.41 3.89  BRUTAL_STACK/slam-right            brutal/glacier-wall            dive-snap         mask-wipe-diagonal  dust     VEINS @134.60    2.9x / 73%W 55%H
      HERO  [smoke] COS I FEEL LIKE
+           shapes: COS=clean, I=chipped, FEEL=cracked, LIKE=glitch
+           effects: COS=style, I=style, FEEL=wave, LIKE=swipe-lr
      FOCUS [ice-veins] I GOT ICE / IN MY VEINS
-     note: Phrases COS I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the ice field flyover clip; the camera dives into VEINS.
+           shapes: I=chipped, GOT=clean, ICE=icicle, IN=cracked, MY=chipped, VEINS=cracked
+           effects: I=style, GOT=swipe-lr, ICE=style, IN=swipe-rl, MY=wave, VEINS=swipe-rl
+     note: Phrases COS I FEEL LIKE then I GOT ICE / IN MY VEINS fill with drifting smoke then ice veins art over the ice field flyover clip. Word shapes vary per word (clean, chipped, cracked, glitch, icicle) and word effects mix style, wave, swipe-lr, swipe-rl; the camera dives into VEINS.
 outro 135.41-155.92 20.51 UI_OVERLAY/outro-cinema            outro-montage                  pull-back         zoom-through        -        -                -
      note: Closing montage. Glass shatter, icebergs, starry night and gin over ice play in sequence. ICE IN MY VEINS, filled with ice vein art, dives from a seed to fill the frame, ARTAN sits below, then fade to black. No credits wall, no corner text.
 
@@ -162,6 +296,8 @@ VALIDATION PASS: 41 lyric scenes, 292 words covered once, 67 phrases, durations 
 Focus dives: zoom 2.2x to 3.0x, final word width 70% to 84% of frame.
 Styles: BRUTAL_STACK 9, EDITORIAL_MIX 8, OUTLINE_FILL 8, UI_OVERLAY 8, KINETIC_GRID 8
 Word art themes: smoke 13, frost 7, ice-veins 6, horizon 5, stardust 4, melt 4, ripples 3, shatter 3, velvet 3, nightcity 3, stormclouds 3, flames 2, gold 2, nightroad 2, tangled 2, ocean 1, cash 1, phone 1, snowpines 1, mic 1
+Word finishes: chipped 77, cracked 71, clean 56, glitch 22, icicle 20, dripping 16, snowcap 15, splinter 13, flame 2
+Word effects: style 126, wave 82, swipe-lr 43, swipe-rl 41
 Video plates: 26 distinct 60 fps clips across 108 placements.
 Cameras: dive-orbit-left 3, dive-fall 3, dive-arc-left 3, dive-low 3, dive-orbit-right 3, dive-roll-left 3, dive-arc-right 3, dive-left 3, dive-crash 3, dive-roll-right 3, dive-snap 3, dive-right 2, dive-rise 2, dive-pull 2, dive-center 2
 Transitions in: flash-cut 4, glitch-slice 4, mask-wipe-bars 4, mask-wipe-diagonal 4, perspective-flip 4, roll-wipe 4, shard-wipe 4, whip-pan-left 4, whip-pan-right 4, zoom-through 5

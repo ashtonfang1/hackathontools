@@ -54,10 +54,15 @@ export function metrics(ctx, family, text) {
   if (!m) {
     ctx.save();
     ctx.font = `400 100px ${family}`;
-    ctx.textAlign = 'left';
+    // Centred measure so actualBoundingBoxLeft / Right describe the glyph
+    // extent around its centre. Width, ascent and descent are unchanged.
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
     const mm = ctx.measureText(text);
-    m = { w: mm.width, asc: mm.actualBoundingBoxAscent || 74, desc: mm.actualBoundingBoxDescent || 18 };
+    m = {
+      w: mm.width, asc: mm.actualBoundingBoxAscent || 74, desc: mm.actualBoundingBoxDescent || 18,
+      left: mm.actualBoundingBoxLeft ?? mm.width / 2, right: mm.actualBoundingBoxRight ?? mm.width / 2,
+    };
     ctx.restore();
     mcache.set(key, m);
   }

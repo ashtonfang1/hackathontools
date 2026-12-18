@@ -867,5 +867,106 @@
       "label": "Studio microphone",
       "meaning": "A vintage studio microphone in a single warm spotlight."
     }
+  ],
+  "wordFinishes": [
+    {
+      "finish": "clean",
+      "label": "Clean cut",
+      "meaning": "Clean letterforms with no extra edge treatment.",
+      "ext": {
+        "l": 0.24,
+        "r": 0.24,
+        "t": 0.24,
+        "b": 0.24
+      }
+    },
+    {
+      "finish": "chipped",
+      "label": "Chipped",
+      "meaning": "Angular chips are cut out of the letter edges like worn ice or stone.",
+      "ext": {
+        "l": 0.28,
+        "r": 0.28,
+        "t": 0.28,
+        "b": 0.28
+      }
+    },
+    {
+      "finish": "cracked",
+      "label": "Cracked",
+      "meaning": "Thin jagged cracks cut through the letter bodies.",
+      "ext": {
+        "l": 0.26,
+        "r": 0.26,
+        "t": 0.26,
+        "b": 0.26
+      }
+    },
+    {
+      "finish": "icicle",
+      "label": "Icicle",
+      "meaning": "Tapered icicles hang from the bottom edge of every letter.",
+      "ext": {
+        "l": 0.28,
+        "r": 0.28,
+        "t": 0.26,
+        "b": 0.62
+      }
+    },
+    {
+      "finish": "dripping",
+      "label": "Dripping",
+      "meaning": "Rounded liquid drips hang from the lower edge of the letters.",
+      "ext": {
+        "l": 0.28,
+        "r": 0.28,
+        "t": 0.26,
+        "b": 0.58
+      }
+    },
+    {
+      "finish": "snowcap",
+      "label": "Snow capped",
+      "meaning": "Soft snow caps rest on the top edge of the letters.",
+      "ext": {
+        "l": 0.28,
+        "r": 0.28,
+        "t": 0.5,
+        "b": 0.28
+      }
+    },
+    {
+      "finish": "flame",
+      "label": "Flame edged",
+      "meaning": "Curved flame tongues rise from the top edge of the letters.",
+      "ext": {
+        "l": 0.28,
+        "r": 0.28,
+        "t": 0.54,
+        "b": 0.26
+      }
+    },
+    {
+      "finish": "splinter",
+      "label": "Splintered",
+      "meaning": "Sharp shards and splinters jut out from the edges of the letters.",
+      "ext": {
+        "l": 0.36,
+        "r": 0.36,
+        "t": 0.36,
+        "b": 0.38
+      }
+    },
+    {
+      "finish": "glitch",
+      "label": "Glitch cut",
+      "meaning": "Thin horizontal slices are shifted and cut out like a broken signal.",
+      "ext": {
+        "l": 0.24,
+        "r": 0.24,
+        "t": 0.26,
+        "b": 0.26
+      }
+    }
   ]
 }

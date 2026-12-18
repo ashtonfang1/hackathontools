@@ -9,14 +9,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ffmpegPath from 'ffmpeg-static';
 import { PACKS, PACK_ORDER } from './asset-packs.mjs';
-import { WORD_THEMES } from './word-themes.mjs';
-import { registerStoryFonts } from '../src/story-util.mjs';
+import { WORD_THEMES, WORD_FINISHES } from './word-themes.mjs';
+import { registerStoryFonts, metrics } from '../src/story-util.mjs';
+import { setCanvasFactory, drawTitleArt } from '../src/story-type.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 registerStoryFonts(ROOT);
 const FFMPEG = typeof ffmpegPath === 'string' ? ffmpegPath : ffmpegPath.path;
 const missing = [];
-const manifest = { packs: {}, video: { fps: 60, width: 1920, height: 1080, clipDuration: 8, clips: [] }, wordart: [] };
+const manifest = { packs: {}, video: { fps: 60, width: 1920, height: 1080, clipDuration: 8, clips: [] }, wordart: [], wordFinishes: [] };
 
 for (const id of PACK_ORDER) {
   const pack = PACKS[id];
@@ -38,13 +39,16 @@ for (const [theme, t] of Object.entries(WORD_THEMES)) {
   if (!fs.existsSync(path.join(ROOT, t.file))) { missing.push(t.file); continue; }
   manifest.wordart.push({ theme, file: t.file, label: t.label, meaning: t.meaning });
 }
+for (const [id, f] of Object.entries(WORD_FINISHES)) {
+  manifest.wordFinishes.push({ finish: id, label: f.label, meaning: f.meaning, ext: f.ext || null });
+}
 if (missing.length) {
   console.error('MISSING ASSETS:');
   for (const m of missing) console.error(' -', m);
   process.exit(1);
 }
 fs.writeFileSync(path.join(ROOT, 'assets/manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`manifest: ${PACK_ORDER.length} packs, ${manifest.video.clips.length} 60 fps clips, ${manifest.wordart.length} word art themes`);
+console.log(`manifest: ${PACK_ORDER.length} packs, ${manifest.video.clips.length} 60 fps clips, ${manifest.wordart.length} word art themes, ${manifest.wordFinishes.length} word finishes`);
 
 // Overview sheet: one row per typography pack, three frames per clip.
 // Column count comes from the largest pack so no clip is cut off.
@@ -103,8 +107,8 @@ const wx = wsheet.getContext('2d');
 wx.fillStyle = '#06101c';
 wx.fillRect(0, 0, wsheet.width, wsheet.height);
 wx.fillStyle = '#eaf9ff';
-wx.font = '400 30px PoppinsBold';
-wx.fillText('Custom word art library  /  each lyric phrase fills its letters with one of these images', 16, 42);
+  wx.font = '400 29px PoppinsBold';
+  wx.fillText('Custom word art library  /  each lyric phrase fills its letters with one of these 20 images', 16, 42);
 for (let i = 0; i < themes.length; i += 1) {
   const [id, t] = themes[i];
   const img = await loadImage(path.join(ROOT, t.file));
@@ -118,3 +122,65 @@ for (let i = 0; i < themes.length; i += 1) {
 const wsheetPath = path.join(ROOT, 'media/wordart-sheet.jpg');
 fs.writeFileSync(wsheetPath, wsheet.toBuffer('image/jpeg', 84));
 console.log(`sheet: ${path.relative(ROOT, wsheetPath)} (${wsheet.width}x${wsheet.height})`);
+
+// Word finishes sheet: each letter shape finish rendered with the real lyric
+// art engine so the icicle word, chipped word, cracked word and friends can be
+// compared at a glance.
+setCanvasFactory(createCanvas);
+const themeImages = new Map();
+for (const [id, t] of Object.entries(WORD_THEMES)) {
+  themeImages.set(id, await loadImage(path.join(ROOT, t.file)));
+}
+const finishSamples = [
+  { finish: 'icicle', text: 'ICE', theme: 'ice-veins' },
+  { finish: 'chipped', text: 'GOT', theme: 'ice-veins' },
+  { finish: 'cracked', text: 'VEINS', theme: 'ice-veins' },
+  { finish: 'dripping', text: 'CIRCLES', theme: 'ripples' },
+  { finish: 'snowcap', text: 'COLD', theme: 'snowpines' },
+  { finish: 'flame', text: 'TRYING', theme: 'flames' },
+  { finish: 'splinter', text: 'LYING', theme: 'shatter' },
+  { finish: 'glitch', text: 'TELEPHONE', theme: 'phone' },
+  { finish: 'clean', text: 'FINE', theme: 'frost' },
+];
+const finCols = 3; const finRows = Math.ceil(finishSamples.length / finCols);
+const finCellW = 600; const finCellH = 300; const finHead = 82; const finGap = 12;
+const fsheet = createCanvas(finCols * (finCellW + finGap) + finGap, finHead + finRows * (finCellH + finGap) + finGap);
+const fx = fsheet.getContext('2d');
+fx.fillStyle = '#06101c';
+fx.fillRect(0, 0, fsheet.width, fsheet.height);
+fx.fillStyle = '#eaf9ff';
+fx.font = '400 30px PoppinsBold';
+fx.fillText('Word shape finishes  /  each word gets its own letter silhouette', 18, 42);
+fx.fillStyle = '#9fe8ff';
+fx.font = '400 17px PoppinsMedium';
+fx.fillText('Rendered with the real lyric word art engine. Icons here show one example word per finish.', 18, 68);
+const fenv = { assets: { themes: themeImages }, artCache: new Map(), t: 0 };
+for (let i = 0; i < finishSamples.length; i += 1) {
+  const s = finishSamples[i];
+  const col = i % finCols; const row = Math.floor(i / finCols);
+  const x = finGap + col * (finCellW + finGap); const y = finHead + row * (finCellH + finGap);
+  const g = fx.createLinearGradient(x, y, x, y + finCellH);
+  g.addColorStop(0, '#0b1b2c');
+  g.addColorStop(1, '#050c16');
+  fx.fillStyle = g;
+  fx.fillRect(x, y, finCellW, finCellH);
+  fx.strokeStyle = 'rgba(159,232,255,0.22)';
+  fx.lineWidth = 2;
+  fx.strokeRect(x + 1, y + 1, finCellW - 2, finCellH - 2);
+  const mm = metrics(fx, 'Anton', s.text);
+  const size = Math.min(104, (finCellW - 80) / (mm.w / 100));
+  fenv.t = 0.9 + i * 0.55;
+  drawTitleArt(fx, fenv, {
+    text: s.text, font: 'Anton', size, x: x + finCellW / 2, y: y + 148, theme: s.theme,
+    finish: s.finish, artScale: 1.7, pulse: 0.2, strong: 0,
+  });
+  fx.fillStyle = '#eaf9ff';
+  fx.font = '400 22px PoppinsBold';
+  fx.fillText(`${s.finish}  /  ${WORD_FINISHES[s.finish].label}`, x + 16, y + finCellH - 42);
+  fx.fillStyle = '#a9c8dc';
+  fx.font = '400 14px PoppinsRegular';
+  fx.fillText(WORD_FINISHES[s.finish].meaning, x + 16, y + finCellH - 18);
+}
+const fsheetPath = path.join(ROOT, 'media/word-finishes-sheet.jpg');
+fs.writeFileSync(fsheetPath, fsheet.toBuffer('image/jpeg', 86));
+console.log(`sheet: ${path.relative(ROOT, fsheetPath)} (${fsheet.width}x${fsheet.height})`);

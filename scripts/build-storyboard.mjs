@@ -7,6 +7,7 @@ import {
   PACKS, PACK_ORDER, STYLE_CYCLE, STYLE_PACK, STYLE_VARIANTS, TYPOGRAPHY_META, CAMERA_META,
   TRANSITION_META, MOTION_META, ASSET_ROLES, CAMERAS, TRANSITIONS, PACK_MOTIONS, LYRIC_PLAN,
   STOPWORDS, INTRO_TRANSITION_OUT, OUTRO_TRANSITION_IN, WORD_THEMES,
+  WORD_FINISHES, THEME_FINISHES, FINISH_OVERRIDES, WORD_EFFECTS,
 } from './storyboard-plan.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,6 +60,34 @@ const DIVE_POSE = {
 const normTok = (t) => t.toLowerCase().replace(/[^a-z]/g, '');
 const cleanDisplay = (t) => t.replace(/^\(+/, '').replace(/\)+$/, '').replace(/[,.;:!?]+$/, '');
 const isAdlib = (t) => /^\(/.test(t);
+const seedOf = (s) => {
+  let h = 0;
+  for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) % 9973;
+  return (h % 1000) / 1000;
+};
+
+// Picks a letter shape finish for one word. Overrides give key lyric words
+// their signature shape (ICE = icicle, VEINS = cracked, TRYING = flame).
+// Other words rotate through the theme pool and avoid repeats in the phrase.
+// Long words keep their letter legs readable: slice and splinter cuts are
+// held to short and medium words only.
+const finishAllowed = (f, word) => !((f === 'glitch' || f === 'splinter') && word.norm.length > 9);
+
+function pickFinish(theme, word, index, used, prev) {
+  const pool = (THEME_FINISHES[theme] || ['clean']).filter((f) => finishAllowed(f, word));
+  const ov = FINISH_OVERRIDES[word.norm];
+  if (ov && WORD_FINISHES[ov] && pool.includes(ov) && !used.has(ov)) return ov;
+  const start = Math.floor(seedOf(word.norm) * 997) + index * 3;
+  for (let k = 0; k < pool.length; k += 1) {
+    const f = pool[(start + k) % pool.length];
+    if (!used.has(f) && f !== prev) return f;
+  }
+  for (let k = 0; k < pool.length; k += 1) {
+    const f = pool[(start + k) % pool.length];
+    if (f !== prev) return f;
+  }
+  return pool[start % pool.length];
+}
 
 const beatCues = (start, end, keyHits) => {
   const beats = [];
@@ -109,9 +138,9 @@ function wordStyle(style, word, isFocus) {
   return { font: STYLE_FONTS[style].hero, display: cleanDisplay(word.text).toUpperCase() };
 }
 
-function charLayout(text, family, size) {
+function charLayout(text, family, size, tracking = 0.004) {
   const chars = [...text];
-  const tr = 0.004 * size;
+  const tr = tracking * size;
   const widths = chars.map((ch) => (metrics(mctx, family, ch).w * size) / 100);
   const total = widths.reduce((a, b) => a + b, 0) + tr * Math.max(0, chars.length - 1);
   let x = -total / 2;
@@ -124,16 +153,16 @@ function charLayout(text, family, size) {
 }
 
 function makeWordObj(w, font, display, size, x, baseline, width, asc, desc, isFocus, style, start) {
-  let chars = null;
-  if (style === 'KINETIC_GRID') {
-    const cl = charLayout(display, font, size);
-    chars = cl.chars;
-    width = cl.total;
-  }
+  // Every word carries per-letter layout so the renderer can animate letters
+  // individually for the wave effect and the kinetic snap-in.
+  const cl = charLayout(display, font, size, style === 'KINETIC_GRID' ? 0.004 : 0);
+  const chars = cl.chars;
+  width = cl.total;
   return {
     id: w.id, text: w.text, display, norm: w.norm, hit: w.hit, local: r2(w.hit - start),
     adlib: isAdlib(w.text), role: isFocus ? 'focus' : 'word', font, size: r2(size),
     x: r2(x), baseline: r2(baseline), width: r2(width), asc: r2(asc), desc: r2(desc), chars,
+    finish: 'clean', fx: 'style',
   };
 }
 
@@ -256,7 +285,7 @@ function layoutFocusPhrase(style, rowsWords, focusWord, n, pi, start, targetFrac
   }
   // If the phrase block reaches past the frame around the focus word, scale the
   // whole stage down and let the camera dive a little further to reach finalSize.
-  const fitFor = (b) => Math.min(1, (W / 2 - 40) / Math.max(Math.abs(b.left), Math.abs(b.right), 1), (H / 2 - 40) / Math.max(Math.abs(b.top), Math.abs(b.bottom), 1));
+  const fitFor = (b) => Math.min(1, (W / 2 - 40 - 0.34 * stageSize) / Math.max(Math.abs(b.left), Math.abs(b.right), 1), (H / 2 - 40 - 0.34 * stageSize) / Math.max(Math.abs(b.top), Math.abs(b.bottom), 1));
   let block = { left: r2(minX), right: r2(maxX), top: r2(minY), bottom: r2(maxY), width: r2(maxX - minX), height: r2(maxY - minY) };
   let fit = fitFor(block);
   if (fit < 0.999) {
@@ -324,6 +353,8 @@ const transCounts = {};
 const motionCounts = {};
 const assetCounts = {};
 const themeCounts = {};
+const finishCounts = {};
+const fxCounts = {};
 let lastEnd = LYRIC_START;
 
 for (const [n, start, end, clipFile, focusHint, planPhrases] of LYRIC_PLAN) {
@@ -418,6 +449,90 @@ for (const [n, start, end, clipFile, focusHint, planPhrases] of LYRIC_PLAN) {
     phrases.push(phrase);
     themeCounts[pp.theme] = (themeCounts[pp.theme] || 0) + 1;
   }
+
+  // Per-word shape finishes: every word gets its own letter silhouette.
+  // Signature overrides are placed first so an earlier word cannot take the
+  // finish reserved for ICE, VEINS, TRYING, SWEAR, MONEY and friends.
+  for (const ph of phrases) {
+    const pool = THEME_FINISHES[ph.theme] || ['clean'];
+    const usedF = new Set();
+    for (const w of ph.words) w.finish = null;
+    // The focus word claims its signature finish first (CIRCLES drips, VEINS
+    // cracks, TRYING burns), then every other override word claims its own.
+    const ordered = [...ph.words].sort((a, b) => (b.role === 'focus' ? 1 : 0) - (a.role === 'focus' ? 1 : 0));
+    for (const w of ordered) {
+      const ov = FINISH_OVERRIDES[w.norm];
+      if (ov && WORD_FINISHES[ov] && pool.includes(ov) && finishAllowed(ov, w) && !usedF.has(ov)) {
+        w.finish = ov;
+        usedF.add(ov);
+      }
+    }
+    // The focus word then takes the boldest remaining finish in its theme pool
+    // so the word the camera dives into always carries the strongest shape.
+    const focusW = ph.words.find((w) => w.role === 'focus');
+    if (focusW && !focusW.finish) {
+      for (const f of pool) {
+        if (!usedF.has(f) && finishAllowed(f, focusW)) { focusW.finish = f; usedF.add(f); break; }
+      }
+    }
+    let prevF = null;
+    for (let wi = 0; wi < ph.words.length; wi += 1) {
+      const w = ph.words[wi];
+      if (w.finish) { prevF = w.finish; continue; }
+      const fin = pickFinish(ph.theme, w, wi, usedF, prevF);
+      w.finish = fin;
+      usedF.add(fin);
+      prevF = fin;
+    }
+  }
+
+  // Per-word motion effects: the focus word swipes or waves, hero words mix
+  // the typography entrance with swipes and letter waves. Every scene gets at
+  // least one wave word and at least one swipe word.
+  {
+    const focusW = phrases.flatMap((p) => p.words).find((w) => w.role === 'focus');
+    const focusFx = (n % 5 === 0) ? 'wave' : (n % 2 === 0 ? 'swipe-lr' : 'swipe-rl');
+    for (let pi = 0; pi < phrases.length; pi += 1) {
+      const ph = phrases[pi];
+      for (let wi = 0; wi < ph.words.length; wi += 1) {
+        const w = ph.words[wi];
+        if (w.role === 'focus') { w.fx = focusFx; continue; }
+        if (style === 'KINETIC_GRID') {
+          w.fx = (wi > 0 && (wi + pi + n) % 3 === 0) ? 'wave' : 'style';
+        } else {
+          const cycle = ['style', 'wave', 'swipe-lr', 'style', 'swipe-rl', 'wave'];
+          w.fx = wi === 0 ? 'style' : cycle[(wi + pi * 2 + n) % cycle.length];
+        }
+      }
+    }
+    const allW = phrases.flatMap((p) => p.words);
+    const heroW = allW.filter((w) => w.role !== 'focus');
+    if (!allW.some((w) => w.fx === 'wave')) {
+      const target = heroW.length ? heroW[heroW.length - 1] : focusW;
+      target.fx = 'wave';
+    }
+    if (!allW.some((w) => w.fx === 'swipe-lr' || w.fx === 'swipe-rl')) {
+      const target = heroW.find((w) => w.fx === 'style') || heroW[0] || focusW;
+      target.fx = (n % 2 === 0) ? 'swipe-lr' : 'swipe-rl';
+    }
+  }
+
+  // Recompute phrase blocks with the finish extents (icicles, flames, shards)
+  // included, so the scene sheet picker knows the true footprint.
+  for (const ph of phrases) {
+    let minX = Infinity; let maxX = -Infinity; let minY = Infinity; let maxY = -Infinity;
+    for (const w of ph.words) {
+      const ext = WORD_FINISHES[w.finish].ext;
+      minX = Math.min(minX, w.x - w.width / 2 - ext.l * w.size);
+      maxX = Math.max(maxX, w.x + w.width / 2 + ext.r * w.size);
+      minY = Math.min(minY, w.baseline - w.asc - ext.t * w.size);
+      maxY = Math.max(maxY, w.baseline + w.desc + ext.b * w.size);
+    }
+    ph.block = { left: r2(minX), right: r2(maxX), top: r2(minY), bottom: r2(maxY), width: r2(maxX - minX), height: r2(maxY - minY) };
+    if (Math.max(Math.abs(ph.block.left), Math.abs(ph.block.right)) > W / 2 - 20) fail(`scene ${n} phrase ${ph.id} block too wide after finishes (${ph.block.width}px)`);
+    if (Math.max(Math.abs(ph.block.top), Math.abs(ph.block.bottom)) > H / 2 - 20) fail(`scene ${n} phrase ${ph.id} block too tall after finishes (${ph.block.height}px)`);
+  }
+
   const focusPhrase = phrases[phrases.length - 1];
   const focusPhraseWords = focusPhrase.words;
   const focusObj = focusPhraseWords.find((w) => w.id === focusWord.id);
@@ -468,7 +583,9 @@ for (const [n, start, end, clipFile, focusHint, planPhrases] of LYRIC_PLAN) {
   });
   const keyHits = [{ word: focusWord.norm, local: r2(focusWord.hit - start), strength: 1 }];
   const phraseText = phrases.map((p) => p.rows.map((r) => r.words.map((w) => w.display).join(' ')).join(' / ')).join(' then ');
-  const note = `Phrases ${phraseText} fill with ${phrases.map((p) => p.themeLabel.toLowerCase()).join(' then ')} art over the ${asset ? asset.label.toLowerCase() : 'clip'} clip; the camera dives into ${focusObj.display}.`;
+  const finishList = [...new Set(phrases.flatMap((p) => p.words.map((w) => w.finish)))].join(', ');
+  const fxList = [...new Set(phrases.flatMap((p) => p.words.map((w) => w.fx)))].join(', ');
+  const note = `Phrases ${phraseText} fill with ${phrases.map((p) => p.themeLabel.toLowerCase()).join(' then ')} art over the ${asset ? asset.label.toLowerCase() : 'clip'} clip. Word shapes vary per word (${finishList}) and word effects mix ${fxList}; the camera dives into ${focusObj.display}.`;
 
   const scene = {
     id: `s${String(n).padStart(2, '0')}`, index: n, kind: 'lyric', section: words[0].section, start, end, duration: dur,
@@ -476,7 +593,8 @@ for (const [n, start, end, clipFile, focusHint, planPhrases] of LYRIC_PLAN) {
     lines: [{ number: words[0].line, section: words[0].section, text: words.map((w) => w.text).join(' '), words: sceneWords }],
     words: sceneWords, phrases, focusWord: {
       id: focusObj.id, text: focusObj.text, display: focusObj.display, norm: focusObj.norm, hit: focusObj.hit,
-      local: focusObj.local, font: focusObj.font, stageSize: camera.stageSize, finalSize: camera.finalSize,
+      local: focusObj.local, font: focusObj.font, finish: focusObj.finish, fx: focusObj.fx,
+      stageSize: camera.stageSize, finalSize: camera.finalSize,
       zoom: camera.zoom, widthFrac: camera.widthFrac, heightFrac: camera.heightFrac,
     }, wordCount: words.length,
     typography: {
@@ -503,6 +621,12 @@ for (const [n, start, end, clipFile, focusHint, planPhrases] of LYRIC_PLAN) {
   transCounts[transitionIn] = (transCounts[transitionIn] || 0) + 1;
   motionCounts[motion] = (motionCounts[motion] || 0) + 1;
   for (const a of assets) assetCounts[a.file] = (assetCounts[a.file] || 0) + 1;
+  for (const ph of phrases) {
+    for (const w of ph.words) {
+      finishCounts[w.finish] = (finishCounts[w.finish] || 0) + 1;
+      fxCounts[w.fx] = (fxCounts[w.fx] || 0) + 1;
+    }
+  }
 }
 if (Math.abs(lastEnd - LYRIC_END) > 0.011) fail(`lyric scenes end at ${lastEnd}, expected ${LYRIC_END}`);
 if (used.size !== allWords.length) fail(`word coverage ${used.size}/${allWords.length}`);
@@ -579,13 +703,23 @@ for (let i = 0; i < scenes.length; i += 1) {
     for (const ph of s.phrases) {
       if (ph.words.length < 2 && s.phrases.length === 1) fail(`${s.id} single phrase has only one word`);
       if (ph.words.length > 10) fail(`${s.id} phrase ${ph.id} has too many words`);
+      for (const w of ph.words) {
+        if (!WORD_FINISHES[w.finish]) fail(`${s.id} word ${w.display} has unknown finish ${w.finish}`);
+        if (!WORD_EFFECTS[w.fx]) fail(`${s.id} word ${w.display} has unknown effect ${w.fx}`);
+      }
     }
+    if (!s.phrases.some((p) => p.words.some((w) => w.fx === 'wave'))) fail(`${s.id} has no wave word`);
+    if (!s.phrases.some((p) => p.words.some((w) => w.fx === 'swipe-lr' || w.fx === 'swipe-rl'))) fail(`${s.id} has no swipe word`);
     const noteUpper = s.note.toUpperCase();
     const focusLetters = s.focusWord.display.toUpperCase().replace(/[^A-Z']/g, '');
     if (!new RegExp(`(^|[^A-Z])${focusLetters.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^A-Z]|$)`).test(noteUpper)) fail(`scene ${s.index} note does not mention its focus word ${s.focusWord.display}`);
   }
 }
 for (const st of STYLE_CYCLE) if (!styleCounts[st]) fail(`style missing: ${st}`);
+for (const f of Object.keys(WORD_FINISHES)) if (!finishCounts[f]) fail(`word finish missing: ${f}`);
+if (!fxCounts.wave) fail('word effect missing: wave');
+if (!fxCounts['swipe-lr']) fail('word effect missing: swipe-lr');
+if (!fxCounts['swipe-rl']) fail('word effect missing: swipe-rl');
 const missingWords = allWords.filter((w) => !used.has(w.id)).map((w) => w.id);
 if (missingWords.length) fail(`uncovered words: ${missingWords.slice(0, 8).join(', ')}`);
 
@@ -599,7 +733,7 @@ const lyricScenes = scenes.filter((s) => s.kind === 'lyric');
 const storyboard = {
   project: 'ARTAN - Ice in My Veins',
   title: 'Ice in My Veins lyric video storyboard',
-  version: 'storyboard-v4',
+  version: 'storyboard-v5',
   generatedBy: 'scripts/build-storyboard.mjs',
   source: 'src/lyrics.json',
   assetLibrary: 'assets/manifest.json',
@@ -618,8 +752,10 @@ const storyboard = {
     separateAssetsPerFont: 'Each typography system owns a dedicated clip pack. Every lyric scene uses only clips from its own pack, and each clip is chosen to match the lyric.',
     calmBackgrounds: 'Every background is a real 60 fps stock video clip, graded dark, desaturated and soft. No neon, no bokeh circles, no fireworks and no vortex rings.',
     multiWordPhrases: 'Every scene shows multi word phrases. Words land one by one on their lyric hits and stay on screen together. No single word scenes, no corner labels, no HUD.',
-    customWordImages: 'Every phrase fills its letter shapes with a custom image chosen to match the lyric (ice veins, frost, flames, cash engraving, telephone, velvet, storm, stars and more). The image drifts and zooms inside the letters while the phrase is on screen.',
-    wordAnimation: 'Words slam, rise, snap from outline to image fill, pop with a glass sheen or snap in letter by letter. Each word keeps drifting, breathing and pulsing with the beat while it is on screen.',
+    customWordImages: 'Every phrase fills its letter shapes with a custom image chosen to match the lyric (ice veins, frost, flames, cash engraving, telephone, velvet, storm, stars and more). The image drifts, zooms and sweeps a sheen inside the letters while the phrase is on screen.',
+    perWordFinishes: 'Every word gets its own letter shape finish chosen for its theme and varied across the phrase: icicle, chipped, cracked, dripping, snow capped, flame edged, splintered, glitch cut or clean. ICE is an icicle word, VEINS is cracked, TRYING burns with flame tongues, SWEAR drips gold and MONEY is chipped.',
+    wordEffects: 'Beyond the camera dive, words swipe in from the left or right with ghost trails, a speed streak and a left to right fill wipe, or pulse in a letter scale wave (small, small, big, big, small, small). Other words use their typography entrance. Every scene has at least one wave word and one swipe word.',
+    wordAnimation: 'Words slam, rise, snap from outline to image fill, pop with a glass sheen, swipe across the frame or wave letter by letter. Each word keeps drifting, breathing and pulsing with the beat while it is on screen.',
     focusZoom: 'Every lyric scene ends with a camera dive into the focus word inside its phrase. The focus word grows 2.2x to 3.0x and fills 70% to 84% of the frame width.',
     beatReactive: 'Renderer adds a small scale punch and a faint cool split on strong hits and bar downbeats.',
     lyricScenesCount: lyricScenes.length,
@@ -627,9 +763,11 @@ const storyboard = {
     totalWords: allWords.length,
     totalPhrases: lyricScenes.reduce((a, s) => a + s.phrases.length, 0),
   },
-  distribution: { typography: styleCounts, background: bgCounts, camera: camCounts, transitionIn: transCounts, motion: motionCounts, assets: assetCounts, wordThemes: themeCounts },
+  distribution: { typography: styleCounts, background: bgCounts, camera: camCounts, transitionIn: transCounts, motion: motionCounts, assets: assetCounts, wordThemes: themeCounts, wordFinishes: finishCounts, wordEffects: fxCounts },
   typographyStyles: TYPOGRAPHY_META,
   wordThemes: Object.fromEntries(Object.entries(WORD_THEMES).map(([id, t]) => [id, { label: t.label, file: t.file, meaning: t.meaning }])),
+  wordFinishes: Object.fromEntries(Object.entries(WORD_FINISHES).map(([id, f]) => [id, { label: f.label, meaning: f.meaning, ext: f.ext || null }])),
+  wordEffects: WORD_EFFECTS,
   assetPacks: Object.fromEntries(PACK_ORDER.map((id) => [id, { label: PACKS[id].label, style: PACKS[id].style, rule: PACKS[id].rule, plates: PACKS[id].plates.map((p) => `assets/video/${id}/${p.file}`) }])),
   videoPlates: PACK_ORDER.flatMap((id) => PACKS[id].plates.map((p) => ({ clipId: p.clipId, pack: id, file: `assets/video/${id}/${p.file}`, label: p.label, meaning: p.meaning, source: 'Mixkit', sourceId: p.sourceId, license: p.license, duration: 8, fps: 60, width: 1920, height: 1080 }))),
   cameraMoves: CAMERA_META,
@@ -643,9 +781,9 @@ fs.writeFileSync(path.join(ROOT, 'storyboard.json'), `${JSON.stringify(storyboar
 
 const pad = (v, n) => String(v).padEnd(n);
 const lines = [];
-lines.push(`${storyboard.project} | STORYBOARD v4 | ${lyricScenes.length} lyric scenes + intro + outro | ${allWords.length} words | ${storyboard.rules.totalPhrases} phrases`);
+lines.push(`${storyboard.project} | STORYBOARD v5 | ${lyricScenes.length} lyric scenes + intro + outro | ${allWords.length} words | ${storyboard.rules.totalPhrases} phrases`);
 lines.push(`Timeline ${LYRIC_START.toFixed(2)}s to ${LYRIC_END.toFixed(2)}s | ${BPM} BPM | 60 fps | 1920x1080`);
-lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. No corner labels, no HUD, no icons.');
+lines.push('Text rule: multi word phrases build word by word. Every phrase is filled with a custom lyric matched image. Every word has its own shape finish and motion effect. No corner labels, no HUD, no icons.');
 lines.push('');
 lines.push(`${pad('#', 4)} ${pad('TIME', 13)} ${pad('DUR', 5)} ${pad('TYPE / VARIANT', 34)} ${pad('PACK / PLATE', 30)} ${pad('CAMERA', 17)} ${pad('TRANSITION IN', 19)} ${pad('MOTION', 8)} ${pad('FOCUS WORD', 16)} ZOOM / COVER`);
 lines.push('-'.repeat(196));
@@ -658,6 +796,8 @@ for (const s of scenes) {
     lines.push(`${pad(s.index, 4)} ${pad(`${s.start.toFixed(2)}-${s.end.toFixed(2)}`, 13)} ${pad(s.duration.toFixed(2), 5)} ${pad(typo, 34)} ${pad(bg, 30)} ${pad(s.camera.move, 17)} ${pad(s.transitionIn, 19)} ${pad(s.motion.kind, 8)} ${pad(fw, 16)} ${zoom}`);
     for (const ph of s.phrases) {
       lines.push(`     ${ph.kind === 'focus' ? 'FOCUS' : 'HERO '} [${ph.theme}] ${ph.rows.map((r) => r.words.map((w) => w.display).join(' ')).join(' / ')}`);
+      lines.push(`           shapes: ${ph.words.map((w) => `${w.display}=${w.finish}`).join(', ')}`);
+      lines.push(`           effects: ${ph.words.map((w) => `${w.display}=${w.fx}`).join(', ')}`);
     }
     lines.push(`     note: ${s.note}`);
   } else {
@@ -670,6 +810,8 @@ lines.push(`VALIDATION PASS: ${lyricScenes.length} lyric scenes, ${allWords.leng
 lines.push(`Focus dives: zoom ${Math.min(...lyricScenes.map((s) => s.camera.zoom)).toFixed(1)}x to ${Math.max(...lyricScenes.map((s) => s.camera.zoom)).toFixed(1)}x, final word width ${(Math.min(...lyricScenes.map((s) => s.camera.widthFrac)) * 100).toFixed(0)}% to ${(Math.max(...lyricScenes.map((s) => s.camera.widthFrac)) * 100).toFixed(0)}% of frame.`);
 lines.push(`Styles: ${Object.entries(styleCounts).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 lines.push(`Word art themes: ${Object.entries(themeCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+lines.push(`Word finishes: ${Object.entries(finishCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+lines.push(`Word effects: ${Object.entries(fxCounts).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 lines.push(`Video plates: ${Object.keys(assetCounts).filter((k) => k.endsWith('.mp4')).length} distinct 60 fps clips across ${Object.values(assetCounts).reduce((a, b) => a + b, 0)} placements.`);
 lines.push(`Cameras: ${Object.entries(camCounts).map(([k, v]) => `${k} ${v}`).join(', ')}`);
 lines.push(`Transitions in: ${Object.entries(transCounts).sort().map(([k, v]) => `${k} ${v}`).join(', ')}`);

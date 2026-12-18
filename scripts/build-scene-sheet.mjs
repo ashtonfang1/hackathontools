@@ -8,6 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ffmpegPath from 'ffmpeg-static';
 import { registerStoryFonts, W as FW, H as FH } from '../src/story-util.mjs';
+import { settleTime } from '../src/story-type.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 registerStoryFonts(ROOT);
@@ -43,15 +44,22 @@ const picks = [];
 for (const s of lyric) {
   const focus = s.phrases.find((p) => p.kind === 'focus') || s.phrases[s.phrases.length - 1];
   const zoomEnd = s.camera.zoomStart + s.camera.zoomDur;
+  const fw = focus.words.find((w) => w.role === 'focus');
   const lo0 = Math.max(s.camera.zoomStart + 0.05, focus.startHit + 0.25, s.start + 0.08);
   const tFull = focus.endHit + (ENTER[s.typography.style] || 0.26) + 0.05;
   const hi0 = Math.min(tFull, zoomEnd - 0.06, s.end - 0.05);
+  // Time when the focus word itself has fully landed, from the same helper the
+  // renderer uses for wave, style and compressed swipe timings.
+  const settle = fw ? settleTime(fw, s.typography.style, s.end) : (ENTER[s.typography.style] || 0.26);
+  const tShown = Math.min(Math.max(fw ? fw.hit + settle + 0.02 : focus.endHit + settle, lo0), s.end - 0.03);
   const fits = (tt) => {
     const pe = easeP(s.camera.curve, (tt - s.camera.zoomStart) / s.camera.zoomDur);
     const camS = (1 + (s.camera.zoom - 1) * pe) * (1 + 0.07 * (1 - pe));
     const b = focus.block || { left: -400, right: 400, top: -200, bottom: 200 };
-    return Math.max(Math.abs(b.left), Math.abs(b.right)) * camS <= FW / 2 - 70
-      && Math.max(Math.abs(b.top), Math.abs(b.bottom)) * camS <= FH / 2 - 60;
+    // Wave focus words scale letters up to 1.28x, so leave room for the peak.
+    const wv = fw && fw.fx === 'wave' ? 1.14 : 1;
+    return Math.max(Math.abs(b.left), Math.abs(b.right)) * camS * wv <= FW / 2 - 70
+      && Math.max(Math.abs(b.top), Math.abs(b.bottom)) * camS * wv <= FH / 2 - 60;
   };
   let t = hi0;
   if (!fits(hi0)) {
@@ -62,6 +70,9 @@ for (const s of lyric) {
     }
     t = lo;
   }
+  // Never take the sheet frame before the focus word has landed, even if the
+  // rest of the phrase spills past the zoomed frame at that moment.
+  if (t < tShown) t = tShown;
   picks.push({ s, t, focus });
 }
 
@@ -77,7 +88,7 @@ sx.font = '400 34px PoppinsBold';
 sx.fillText('ARTAN - Ice in My Veins  /  41 lyric scenes  /  60 fps', pad + 4, 44);
 sx.fillStyle = '#9fe8ff';
 sx.font = '400 18px PoppinsMedium';
-sx.fillText('One focus phrase frame per scene from the rendered master. Multi word phrases, custom image filled letters, calm lyric matched clips.', pad + 4, 68);
+sx.fillText('One focus phrase frame per scene from the rendered master. Multi word phrases, per-word shape finishes, swipe and letter wave effects, calm lyric matched clips.', pad + 4, 68);
 
 try {
   for (let i = 0; i < picks.length; i += 1) {
