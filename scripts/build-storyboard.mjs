@@ -666,7 +666,15 @@ for (const s of [intro, outro]) {
   for (let i = 0; i < s.background.phases.length; i += 1) {
     const ph = s.background.phases[i];
     if (!fs.existsSync(path.join(ROOT, ph.file))) fail(`missing phase clip ${ph.file}`);
-    if (!ph.loop) {
+    if (ph.loop) {
+      const cycle = Number(ph.loopCycle);
+      const fade = Number(ph.loopFade);
+      if (!(cycle > 0 && fade >= 0 && cycle > fade)) fail(`${s.id} phase ${ph.id} has invalid loopCycle ${ph.loopCycle} / loopFade ${ph.loopFade}`);
+      if ((ph.offsetFrames || 0) < 0) fail(`${s.id} phase ${ph.id} has a negative offsetFrames`);
+      if (cycle + fade > 8.0 + 1e-6) fail(`${s.id} phase ${ph.id} loopCycle + loopFade is ${(cycle + fade).toFixed(2)}s, clip is 8.0s`);
+      const maxFrames = (ph.offsetFrames || 0) + Math.ceil((cycle + fade) * 60);
+      if (maxFrames > 480) fail(`${s.id} phase ${ph.id} loop needs ${maxFrames} frames, clip has 480`);
+    } else {
       const span = Math.min(ph.outB, s.duration) - ph.inA;
       const maxFrames = (ph.offsetFrames || 0) + Math.ceil(span * 60);
       if (maxFrames > 480) fail(`${s.id} phase ${ph.id} needs ${maxFrames} frames, clip has 480`);

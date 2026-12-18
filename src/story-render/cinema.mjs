@@ -4,9 +4,9 @@ import { drawTitleArt } from '../story-type.mjs';
 
 // Draws one moving clip phase with its own camera and calm atmosphere.
 export function drawCinemaPlate(ctx, env, tmp, opts) {
-  const { clipId, fx = 0.5, fy = 0.5, motion = 'snow', cam = { x: 0, y: 0, scale: 1.08, rot: 0 }, alpha = 1, grade, frameKey, blend } = opts;
+  const { clipId, fx = 0.5, fy = 0.5, motion = 'snow', cam = { x: 0, y: 0, scale: 1.08, rot: 0 }, alpha = 1, grade, blend } = opts;
   if (alpha <= 0.002) return;
-  const frame = env.frames?.[frameKey || `${env.scene.id}:${clipId}`];
+  const frame = env.frames?.[`${env.scene.id}:${clipId}`];
   const phaseEnv = {
     ...env,
     scene: {

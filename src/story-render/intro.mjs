@@ -1,5 +1,6 @@
 import { W, H, CX, clamp, lerp, easeOutCubic, easeInOutCubic, rgba, drawTracked } from '../story-util.mjs';
 import { drawCinemaPlate, drawCinemaFront, drawCinemaVignette } from './cinema.mjs';
+import { loopState } from '../story-loop.mjs';
 
 const seg = (t, a, b) => clamp((t - a) / (b - a));
 
@@ -111,7 +112,7 @@ function progressAt(t, start, end) {
 
 export function renderIntro(ctx, env, tmp) {
   const { scene, t } = env;
-  const lt = Math.max(0, t);
+  const lt = Math.max(0, t - scene.start);
   const phases = scene.background.phases || [];
   const ph = phases[0];
   const info = scene.profile || {};
@@ -121,10 +122,8 @@ export function renderIntro(ctx, env, tmp) {
   let fadeAlpha = 0;
   let fadeFrame = null;
   if (ph) {
-    const cycle = ph.loopCycle || 7.0;
-    const fade = ph.loopFade || 0.8;
-    const tau = ((lt % cycle) + cycle) % cycle;
-    fadeAlpha = easeInOutCubic(seg(tau, cycle - fade, cycle));
+    const loop = loopState(ph, lt);
+    fadeAlpha = easeInOutCubic(loop.fadeProgress);
     fadeFrame = env.frames?.[`${scene.id}:${ph.clipId}:fade`] || null;
     const u = clamp(lt / Math.max(0.1, scene.duration));
     const cam = {
@@ -336,11 +335,15 @@ export function renderIntro(ctx, env, tmp) {
   const dockH = 112;
   const dockX = CX - dockW / 2;
   const dockY = 900;
-  const dockIn = easeOutCubic(seg(lt, 0.85, 1.75));
+  // The dock enters together with the profile card so the first clear frame
+  // already shows the loading element.
+  const dockIn = easeOutCubic(seg(lt, 0.25, 1.15));
   const pStart = info.progressStart ?? 1.4;
   const pEnd = info.progressEnd ?? 12.05;
   const progress = progressAt(lt, pStart, pEnd);
   const ready = lt >= pEnd;
+  // Stay at 99% max until the READY flip, then jump to a full bar and 100%.
+  const shownProgress = ready ? 1 : Math.min(progress, 0.99);
   const readyT = lt - pEnd;
   const readyPulse = ready ? Math.exp(-Math.max(0, readyT) * 2.6) : 0;
 
@@ -398,7 +401,7 @@ export function renderIntro(ctx, env, tmp) {
         ctx.restore();
       }
     }
-    drawTracked(ctx, `${Math.round(progress * 100)}%`, dockX + dockW - 38, rowY, 20, 'DMMonoMedium', 0.04, {
+    drawTracked(ctx, `${Math.round(shownProgress * 100)}%`, dockX + dockW - 38, rowY, 20, 'DMMonoMedium', 0.04, {
       fill: ready ? '#e2fbff' : '#a3e5ff',
       align: 'right',
     });
@@ -415,7 +418,7 @@ export function renderIntro(ctx, env, tmp) {
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    const fillW = trW * progress;
+    const fillW = trW * shownProgress;
     if (fillW > 0.5) {
       ctx.save();
       roundRect(ctx, trX, trY, Math.max(trH, fillW), trH, trH / 2);

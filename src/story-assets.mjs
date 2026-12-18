@@ -19,8 +19,8 @@ export async function loadStoryAssets(root, opts = {}) {
     const file = path.join(root, t.file);
     if (fs.existsSync(file)) themes.set(t.theme, await loadImage(file));
   }
-  const avatarPath = path.join(root, 'assets/profile/avatar.png');
-  const profileAvatar = fs.existsSync(avatarPath) ? await loadImage(avatarPath) : null;
+  const avatarRel = opts.avatarPath;
+  const profileAvatar = avatarRel && fs.existsSync(path.join(root, avatarRel)) ? await loadImage(path.join(root, avatarRel)) : null;
   const cache = new Map();
   const MAX = opts.cacheSize || 24;
   async function getFrame(clipId, frameIdx) {
